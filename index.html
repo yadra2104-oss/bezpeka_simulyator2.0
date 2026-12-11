@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Інтерактивна лабораторія безпеки (Симулятори 2.0) — модуль проєкту «Безпечний освітній простір медичного коледжу», Педагогічний ОСКАР–2027. Анікушин Р. С., Шосткинський фаховий медичний коледж.">
+<meta name="theme-color" content="#0057B7">
+<title>Інтерактивна лабораторія безпеки · Симулятори 2.0 · ОСКАР–2027</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230057B7'/%3E%3Cpath d='M20 44V20l12 14 12-14v24' stroke='%23FFD700' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* ================= ТОКЕНИ ================= */
+:root{
+  --bg:#F8FAFC; --bg2:#EFF6FF; --surface:#FFFFFF; --surface2:#F1F5F9;
+  --ink:#0F172A; --ink2:#334155; --muted:#5B6B84;
+  --line:#E2E8F0; --line-blue:#D6E4FF;
+  --blue:#0057B7; --blue-deep:#1E40AF; --blue-ink:#1E3A8A; --sky:#3B82F6; --blue-tint:#E3EEFF;
+  --gold:#FFD700; --amber:#F59E0B; --amber-deep:#B45309; --gold-tint:#FFF6D6;
+  --orange:#EA580C; --orange-deep:#C2410C; --orange-tint:#FFEDD5;
+  --red:#DC2626; --red-deep:#B91C1C; --red-tint:#FEE2E2;
+  --green:#16A34A; --green-deep:#15803D; --green-tint:#DCFCE7;
+  --info:#0284C7; --info-tint:#E0F2FE;
+  --violet:#7C3AED; --violet-tint:#EDE9FE;
+  --teal:#0D9488; --teal-tint:#CCFBF1;
+  --chlor:#7C9A1E; --chlor-tint:#ECF2D3;
+  --slate:#475569; --sand:#F6F1E2;
+  --nav-h:64px;
+  --sh-sm:0 1px 2px rgba(15,23,42,.05),0 2px 8px rgba(30,64,175,.06);
+  --sh-md:0 2px 4px rgba(15,23,42,.05),0 12px 28px rgba(30,64,175,.10);
+  --sh-lg:0 4px 10px rgba(15,23,42,.07),0 24px 56px rgba(30,64,175,.16);
+  --r-md:14px; --r-lg:20px;
+  --grad-blue:linear-gradient(135deg,#0057B7,#1E40AF);
+  --grad-gold:linear-gradient(135deg,#FFD700,#F59E0B);
+  --grad-sky:linear-gradient(160deg,#EFF6FF 0%,#F8FAFC 46%,#FFF9E3 100%);
+  --font:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;
+  --serif:Georgia,'Times New Roman',serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px;overflow-x:hidden}
+::selection{background:var(--gold);color:var(--blue-ink)}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue);text-decoration:none}
+h1,h2,h3,h4{line-height:1.22;letter-spacing:-.015em;color:var(--blue-ink)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic.fill{fill:currentColor;stroke:none}
+.ic-lg{width:26px;height:26px}
+.num{font-variant-numeric:tabular-nums}
+*{scrollbar-width:thin;scrollbar-color:#0057B7 #EFF6FF}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:#EFF6FF;border-radius:8px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#0057B7,#1E40AF);border-radius:8px;border:3px solid #EFF6FF}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#F59E0B,#FFD700)}
+/* ================= КНОПКИ / ЧИПИ ================= */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:15px;padding:12px 22px;border-radius:12px;transition:transform .16s,box-shadow .16s,filter .16s,background .16s;min-height:46px;line-height:1.2;text-align:center}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--grad-blue);color:#fff;box-shadow:0 6px 18px rgba(0,87,183,.32)}
+.btn-primary:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.btn-gold{background:var(--grad-gold);color:#3B2A00;box-shadow:0 6px 18px rgba(245,158,11,.35)}
+.btn-gold:hover{filter:brightness(1.06);transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--blue-deep);border:1.5px solid var(--line-blue);box-shadow:var(--sh-sm)}
+.btn-ghost:hover{border-color:var(--sky);background:var(--bg2);transform:translateY(-2px)}
+.btn-danger{background:linear-gradient(135deg,#DC2626,#EA580C);color:#fff}
+.btn-sm{padding:8px 14px;font-size:13.5px;min-height:38px;border-radius:10px;gap:7px}
+.btn-sm .ic{width:16px;height:16px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:700;line-height:1.3;white-space:nowrap}
+.chip .ic{width:14px;height:14px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:7px}
+.card{background:var(--surface);border:1px solid var(--line-blue);border-radius:var(--r-md);box-shadow:var(--sh-sm)}
+.seg{display:inline-flex;flex-wrap:wrap;background:#fff;border:1.5px solid var(--line-blue);border-radius:12px;padding:4px;gap:3px}
+.seg button{padding:8px 13px;border-radius:9px;font-weight:700;font-size:13px;color:var(--muted);transition:all .15s;display:inline-flex;align-items:center;gap:7px;min-height:36px}
+.seg button .ic{width:15px;height:15px}
+.seg button.on{background:var(--blue-tint);color:var(--blue-deep);box-shadow:inset 0 0 0 1.5px #BBD6FF}
+.seg button[disabled]{opacity:.5;pointer-events:none}
+.field label{display:block;font-size:11.5px;font-weight:800;color:var(--ink2);margin-bottom:6px;letter-spacing:.03em;text-transform:uppercase}
+input[type=range]{width:100%;appearance:none;height:10px;border-radius:6px;background:linear-gradient(90deg,#0057B7 var(--p,50%),#E2E8F0 var(--p,50%));border:1px solid var(--line-blue);cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:var(--grad-gold);border:3px solid #fff;box-shadow:0 2px 8px rgba(30,64,175,.4)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#F59E0B;border:3px solid #fff;box-shadow:0 2px 8px rgba(30,64,175,.4)}
+.range-val{font-size:13px;font-weight:800;color:var(--blue-deep)}
+/* ================= ШАПКА ================= */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:900;height:var(--nav-h);background:rgba(255,255,255,.88);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line-blue);transition:box-shadow .25s}
+.topbar.scrolled{box-shadow:0 6px 24px rgba(30,64,175,.12)}
+.topbar-in{max-width:1240px;margin:0 auto;height:100%;display:flex;align-items:center;gap:12px;padding:0 20px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;color:var(--blue-ink)}
+.brand-flag{width:38px;height:38px;border-radius:11px;background:var(--grad-blue);display:grid;place-items:center;color:var(--gold);box-shadow:0 4px 12px rgba(0,87,183,.35);flex:none}
+.brand-t b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-t span{display:block;font-size:10.5px;font-weight:700;color:var(--amber-deep);letter-spacing:.06em;text-transform:uppercase}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.prog-chip{background:var(--blue-tint);color:var(--blue-deep);border:1px solid #BBD6FF}
+.sound-btn{display:inline-flex;align-items:center;gap:8px;background:var(--grad-gold);color:#3B2A00;font-weight:800;font-size:13px;padding:9px 14px;border-radius:11px;box-shadow:0 4px 14px rgba(245,158,11,.35);min-height:42px}
+.sound-btn:hover{filter:brightness(1.05)}
+.sound-btn.off{background:#fff;border:1.5px solid var(--line-blue);color:var(--muted);box-shadow:var(--sh-sm)}
+.progress-line{position:absolute;left:0;bottom:-1px;height:3px;width:100%}
+.progress-line i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0057B7,#3B82F6 55%,#FFD700);transition:width .12s linear}
+/* ================= HERO / СЕКЦІЯ ================= */
+.hero{position:relative;padding:calc(var(--nav-h) + 44px) 0 40px;background:var(--grad-sky);overflow:hidden}
+.hero .glow{position:absolute;border-radius:50%;filter:blur(72px);pointer-events:none}
+.g1{width:480px;height:480px;left:-150px;top:-120px;background:rgba(0,87,183,.15);animation:drift 44s ease-in-out infinite alternate}
+.g2{width:430px;height:430px;right:-110px;top:40px;background:rgba(255,215,0,.26);animation:drift 36s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(34px,24px)}}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-in{position:relative;z-index:1}
+.contest-badge{display:inline-flex;align-items:center;gap:10px;background:var(--grad-gold);color:#3B2A00;padding:8px 17px;border-radius:999px;font-weight:800;font-size:13.5px;box-shadow:0 6px 18px rgba(245,158,11,.35);font-family:var(--serif);font-style:italic}
+.hero h1{font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:800;margin-top:16px;max-width:820px}
+.hero h1 .hl{background:linear-gradient(180deg,transparent 58%,rgba(255,215,0,.75) 58%,rgba(255,215,0,.75) 92%,transparent 92%);padding:0 3px}
+.hero-sub{margin-top:12px;font-size:15px;color:var(--ink2);max-width:860px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero-meta .chip{background:#fff;border:1px solid var(--line-blue);color:var(--ink2);box-shadow:var(--sh-sm)}
+.hero-meta .chip .ic{color:var(--blue)}
+.lab-progress{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px;padding:14px 18px;background:rgba(255,255,255,.8);border:1px solid var(--line-blue);border-radius:var(--r-md);box-shadow:var(--sh-sm);max-width:760px}
+.lab-progress b{color:var(--blue-deep)}
+.lp-segs{display:flex;gap:6px;flex:1;min-width:180px}
+.lp-seg{flex:1;height:11px;border-radius:6px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+.lp-seg i{display:block;height:100%;width:0;background:var(--grad-gold);transition:width .5s}
+.lp-seg.full i{width:100%;background:linear-gradient(90deg,#16A34A,#4ADE80)}
+.ornament{height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cpath d='M24 3l9 9-9 9-9-9z' fill='%230057B7'/%3E%3Cpath d='M24 8l4 4-4 4-4-4z' fill='%23FFD700'/%3E%3Cpath d='M4 8l4 4-4 4-4-4z' fill='%23F59E0B'/%3E%3Cpath d='M44 8l4 4-4 4-4-4z' fill='%23F59E0B'/%3E%3Cpath d='M12 10v4M10 12h4M36 10v4M34 12h4' stroke='%231E40AF' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x center/auto 100%;opacity:.6}
+/* ================= ТАБИ ================= */
+.lab-body{padding:34px 0 70px;background:linear-gradient(180deg,#F8FAFC,#F3F8FF)}
+.tabbar{position:sticky;top:var(--nav-h);z-index:800;display:flex;gap:8px;padding:10px 4px;background:rgba(248,250,252,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-blue);overflow-x:auto;scrollbar-width:thin}
+.tabbar::-webkit-scrollbar{height:8px}
+.tab-btn{flex:none;display:flex;align-items:center;gap:10px;padding:11px 17px;border-radius:13px;background:#fff;border:1.5px solid var(--line-blue);font-weight:700;font-size:13.5px;color:var(--ink2);box-shadow:var(--sh-sm);transition:all .18s;min-height:54px;text-align:left;line-height:1.25}
+.tab-btn i{font-style:normal;width:26px;height:26px;flex:none;border-radius:8px;background:var(--bg2);color:var(--blue-deep);display:grid;place-items:center;font-size:12.5px;font-weight:800}
+.tab-btn small{display:block;font-size:10.5px;font-weight:700;color:var(--muted)}
+.tab-btn .ic{width:20px;height:20px;color:var(--blue)}
+.tab-btn:hover{transform:translateY(-2px);border-color:var(--sky)}
+.tab-btn.on{background:var(--grad-blue);color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(0,87,183,.35)}
+.tab-btn.on small{color:rgba(255,255,255,.85)}
+.tab-btn.on i{background:rgba(255,255,255,.18);color:var(--gold)}
+.tab-btn.on .ic{color:var(--gold)}
+.tab-btn .done-dot{width:9px;height:9px;border-radius:50%;background:#CBD5E1;flex:none}
+.tab-btn .done-dot.ok{background:#4ADE80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+.panel{display:none;padding-top:26px}
+.panel.on{display:block;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.panel-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.panel-head h2{font-size:clamp(1.3rem,2.4vw,1.7rem)}
+.panel-head p{width:100%;color:var(--muted);font-size:14px;max-width:860px}
+.sim-grid{display:grid;grid-template-columns:1fr 330px;gap:18px;align-items:start}
+.sim-grid.rev{grid-template-columns:330px 1fr}
+.stage-card{padding:16px;position:relative}
+.side-card{padding:18px;display:flex;flex-direction:column;gap:14px}
+.side-card h3{font-size:14px;display:flex;align-items:center;gap:8px}
+.side-card h3 .ic{color:var(--amber);width:17px;height:17px}
+.hint{font-size:12.3px;color:var(--muted);display:flex;gap:8px;align-items:flex-start;background:var(--surface2);padding:10px 12px;border-radius:10px}
+.hint .ic{width:15px;height:15px;color:var(--info);flex:none;margin-top:1px}
+.verdict{border-radius:13px;padding:15px 17px;display:none;animation:fadeUp .3s ease}
+.verdict.show{display:block}
+.verdict.good{background:linear-gradient(135deg,#F0FDF4,#DCFCE7);border:1.5px solid #86EFAC}
+.verdict.bad{background:linear-gradient(135deg,#FEF2F2,#FEE2E2);border:1.5px solid #FCA5A5}
+.verdict.warn{background:linear-gradient(135deg,#FFFBEB,#FFF6D6);border:1.5px solid #FDE68A}
+.verdict h4{display:flex;align-items:center;gap:9px;font-size:15px;margin-bottom:7px}
+.verdict.good h4{color:var(--green-deep)}.verdict.bad h4{color:var(--red-deep)}.verdict.warn h4{color:var(--amber-deep)}
+.verdict p,.verdict li{font-size:13.2px;color:var(--ink2)}
+.verdict ul{list-style:none;display:grid;gap:6px;margin-top:6px}
+.verdict li{display:flex;gap:8px}
+.verdict li .ic{width:15px;height:15px;flex:none;margin-top:2px}
+.best-chip{background:var(--gold-tint);color:#8A5A00;border:1px solid #FDE68A}
+/* ================= ЛАБІРИНТ ================= */
+.maze-hud{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.maze-timer{font-size:26px;font-weight:800;color:var(--blue-deep);min-width:96px}
+.maze-timer.low{color:var(--red);animation:pulse .5s ease infinite}
+@keyframes pulse{50%{opacity:.55}}
+.timer-bar{flex:1;min-width:140px;height:12px;border-radius:7px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+.timer-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#16A34A,#4ADE80);border-radius:7px;transition:width .15s linear}
+.timer-bar.mid i{background:var(--grad-gold)}
+.timer-bar.low i{background:linear-gradient(90deg,#DC2626,#EA580C)}
+.obj-chips{display:flex;gap:7px;flex-wrap:wrap}
+.obj-chip{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+.obj-chip.done{background:var(--green-tint);color:var(--green-deep);border-color:#BBF7D0}
+.canvas-wrap{position:relative;border-radius:12px;overflow:hidden;border:1.5px solid var(--line-blue);background:#F8FAFC}
+.canvas-wrap canvas{width:100%;height:auto;display:block;touch-action:none}
+.veil{position:absolute;inset:0;display:none;place-items:center;background:rgba(248,250,252,.88);backdrop-filter:blur(4px);text-align:center;padding:20px;z-index:5}
+.veil.show{display:grid}
+.veil-in{max-width:420px;display:grid;gap:12px;justify-items:center}
+.veil-in h3{font-size:21px}
+.veil-in p{font-size:13.5px;color:var(--ink2)}
+.veil-score{font-size:38px;font-weight:800;color:var(--blue-deep)}
+.veil-ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center}
+.veil-ic .ic{width:34px;height:34px}
+.dpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,56px);gap:6px;justify-content:center}
+.dpad button{border-radius:13px;background:#fff;border:1.5px solid var(--line-blue);box-shadow:var(--sh-sm);display:grid;place-items:center;color:var(--blue-deep);transition:all .12s;touch-action:none;user-select:none}
+.dpad button:active,.dpad button.held{background:var(--grad-blue);color:#fff;transform:scale(.94)}
+.dpad .dp-mid{background:var(--gold-tint);color:#8A5A00;border-color:#FDE68A}
+.legend{display:grid;gap:7px;font-size:12.3px;color:var(--ink2)}
+.legend span{display:flex;align-items:center;gap:9px}
+.lg-dot{width:16px;height:16px;border-radius:5px;flex:none;border:1.5px solid rgba(15,23,42,.2)}
+/* ================= ВНП ЛІНІЙКА ================= */
+.vnp-card{margin-top:20px;padding:20px}
+.vnp-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.vnp-head h3{font-size:17px;display:flex;align-items:center;gap:9px}
+.vnp-head h3 .ic{color:var(--red)}
+.vnp-types{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.vnp-type{padding:9px 15px;border-radius:11px;background:#fff;border:1.5px solid var(--line-blue);font-weight:700;font-size:13px;color:var(--ink2);transition:all .15s}
+.vnp-type:hover{border-color:var(--sky)}
+.vnp-type.on{background:linear-gradient(135deg,#DC2626,#B91C1C);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(220,38,38,.3)}
+.vnp-slider-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.vnp-slider-row input{flex:1;min-width:220px}
+.vnp-dist{font-size:30px;font-weight:800;color:var(--blue-deep);min-width:120px}
+.vnp-dist small{font-size:13px;color:var(--muted);display:block;font-weight:700}
+.vnp-svg{width:100%;height:auto;border-radius:12px;border:1.5px solid var(--line-blue);background:#FBFDFF}
+.vnp-verdict{margin-top:12px}
+/* ================= ХМАРА ================= */
+.ctl-group{display:grid;gap:8px}
+.ctl-group>label{font-size:11.5px;font-weight:800;color:var(--ink2);letter-spacing:.04em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline}
+.dial{position:relative;width:150px;height:150px;margin:0 auto}
+.dial svg{width:100%;height:100%}
+.dial button{position:absolute;width:34px;height:34px;border-radius:50%;background:#fff;border:1.5px solid var(--line-blue);font-size:10.5px;font-weight:800;color:var(--muted);display:grid;place-items:center;transition:all .13s;transform:translate(-50%,-50%)}
+.dial button:hover{border-color:var(--sky);color:var(--blue-deep)}
+.dial button.on{background:var(--grad-blue);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(0,87,183,.4)}
+.dial-arrow{transition:transform .3s ease;transform-origin:75px 75px}
+.gauge{height:14px;border-radius:8px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+.gauge i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16A34A,#F59E0B 55%,#DC2626);transition:width .12s linear}
+.gauge-lbl{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--muted);margin-top:4px}
+.cloud-canvas{background:linear-gradient(180deg,#F0F7FF,#F8FAFC)}
+/* ================= ОМ ================= */
+.ohm-svg{width:100%;height:auto;border-radius:12px;border:1.5px solid var(--line-blue)}
+.hotspot{cursor:pointer}
+.hotspot rect.hs{fill:transparent;stroke:transparent;stroke-width:2.5;rx:10;transition:stroke .15s}
+.hotspot:hover rect.hs,.hotspot:focus-visible rect.hs{stroke:#F59E0B;stroke-dasharray:5 4}
+.hotspot text{pointer-events:none}
+.formula{background:linear-gradient(135deg,#0F2B66,#1E40AF);color:#fff;border-radius:14px;padding:16px 18px;text-align:center}
+.formula .f-eq{font-family:var(--serif);font-style:italic;font-size:15px;color:#BBD6FF}
+.formula .f-val{font-size:36px;font-weight:800;color:var(--gold);line-height:1.1;margin:4px 0}
+.formula .f-zone{display:inline-flex;padding:5px 13px;border-radius:999px;font-size:12px;font-weight:800}
+.ohm-scale{position:relative;height:14px;border-radius:8px;background:linear-gradient(90deg,#16A34A,#84CC16 22%,#F59E0B 45%,#EA580C 65%,#DC2626 85%,#7F1D1D);margin:10px 0 4px}
+.ohm-marker{position:absolute;top:-5px;width:4px;height:24px;background:#0F172A;border-radius:3px;box-shadow:0 0 0 2px #fff;transition:left .25s ease;transform:translateX(-50%)}
+.ohm-thr{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);font-weight:700}
+.journal{display:grid;gap:6px;max-height:150px;overflow-y:auto;padding-right:4px}
+.journal::-webkit-scrollbar{width:8px}
+.j-row{display:flex;gap:8px;align-items:center;font-size:12px;background:var(--bg2);border-radius:9px;padding:7px 10px;color:var(--ink2)}
+.j-row .ic{width:14px;height:14px;flex:none}
+.j-row.ok .ic{color:var(--green)}.j-row.bad .ic{color:var(--red)}.j-row.warn .ic{color:var(--amber)}
+.j-row b{margin-left:auto;white-space:nowrap;font-size:11.5px}
+.e-flow{stroke-dasharray:6 7;animation:eflow .5s linear infinite}
+@keyframes eflow{to{stroke-dashoffset:-13}}
+.blink-red{animation:blinkR .6s ease infinite}
+@keyframes blinkR{50%{opacity:.25}}
+.act-flash{animation:actFlash .9s ease}
+@keyframes actFlash{0%,100%{opacity:0}20%,70%{opacity:1}}
+/* ================= ВОГНЕГАСНИКИ ================= */
+.fire-stage{width:100%;height:auto;border-radius:12px;border:1.5px solid var(--line-blue);background:#FBFDFF}
+.flame{transform-origin:center bottom;transform-box:fill-box;animation:flick .55s ease-in-out infinite alternate}
+.flame.f2{animation-duration:.4s;animation-delay:.12s}
+.flame.f3{animation-duration:.7s;animation-delay:.05s}
+@keyframes flick{from{transform:scaleY(.92) scaleX(1.02)}to{transform:scaleY(1.1) scaleX(.96)}}
+.fire-out .flame{animation:none;transform:scale(0);transition:transform .8s ease .1s}
+.fire-out .smoke{opacity:0;transition:opacity .6s}
+.smoke{animation:smokeUp 2.4s ease-in-out infinite}
+@keyframes smokeUp{0%{transform:translateY(0);opacity:.35}100%{transform:translateY(-26px);opacity:0}}
+.jet{opacity:0}
+.jet.run{opacity:1;animation:jetPulse .9s ease}
+@keyframes jetPulse{0%{opacity:0}25%{opacity:1}80%{opacity:1}100%{opacity:0}}
+.sparks{opacity:0}
+.sparks.run{animation:sparkFlash .8s ease}
+@keyframes sparkFlash{0%,100%{opacity:0}15%,45%,70%{opacity:1}30%,60%{opacity:.3}}
+.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.round-dots{display:flex;gap:8px;flex-wrap:wrap}
+.r-dot{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:var(--muted);background:#fff;border:1.5px solid var(--line-blue);padding:6px 11px;border-radius:999px}
+.r-dot i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-size:11px}
+.r-dot.cur{border-color:var(--amber);color:var(--amber-deep);background:var(--gold-tint)}
+.r-dot.cur i{background:var(--grad-gold);color:#3B2A00}
+.r-dot.ok{border-color:#86EFAC;color:var(--green-deep);background:var(--green-tint)}
+.r-dot.ok i{background:var(--green);color:#fff}
+.r-dot.bad{border-color:#FCA5A5;color:var(--red-deep);background:var(--red-tint)}
+.r-dot.bad i{background:var(--red);color:#fff}
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool-card{border:2px solid var(--line-blue);border-radius:13px;background:#fff;padding:12px;display:flex;flex-direction:column;gap:7px;align-items:center;text-align:center;transition:all .15s}
+.tool-card:hover{border-color:var(--sky);transform:translateY(-2px)}
+.tool-card.on{border-color:var(--amber);background:var(--gold-tint);box-shadow:0 0 0 3px rgba(255,215,0,.3)}
+.tool-card svg{width:44px;height:56px}
+.tool-card b{font-size:13px}
+.tool-card span{font-size:10.5px;color:var(--muted);font-weight:700;line-height:1.3}
+/* ================= РЮКЗАК ================= */
+.bag-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:start}
+.tray-filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;max-height:520px;overflow-y:auto;padding:4px}
+.items-grid::-webkit-scrollbar{width:9px}
+.item-tile{border:1.5px solid var(--line-blue);border-radius:12px;background:#fff;padding:10px 8px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;cursor:grab;transition:all .15s;position:relative}
+.item-tile:hover{border-color:var(--sky);transform:translateY(-2px);box-shadow:var(--sh-sm)}
+.item-tile:active{cursor:grabbing}
+.item-tile.dragging{opacity:.45;transform:scale(.95)}
+.item-tile.in-bag{opacity:.38;pointer-events:none}
+.item-tile.reject{animation:reject .45s ease}
+@keyframes reject{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.item-ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--bg2);color:var(--blue-deep)}
+.item-ic .ic{width:22px;height:22px}
+.item-tile b{font-size:11.5px;line-height:1.25}
+.item-w{font-size:10.5px;font-weight:800;color:var(--muted)}
+.bag-zone{border:2.5px dashed #B6C6E3;border-radius:16px;background:linear-gradient(160deg,#F5F9FF,#EFF6FF);padding:16px;transition:all .2s;min-height:220px}
+.bag-zone.over{border-color:var(--amber);background:var(--gold-tint);box-shadow:0 0 0 4px rgba(255,215,0,.3)}
+.bag-zone h3{display:flex;align-items:center;gap:9px;font-size:15px;margin-bottom:4px}
+.bag-zone h3 .ic{color:var(--blue)}
+.bag-sub{font-size:12px;color:var(--muted);margin-bottom:12px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.slot{aspect-ratio:1;border-radius:11px;border:1.5px dashed #C7D6F0;background:rgba(255,255,255,.6);display:grid;place-items:center;position:relative}
+.slot.filled{border-style:solid;border-color:var(--line-blue);background:#fff;cursor:pointer;transition:all .15s;animation:pop .25s ease}
+.slot.filled:hover{border-color:var(--red);background:var(--red-tint)}
+.slot.filled:hover::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;color:var(--red);font-weight:800;background:rgba(254,226,226,.85);border-radius:10px}
+.slot.filled.warn-item{border-color:#FDE68A;background:var(--gold-tint)}
+.slot .ic{width:22px;height:22px;color:var(--blue-deep)}
+.slot small{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:8.5px;font-weight:800;color:var(--muted);line-height:1;padding:0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@keyframes pop{0%{transform:scale(.5)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.weight-row{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:5px}
+.weight-bar{height:12px;border-radius:7px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.weight-bar i{display:block;height:100%;width:0;background:var(--grad-blue);transition:width .3s;border-radius:7px}
+.weight-bar.hot i{background:linear-gradient(90deg,#F59E0B,#DC2626)}
+.req-line{margin-top:10px;font-size:12.5px;font-weight:700;color:var(--ink2);display:flex;align-items:center;gap:8px}
+.req-line b{color:var(--blue-deep)}
+/* ================= ТОСТИ / ПІДВАЛ ================= */
+.toasts{position:fixed;right:18px;bottom:18px;z-index:1200;display:flex;flex-direction:column;gap:10px;max-width:min(380px,calc(100vw - 36px))}
+.toast{background:#fff;border:1px solid var(--line-blue);border-left:5px solid var(--blue);border-radius:14px;box-shadow:var(--sh-lg);padding:13px 15px;display:flex;gap:11px;align-items:flex-start;animation:toastIn .3s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden}
+@keyframes toastIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.toast.out{opacity:0;transform:translateX(40px);transition:all .25s}
+.toast .t-ic{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;background:var(--blue-tint);color:var(--blue-deep)}
+.toast .t-ic .ic{width:16px;height:16px}
+.toast.ok{border-left-color:var(--green)}.toast.ok .t-ic{background:var(--green-tint);color:var(--green-deep)}
+.toast.warn{border-left-color:var(--amber)}.toast.warn .t-ic{background:var(--gold-tint);color:var(--amber-deep)}
+.toast.err{border-left-color:var(--red)}.toast.err .t-ic{background:var(--red-tint);color:var(--red)}
+.toast p{font-size:13px;color:var(--ink2);font-weight:600;flex:1}
+.toast .t-act{font-size:12.5px;font-weight:800;color:var(--blue-deep);padding:6px 11px;border-radius:8px;background:var(--blue-tint);white-space:nowrap;align-self:center}
+.toast .t-x{width:26px;height:26px;flex:none;border-radius:7px;display:grid;place-items:center;color:var(--muted)}
+.toast .t-x .ic{width:13px;height:13px}
+.toast .t-life{position:absolute;left:0;bottom:0;height:3px;background:var(--grad-gold);width:100%;transform-origin:left;animation:life linear forwards}
+@keyframes life{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+footer{background:linear-gradient(170deg,#10275C,#1E3A8A 55%,#0F2B66);color:#DBEAFE;padding:34px 0}
+.foot-in{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:12.8px}
+.foot-in .avatar{width:48px;height:48px;border-radius:50%;background:var(--grad-blue);color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 0 0 3px #1E3A8A,0 0 0 6px var(--gold);flex:none}
+.foot-in b{color:#fff;display:block;font-size:14px}
+.foot-in p{color:#B9CDF5}
+.foot-right{margin-left:auto;text-align:right;color:#9FB8E8;font-size:11.5px}
+.flag-mini{width:26px;height:18px;border-radius:4px;overflow:hidden;display:inline-block;vertical-align:-4px;margin-right:7px}
+@media (max-width:1020px){
+  .sim-grid,.sim-grid.rev,.bag-grid{grid-template-columns:1fr}
+  .side-card{order:2}
+}
+@media (max-width:640px){
+  :root{--nav-h:58px}
+  .wrap{padding:0 14px}
+  .brand-t b{font-size:12.5px;max-width:150px}
+  .prog-chip span{display:none}
+  .sound-btn span{display:none}
+  .tab-btn{padding:9px 13px;font-size:12.5px}
+  .tab-btn small{display:none}
+  .dpad{grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px)}
+  .slots{grid-template-columns:repeat(4,1fr)}
+  .tools-grid{grid-template-columns:1fr 1fr}
+  .foot-right{margin-left:0;text-align:left}
+  .toasts{right:12px;bottom:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .glow,.flame,.smoke,.blink-red,.maze-timer.low{animation:none!important}
+  html{scroll-behavior:auto}
+  .panel.on{animation:none}
+}
+</style>
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-3.6 8-10V5.2L12 2 4 5.2V12c0 6.4 8 10 8 10z"/></symbol>
+  <symbol id="i-shieldCheck" viewBox="0 0 24 24"><path d="M12 22s8-3.6 8-10V5.2L12 2 4 5.2V12c0 6.4 8 10 8 10z"/><path d="M8.8 11.6l2.2 2.2 4.4-4.8"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2s5.5 4.6 5.5 9.5a5.5 5.5 0 0 1-11 0c0-2 .9-3.8 2.1-5.3.5 1.2 1.3 2 2.2 2.4C11.4 6.6 11.3 4.2 12 2z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L9.5 22 19 10.5h-6.5L13 2z"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2"/><path d="M12.59 19.41A2 2 0 1 0 14 16H2"/><path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1.5 13h-15z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M9 13h6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.8L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 5H3.5v1.5A3.5 3.5 0 0 0 7 10M17 5h3.5v1.5A3.5 3.5 0 0 1 17 10"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  <symbol id="i-medcross" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.7 12 2.7 12 2.7z"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="i-volX" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.5 8.5l5 7"/></symbol>
+  <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M10 2h4v4l2 3v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9l2-3z"/><path d="M8 13h8"/></symbol>
+  <symbol id="i-torch" viewBox="0 0 24 24"><path d="M6 3h8l-2 6v12h-4V9z"/><path d="M16 5l4-2M16 8h4M16 11l4 2"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M11 9l-2 3h3l-2 3"/><path d="M20 10h2v4h-2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-whistle" viewBox="0 0 24 24"><path d="M13 9H3v5a6 6 0 1 0 12 0v-2l6-2V7l-8 2z"/><circle cx="9" cy="14" r="1.4"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M4 11h16M9 7V4h6v3M9 15h6"/></symbol>
+  <symbol id="i-gloves" viewBox="0 0 24 24"><path d="M8 21V8a2 2 0 0 1 4 0v3V6a2 2 0 0 1 4 0v5V9a2 2 0 0 1 4 0v7a5 5 0 0 1-5 5z"/><path d="M8 12l-3-2a1.8 1.8 0 0 0-2 3l5 5"/></symbol>
+  <symbol id="i-gel" viewBox="0 0 24 24"><path d="M9 8h6l1 13H8z"/><path d="M10 8V5h4v3M12 2v3"/><path d="M10 14h4"/></symbol>
+  <symbol id="i-marker" viewBox="0 0 24 24"><path d="M4 20l3-1L20 6l-3-3L4 16z"/><path d="M14 6l3 3"/></symbol>
+  <symbol id="i-radio" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M7 9l10-6"/><circle cx="9" cy="15" r="2.5"/><path d="M15 13h3M15 17h3"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 10h.01M18 14h.01"/></symbol>
+  <symbol id="i-jar" viewBox="0 0 24 24"><path d="M8 3h8v3l2 3v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9l2-3z"/><path d="M6 12h12"/></symbol>
+  <symbol id="i-spray" viewBox="0 0 24 24"><path d="M9 8h6v13H9z"/><path d="M10 8V5h4v3M12 2v2"/><path d="M18 4h.01M20 7h.01M19 10h.01"/></symbol>
+  <symbol id="i-lighter" viewBox="0 0 24 24"><path d="M9 9h6v12H9z"/><path d="M12 9V7"/><path d="M12 2s2.5 2 2.5 3.5a2.5 2.5 0 0 1-5 0C9.5 4 12 2 12 2z"/></symbol>
+  <symbol id="i-tourn" viewBox="0 0 24 24"><path d="M4 12h16"/><rect x="8" y="9" width="8" height="6" rx="2"/><path d="M12 9V4M10 4h4"/></symbol>
+  <symbol id="i-blanket" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5-9 5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 21V8a2 2 0 0 1 4 0v3V6a2 2 0 0 1 4 0v5V9a2 2 0 0 1 4 0v7a5 5 0 0 1-5 5z"/></symbol>
+</svg>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#lab2">
+      <span class="brand-flag"><svg class="ic"><use href="#i-spark"/></svg></span>
+      <span class="brand-t"><b>Лабораторія безпеки · Симулятори 2.0</b><span>ОСКАР–2027 · модуль 6</span></span>
+    </a>
+    <div class="top-right">
+      <span class="chip prog-chip"><svg class="ic"><use href="#i-trophy"/></svg><span>Опановано:&nbsp;</span><b class="num" id="topProg">0/5</b></span>
+      <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true"><svg class="ic"><use href="#i-vol"/></svg><span>Звук: увімк.</span></button>
+    </div>
+  </div>
+  <div class="progress-line"><i id="pageProg"></i></div>
+</header>
+
+<main>
+<section class="hero">
+  <span class="glow g1"></span><span class="glow g2"></span>
+  <div class="wrap hero-in">
+    <span class="contest-badge"><svg class="ic"><use href="#i-trophy"/></svg>Всеукраїнський конкурс „Педагогічний ОСКАР–2027“</span>
+    <h1>Інтерактивна лабораторія безпеки <span class="hl">(Симулятори 2.0)</span></h1>
+    <p class="hero-sub">П’ять діючих симуляцій, де фізика, охорона праці, цивільний захист і медико-фармацевтичний профіль працюють разом: керуйте, обирайте, помиляйтеся безпечно — і дійте правильно в реальності. Модуль проєкту <b>«Безпечний освітній простір медичного коледжу»</b>.</p>
+    <div class="hero-meta">
+      <span class="chip"><svg class="ic"><use href="#i-building"/></svg>КЗ СОР «Шосткинський фаховий медичний коледж»</span>
+      <span class="chip"><svg class="ic"><use href="#i-user"/></svg>Анікушин Роман Сергійович</span>
+      <span class="chip"><svg class="ic"><use href="#i-medcross"/></svg>Медсестринство · Фармація</span>
+    </div>
+    <div class="lab-progress">
+      <span style="font-size:13px;font-weight:700">Опановано симуляцій: <b class="num" id="labDone">0/5</b></span>
+      <div class="lp-segs" id="labSegs"></div>
+      <button class="btn btn-ghost btn-sm" id="resetAll" type="button"><svg class="ic"><use href="#i-trash"/></svg>Скинути все</button>
+    </div>
+  </div>
+</section>
+<div class="ornament"></div>
+
+<section class="lab-body" id="lab2">
+  <div class="wrap">
+    <div class="tabbar" role="tablist" aria-label="Симуляції лабораторії" id="tabbar"></div>
+
+    <!-- ============ 1. ЛАБІРИНТ ============ -->
+    <div class="panel" id="p-maze" role="tabpanel">
+      <div class="panel-head">
+        <span class="tag" style="background:var(--blue-tint);color:var(--blue-deep)">Симуляція 1 · ЦЗ + просторові рішення</span>
+        <h2>Лабіринт евакуації: безпечний шлях в укриття</h2>
+        <p>За 30 секунд дістаньтеся укриття: вимкніть рубильник у лабораторії, підхопіть аптечку, не ступайте на скло розбитого вікна й оминайте підозрілий предмет. Стрілки / WASD, D-pad або тап по клітинці — персонаж піде найкоротшим безпечним шляхом.</p>
+      </div>
+      <div class="sim-grid">
+        <div class="card stage-card">
+          <div class="maze-hud">
+            <span class="maze-timer num" id="mazeTime">30.0 с</span>
+            <div class="timer-bar" id="mazeBarWrap"><i id="mazeBar"></i></div>
+            <div class="obj-chips">
+              <span class="chip obj-chip" id="objPanel"><svg class="ic"><use href="#i-bolt"/></svg>Рубильник</span>
+              <span class="chip obj-chip" id="objKit"><svg class="ic"><use href="#i-medcross"/></svg>Аптечка</span>
+              <span class="chip obj-chip" id="objShelter"><svg class="ic"><use href="#i-shield"/></svg>Укриття</span>
+            </div>
+          </div>
+          <div class="canvas-wrap" id="mazeWrap" tabindex="0" aria-label="Ігрове поле лабіринту евакуації">
+            <canvas id="mazeCanvas" width="640" height="440"></canvas>
+            <div class="veil" id="mazeVeil"><div class="veil-in" id="mazeVeilIn"></div></div>
+          </div>
+        </div>
+        <div class="card side-card">
+          <h3><svg class="ic"><use href="#i-play"/></svg>Керування</h3>
+          <div class="dpad" id="dpad">
+            <span></span><button type="button" data-dir="up" aria-label="Вгору"><svg class="ic"><use href="#i-up"/></svg></button><span></span>
+            <button type="button" data-dir="left" aria-label="Вліво"><svg class="ic"><use href="#i-left"/></svg></button>
+            <button type="button" class="dp-mid" id="dpPause" aria-label="Пауза / продовжити"><svg class="ic"><use href="#i-pause"/></svg></button>
+            <button type="button" data-dir="right" aria-label="Вправо"><svg class="ic"><use href="#i-right"/></svg></button>
+            <span></span><button type="button" data-dir="down" aria-label="Вниз"><svg class="ic"><use href="#i-down"/></svg></button><span></span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" id="mazeStart" type="button" style="flex:1"><svg class="ic"><use href="#i-play"/></svg>Почати евакуацію</button>
+            <button class="btn btn-ghost btn-sm" id="mazeRestart" type="button"><svg class="ic"><use href="#i-refresh"/></svg>Заново</button>
+          </div>
+          <span class="chip best-chip" id="mazeBest"><svg class="ic"><use href="#i-star"/></svg>Рекорд: —</span>
+          <h3><svg class="ic"><use href="#i-info"/></svg>Легенда поля</h3>
+          <div class="legend">
+            <span><i class="lg-dot" style="background:#0057B7"></i>Студент (ви) · <i class="lg-dot" style="background:#16A34A"></i>Укриття</span>
+            <span><i class="lg-dot" style="background:#FFD700"></i>Щиток — торкніться, щоб вимкнути</span>
+            <span><i class="lg-dot" style="background:#fff;border-color:#DC2626"></i>Аптечка — обов’язково підхопити</span>
+            <span><i class="lg-dot" style="background:#BAE6FD"></i>Скло біля вікна: −4 с і травма</span>
+            <span><i class="lg-dot" style="background:#5F6B45"></i>Підозрілий предмет: крок на нього = провал</span>
+            <span><i class="lg-dot" style="background:#7DD3FC"></i>Пляшка води: бонус +5 с</span>
+          </div>
+          <p class="hint"><svg class="ic"><use href="#i-info"/></svg>Педагогічна цінність: не зазубрювання тексту, а просторове прийняття рішень у дефіциті часу. Тап по щитку прокладає маршрут автоматично.</p>
+        </div>
+      </div>
+
+      <!-- ВНП калькулятор -->
+      <div class="card vnp-card">
+        <div class="vnp-head">
+          <h3><svg class="ic ic-lg"><use href="#i-target"/></svg>Бонус-калькулятор: зона ураження та безпечна дистанція (ВНП)</h3>
+          <span class="chip" style="background:var(--red-tint);color:var(--red-deep)"><svg class="ic"><use href="#i-alert"/></svg>Навчальні орієнтовні значення</span>
+        </div>
+        <div class="vnp-types" id="vnpTypes" role="group" aria-label="Тип вибухонебезпечного предмета"></div>
+        <div class="vnp-slider-row">
+          <span class="vnp-dist num" id="vnpDist">150 м<small id="vnpSteps">≈ 214 кроків</small></span>
+          <input type="range" id="vnpRange" min="0" max="500" step="5" value="150" aria-label="Відстань до предмета, метрів">
+          <label class="chip" style="background:#fff;border:1.5px solid var(--line-blue);cursor:pointer"><input type="checkbox" id="vnpStepsToggle" checked style="accent-color:#0057B7">показати в кроках</label>
+        </div>
+        <svg class="vnp-svg" id="vnpSvg" viewBox="0 0 640 170" role="img" aria-label="Шкала зон ураження"></svg>
+        <div class="verdict vnp-verdict show warn" id="vnpVerdict"></div>
+        <p class="hint" style="margin-top:12px"><svg class="ic"><use href="#i-info"/></svg>Реальна небезпека завжди більша за розрахункову. Побачили предмет — не наближайтеся, відійдіть перевіреною дорогою та телефонуйте 101 / 102.</p>
+      </div>
+    </div>
+
+    <!-- ============ 2. ХІМІЧНА ХМАРА ============ -->
+    <div class="panel" id="p-cloud" role="tabpanel">
+      <div class="panel-head">
+        <span class="tag" style="background:var(--teal-tint);color:var(--teal)">Симуляція 2 · фізика + хімія + фармація</span>
+        <h2>Хімічна хмара: вітер і щільність газу</h2>
+        <p>Аварія з викидом аміаку (NH₃, легший за повітря) або хлору (Cl₂, важчий). Налаштуйте вітер, своє розташування, напрямок руху та розчин для пов’язки — і запустіть моделювання: хмара піде за вітром, підніметься чи стелитиметься по землі, а система оцінить вашу безпеку.</p>
+      </div>
+      <div class="sim-grid rev">
+        <div class="card side-card" id="cloudCtl">
+          <h3><svg class="ic"><use href="#i-compass"/></svg>Панель аварії</h3>
+          <div class="ctl-group"><label>Речовина</label>
+            <div class="seg" id="cSub"><button type="button" data-v="nh3" class="on">NH₃ · аміак</button><button type="button" data-v="cl2">Cl₂ · хлор</button></div>
+          </div>
+          <div class="ctl-group"><label>Напрямок вітру <span class="range-val" id="cWindLbl">Сх →</span></label>
+            <div class="dial" id="cDial">
+              <svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="60" fill="#fff" stroke="#D6E4FF" stroke-width="2"/><circle cx="75" cy="75" r="46" fill="none" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="3 4"/><g class="dial-arrow" id="cArrow"><path d="M75 26l9 26h-18z" fill="#0057B7"/><rect x="72" y="50" width="6" height="42" rx="3" fill="#0057B7"/><circle cx="75" cy="75" r="7" fill="#FFD700" stroke="#0057B7" stroke-width="2.5"/></g></svg>
+            </div>
+          </div>
+          <div class="ctl-group"><label>Швидкість вітру <span class="range-val num" id="cSpeedVal">4 м/с</span></label><input type="range" id="cSpeed" min="1" max="10" value="4"></div>
+          <div class="ctl-group"><label>Интенсивність викиду</label>
+            <div class="seg" id="cInt"><button type="button" data-v="1">Малий</button><button type="button" data-v="2" class="on">Середній</button><button type="button" data-v="3">Великий</button></div>
+          </div>
+          <div class="ctl-group"><label>Моє розташування</label>
+            <div class="seg" id="cFloor"><button type="button" data-v="basement">Підвал</button><button type="button" data-v="f1" class="on">1-й поверх</button><button type="button" data-v="f3">3-й поверх</button><button type="button" data-v="roof">Дах</button></div>
+          </div>
+          <div class="ctl-group"><label>Напрямок руху</label>
+            <div class="seg" id="cMove"><button type="button" data-v="against">Проти вітру</button><button type="button" data-v="with">За вітром</button><button type="button" data-v="perp" class="on">Перпендикулярно</button><button type="button" data-v="stay">Залишитись</button></div>
+          </div>
+          <div class="ctl-group"><label>Розчин для ватно-марлевої пов’язки</label>
+            <div class="seg" id="cBand"><button type="button" data-v="dry">Суха</button><button type="button" data-v="water">Вода</button><button type="button" data-v="acid">Лимонна 2%</button><button type="button" data-v="soda">Сода 2%</button></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" id="cRun" type="button" style="flex:1"><svg class="ic"><use href="#i-play"/></svg>Запустити моделювання</button>
+            <button class="btn btn-ghost btn-sm" id="cStop" type="button" hidden><svg class="ic"><use href="#i-stop"/></svg></button>
+            <button class="btn btn-ghost btn-sm" id="cRand" type="button" title="Випадкова аварія"><svg class="ic"><use href="#i-dice"/></svg></button>
+            <button class="btn btn-ghost btn-sm" id="cReset" type="button" title="Скинути параметри"><svg class="ic"><use href="#i-refresh"/></svg></button>
+          </div>
+          <div class="ctl-group"><label>Концентрація біля вас <span class="range-val num" id="cConcVal">0%</span></label>
+            <div class="gauge"><i id="cGauge"></i></div>
+            <div class="gauge-lbl"><span>безпечно</span><span>загроза</span><span>ураження</span></div>
+          </div>
+          <span class="chip best-chip" id="cBest"><svg class="ic"><use href="#i-shieldCheck"/></svg>Безпечних виходів: 0</span>
+        </div>
+        <div>
+          <div class="card stage-card">
+            <div class="canvas-wrap">
+              <canvas id="cloudCanvas" class="cloud-canvas" width="660" height="430" aria-label="Модель поширення хімічної хмари"></canvas>
+            </div>
+            <p class="hint" style="margin-top:12px"><svg class="ic"><use href="#i-info"/></svg>Стовпчик праворуч — відносна концентрація по поверхах просто зараз: аміак піднімається вгору, хлор стікає в підвал. Зелена стрілка — рекомендований вихід перпендикулярно вітру.</p>
+          </div>
+          <div class="verdict" id="cVerdict" style="margin-top:14px" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 3. ЗАКОН ОМА ============ -->
+    <div class="panel" id="p-ohm" role="tabpanel">
+      <div class="panel-head">
+        <span class="tag" style="background:var(--orange-tint);color:var(--orange-deep)">Симуляція 3 · фізика + охорона праці</span>
+        <h2>Електробезпека в маніпуляційному кабінеті: I = U / R</h2>
+        <p>Пробій ізоляції на корпус фізіотерапевтичного приладу — потерпілий «під струмом». Клікайте на об’єкти сцени або кнопки дій: система миттєво рахує силу струму через тіло за законом Ома залежно від вологості, взуття та діелектриків і показує фізіологічну дію в міліамперах.</p>
+      </div>
+      <div class="sim-grid">
+        <div class="card stage-card">
+          <div class="maze-hud">
+            <span class="chip" style="background:var(--red-tint);color:var(--red-deep)"><svg class="ic"><use href="#i-clock"/></svg>Потерпілий під струмом: <b class="num" id="ohmTime">0.0 с</b></span>
+            <span class="chip" id="ohmPhase" style="background:var(--gold-tint);color:#8A5A00"><svg class="ic"><use href="#i-bolt"/></svg>Фаза: аварія</span>
+            <button class="btn btn-ghost btn-sm" id="ohmReset" type="button" style="margin-left:auto"><svg class="ic"><use href="#i-refresh"/></svg>Скинути сцену</button>
+            <button class="btn btn-ghost btn-sm" id="ohmRand" type="button"><svg class="ic"><use href="#i-dice"/></svg>Випадкові умови</button>
+          </div>
+          <svg class="ohm-svg" id="ohmSvg" viewBox="0 0 660 430" role="img" aria-label="Сцена маніпуляційного кабінету"></svg>
+          <div class="verdict" id="ohmVerdict" style="margin-top:12px" aria-live="polite"></div>
+        </div>
+        <div class="card side-card">
+          <h3><svg class="ic"><use href="#i-bolt"/></svg>Умови та формула</h3>
+          <div class="ctl-group"><label>Напруга мережі U <span class="range-val num" id="ohmUVal">220 В</span></label><input type="range" id="ohmU" min="30" max="380" step="10" value="220"></div>
+          <div class="ctl-group"><label>Опір тіла R <span class="range-val num" id="ohmRVal">6.0 кОм</span></label><input type="range" id="ohmR" min="500" max="100000" step="500" value="6000"></div>
+          <div class="ctl-group"><label>Стан підлоги</label><div class="seg" id="ohmFloor"><button type="button" data-v="dry">Суха</button><button type="button" data-v="wet" class="on">Волога</button><button type="button" data-v="puddle">Калюжа</button></div></div>
+          <div class="ctl-group"><label>Взуття рятувальника</label><div class="seg" id="ohmShoe"><button type="button" data-v="normal" class="on">Звичайне</button><button type="button" data-v="rubber">Гумове (діелектр.)</button></div></div>
+          <div class="seg" id="ohmGear" style="width:100%">
+            <button type="button" data-g="mat" style="flex:1"><svg class="ic"><use href="#i-shield"/></svg>Килимок: ні</button>
+            <button type="button" data-g="mop" style="flex:1"><svg class="ic"><use href="#i-hand"/></svg>Швабра: ні</button>
+          </div>
+          <div class="formula">
+            <div class="f-eq">I = U / R<sub>ефективний</sub> · струм у разі контакту</div>
+            <div class="f-val num" id="ohmI">— мА</div>
+            <span class="f-zone" id="ohmZone" style="background:#DCFCE7;color:#14532D">—</span>
+            <div class="ohm-scale"><span class="ohm-marker" id="ohmMarker" style="left:0%"></span></div>
+            <div class="ohm-thr"><span>0</span><span>1</span><span>5</span><span>10</span><span>15</span><span>50</span><span>100+ мА</span></div>
+          </div>
+          <h3><svg class="ic"><use href="#i-hand"/></svg>Дії (клік по сцені або тут)</h3>
+          <div style="display:grid;gap:7px" id="ohmActs">
+            <button class="btn btn-ghost btn-sm" type="button" data-act="grab"><svg class="ic"><use href="#i-hand"/></svg>Схопити потерпілого за руку</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-act="plug"><svg class="ic"><use href="#i-bolt"/></svg>Висмикнути вилку з розетки</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-act="breaker"><svg class="ic"><use href="#i-shieldCheck"/></svg>Вимкнути автомат на щитку</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-act="mop"><svg class="ic"><use href="#i-hand"/></svg>Відкинути провід сухою шваброю</button>
+          </div>
+          <h3><svg class="ic"><use href="#i-info"/></svg>Журнал дій</h3>
+          <div class="journal" id="ohmJournal"></div>
+          <span class="chip best-chip" id="ohmBest"><svg class="ic"><use href="#i-star"/></svg>Найшвидше знеструмлення: —</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 4. ВОГНЕГАСНИКИ ============ -->
+    <div class="panel" id="p-fire" role="tabpanel">
+      <div class="panel-head">
+        <span class="tag" style="background:var(--red-tint);color:var(--red-deep)">Симуляція 4 · пожежна безпека + ОП</span>
+        <h2>Пожежний щит: обери вогнегасник під тип пожежі</h2>
+        <p>Чотири осередки займання в медколеджі спалахують почергово. Оберіть засіб гасіння та направте струмінь. Пам’ятайте: водопінний на електрощитку під напругою — це коротке замикання та ураження струмом.</p>
+      </div>
+      <div class="sim-grid">
+        <div class="card stage-card">
+          <div class="maze-hud">
+            <div class="round-dots" id="fireDots"></div>
+            <span class="chip best-chip" style="margin-left:auto" id="fireScore"><svg class="ic"><use href="#i-star"/></svg>Бали: 0/40</span>
+          </div>
+          <svg class="fire-stage" id="fireSvg" viewBox="0 0 660 380" role="img" aria-label="Осередок пожежі"></svg>
+          <div class="verdict" id="fireVerdict" style="margin-top:12px" aria-live="polite"></div>
+        </div>
+        <div class="card side-card">
+          <h3><svg class="ic"><use href="#i-flame"/></svg>Пожежний щит — оберіть засіб</h3>
+          <div class="tools-grid" id="fireTools"></div>
+          <button class="btn btn-danger" id="fireApply" type="button" disabled><svg class="ic"><use href="#i-flame"/></svg>Направити струмінь</button>
+          <button class="btn btn-primary" id="fireNext" type="button" hidden><svg class="ic"><use href="#i-right"/></svg>Наступний осередок</button>
+          <button class="btn btn-ghost btn-sm" id="fireRestart" type="button"><svg class="ic"><use href="#i-refresh"/></svg>Почати тренажер заново</button>
+          <span class="chip best-chip" id="fireBest"><svg class="ic"><use href="#i-trophy"/></svg>Рекорд: —</span>
+          <p class="hint"><svg class="ic"><use href="#i-info"/></svg>Класи пожеж: A — тверді (папір, меблі), B — рідини (спирт, ефір, ПММ), E — електроустановки під напругою. CO₂ (ВВК) — до 1000 В; водопінний під напругою заборонений.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 5. РЮКЗАК ============ -->
+    <div class="panel" id="p-bag" role="tabpanel">
+      <div class="panel-head">
+        <span class="tag" style="background:var(--gold-tint);color:#8A5A00">Симуляція 5 · ЦЗ + домедична готовність</span>
+        <h2>Рюкзак безпеки: збери тривожну валізку / аптечку укриття</h2>
+        <p>Перетягніть (або торкніться на смартфоні) потрібні речі в рюкзак: ліміт 3 кг і 12 комірок. Небезпечні предмети система відхилить і одразу пояснить ризик; зайва вага знизить оцінку. Клік по речі в рюкзаку — прибрати.</p>
+      </div>
+      <div class="bag-grid">
+        <div class="card stage-card">
+          <div class="tray-filters" id="bagFilters"></div>
+          <div class="items-grid" id="itemsGrid"></div>
+        </div>
+        <div class="card side-card">
+          <div class="bag-zone" id="bagZone">
+            <h3><svg class="ic ic-lg"><use href="#i-bag"/></svg>Рюкзак безпеки</h3>
+            <p class="bag-sub">Перетягніть сюди або торкніться предмета · клік по комірці — прибрати</p>
+            <div class="slots" id="bagSlots"></div>
+            <div class="weight-row"><span>Вага</span><span class="num" id="bagWeight">0 / 3000 г</span></div>
+            <div class="weight-bar" id="bagBarWrap"><i id="bagBar"></i></div>
+            <p class="req-line"><svg class="ic" style="color:var(--blue)"><use href="#i-medcross"/></svg>Обов’язкові речі: <b class="num" id="bagReq">0/10</b> · комірки: <b class="num" id="bagSlotsCount">0/12</b></p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" id="bagCheck" type="button" style="flex:1"><svg class="ic"><use href="#i-shieldCheck"/></svg>Перевірити збірку</button>
+            <button class="btn btn-ghost btn-sm" id="bagReset" type="button"><svg class="ic"><use href="#i-refresh"/></svg>Скинути</button>
+          </div>
+          <span class="chip best-chip" id="bagBest"><svg class="ic"><use href="#i-star"/></svg>Рекорд: —</span>
+          <div class="verdict" id="bagVerdict" aria-live="polite"></div>
+          <p class="hint"><svg class="ic"><use href="#i-info"/></svg>Калію йодид — лише за офіційним розпорядженням при загрозі радіоактивного йоду. Легкозаймисті рідини, балони під тиском і скляна тара в рюкзаку — неприпустимі.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="ornament" style="background-color:#EFF6FF"></div>
+<footer>
+  <div class="wrap foot-in">
+    <span class="avatar">РА</span>
+    <div><b>Анікушин Роман Сергійович</b><p>викладач вищої категорії · інженер з ОП · відповідальний за ЦЗ<br>КЗ СОР «Шосткинський фаховий медичний коледж» · 2026–2027 н. р.</p></div>
+    <div class="foot-right"><svg class="flag-mini" viewBox="0 0 26 18"><rect width="26" height="9" fill="#0057B7"/><rect y="9" width="26" height="9" fill="#FFD700"/></svg>Модуль «Симулятори 2.0» до проєкту «Безпечний освітній простір»<br>Автономний HTML · без зовнішніх бібліотек · працює офлайн</div>
+  </div>
+</footer>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=(n,c)=>'<svg class="ic '+(c||'')+'" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const KEY='simlab2.v1';
+function load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){return null}}
+const DEF={sound:true,tab:'maze',maze:{best:0,plays:0},cloud:{safe:0,runs:0},ohm:{best:0,runs:0},fire:{best:0,plays:0},bag:{items:[],best:0,checked:0},vnp:{type:'f1',d:150}};
+let S=load();if(!S)S=JSON.parse(JSON.stringify(DEF));else{const d=JSON.parse(JSON.stringify(DEF));for(const k in d){if(!(k in S))S[k]=d[k]}for(const k of['maze','cloud','ohm','fire','bag','vnp']){for(const kk in d[k])if(!(k in S[k]))S[k][kk]=d[k][kk]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- ЗВУК ---------- */
+const SFX={ctx:null,master:null,
+ ensure(){if(!this.ctx){try{const AC=window.AudioContext||window.webkitAudioContext;this.ctx=new AC();this.master=this.ctx.createGain();this.master.gain.value=.5;this.master.connect(this.ctx.destination)}catch(e){}}if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume()},
+ tone(f,d,type,g,f2){if(!S.sound)return;this.ensure();if(!this.ctx)return;const t=this.ctx.currentTime,o=this.ctx.createOscillator(),gn=this.ctx.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);gn.gain.setValueAtTime(g||.12,t);gn.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(gn);gn.connect(this.master);o.start(t);o.stop(t+d+.02)},
+ noise(d,g,hp){if(!S.sound)return;this.ensure();if(!this.ctx)return;const t=this.ctx.currentTime,len=Math.floor(this.ctx.sampleRate*d),buf=this.ctx.createBuffer(1,len,this.ctx.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*(1-i/len);const src=this.ctx.createBufferSource();src.buffer=buf;const fl=this.ctx.createBiquadFilter();fl.type=hp?'highpass':'lowpass';fl.frequency.value=hp||900;const gn=this.ctx.createGain();gn.gain.value=g||.15;src.connect(fl);fl.connect(gn);gn.connect(this.master);src.start(t)},
+ play(n){if(!S.sound)return;switch(n){
+  case'click':this.tone(660,.06,'triangle',.07);break;
+  case'pick':this.tone(520,.09,'triangle',.1,880);break;
+  case'good':this.tone(523,.12,'sine',.12);setTimeout(()=>this.tone(784,.16,'sine',.12),110);break;
+  case'win':this.tone(523,.12,'sine',.12);setTimeout(()=>this.tone(659,.12,'sine',.12),120);setTimeout(()=>this.tone(784,.22,'sine',.13),240);break;
+  case'bad':this.tone(220,.22,'sawtooth',.1,140);break;
+  case'zap':this.noise(.25,.2,2400);this.tone(120,.25,'sawtooth',.14,60);break;
+  case'spray':this.noise(.7,.16,1400);break;
+  case'tick':this.tone(980,.05,'square',.06);break;
+  case'alarm':this.tone(440,.3,'triangle',.1,660);break;
+ }}};
+document.addEventListener('pointerdown',()=>SFX.ensure(),{once:true});
+document.addEventListener('keydown',()=>SFX.ensure(),{once:true});
+const soundBtn=$('#soundBtn');
+function renderSound(){soundBtn.classList.toggle('off',!S.sound);soundBtn.setAttribute('aria-pressed',String(S.sound));soundBtn.innerHTML=ic(S.sound?'vol':'volX')+'<span>Звук: '+(S.sound?'увімк.':'вимк.')+'</span>';}
+soundBtn.addEventListener('click',()=>{S.sound=!S.sound;save();renderSound();if(S.sound)SFX.play('click');toast(S.sound?'Звукові ефекти увімкнено.':'Звукові ефекти вимкнено.',{type:'warn'});});
+renderSound();
+
+/* ---------- ТОСТИ ---------- */
+const toastsEl=$('#toasts');
+function toast(msg,opt){opt=opt||{};const t=document.createElement('div');t.className='toast '+(opt.type||'');
+ const icn=opt.type==='ok'?'check':opt.type==='err'?'alert':opt.type==='warn'?'info':'info';
+ t.innerHTML='<span class="t-ic">'+ic(icn)+'</span><p>'+msg+'</p>'+(opt.action?'<button class="t-act" type="button">'+esc(opt.action.label)+'</button>':'')+'<button class="t-x" type="button" aria-label="Закрити">'+ic('x')+'</button><i class="t-life"></i>';
+ const life=opt.timeout||4600;$('.t-life',t).style.animationDuration=life+'ms';let dead=false;
+ const kill=()=>{if(dead)return;dead=true;clearTimeout(tm);t.classList.add('out');setTimeout(()=>t.remove(),260)};
+ const tm=setTimeout(kill,life);$('.t-x',t).addEventListener('click',kill);
+ if(opt.action)$('.t-act',t).addEventListener('click',()=>{opt.action.fn();kill()});
+ toastsEl.appendChild(t);while(toastsEl.children.length>4)toastsEl.firstChild.remove();}
+
+/* ---------- ТАБИ / ПРОГРЕС ---------- */
+const TABS=[
+ {id:'maze',n:1,icon:'shield',t:'Лабіринт евакуації',s:'міні-гра на час'},
+ {id:'cloud',n:2,icon:'wind',t:'Хімічна хмара',s:'вітер і щільність газу'},
+ {id:'ohm',n:3,icon:'bolt',t:'Закон Ома та електробезпека',s:'I = U / R наживо'},
+ {id:'fire',n:4,icon:'flame',t:'Вибір вогнегасника',s:'4 осередки пожежі'},
+ {id:'bag',n:5,icon:'bag',t:'Рюкзак безпеки',s:'drag-and-drop конструктор'}];
+function doneFlags(){return{maze:S.maze.best>0,cloud:S.cloud.safe>0,ohm:S.ohm.best>0,fire:S.fire.plays>0,bag:S.bag.checked>0}}
+function renderProgress(){const f=doneFlags();const n=Object.values(f).filter(Boolean).length;
+ $('#topProg').textContent=n+'/5';$('#labDone').textContent=n+'/5';
+ $('#labSegs').innerHTML=TABS.map(t=>'<span class="lp-seg'+(f[t.id]?' full':'')+'"><i style="width:'+(f[t.id]?100:0)+'%"></i></span>').join('');
+ $$('.tab-btn').forEach(b=>{const d=$('.done-dot',b);if(d)d.classList.toggle('ok',f[b.dataset.tab])});}
+const tabbar=$('#tabbar');
+tabbar.innerHTML=TABS.map(t=>'<button type="button" role="tab" class="tab-btn" data-tab="'+t.id+'" aria-selected="false" aria-controls="p-'+t.id+'"><i>'+t.n+'</i>'+ic(t.icon)+'<span>'+t.t+'<small>'+t.s+'</small></span><span class="done-dot"></span></button>').join('');
+let active=null;
+function setTab(id,scroll){if(!TABS.some(t=>t.id===id))id='maze';
+ if(active===id)return;
+ if(active==='maze')Maze.pause(true);
+ if(active==='cloud')Cloud.stopRun(true);
+ if(active==='ohm')Ohm.stopTimer();
+ if(active==='fire')Fire.finalizePending();
+ active=id;S.tab=id;save();
+ $$('.tab-btn').forEach(b=>{const on=b.dataset.tab===id;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on))});
+ TABS.forEach(t=>$('#p-'+t.id).classList.toggle('on',t.id===id));
+ history.replaceState(null,'','#tab-'+id);
+ if(id==='maze'){Maze.resize();Maze.draw()}
+ if(id==='cloud')Cloud.drawStatic();
+ if(id==='ohm'){Ohm.render();if(Ohm.phase==='live')Ohm.startTimer()}
+ if(id==='fire')Fire.render();
+ if(scroll)$('#lab2').scrollIntoView({behavior:REDUCED?'auto':'smooth'});}
+tabbar.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){SFX.play('click');setTab(b.dataset.tab,false)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){Maze.pause(true);Cloud.stopRun(true);Ohm.stopTimer()}});
+$('#resetAll').addEventListener('click',()=>{const snap=JSON.parse(JSON.stringify(S));
+ S.maze={best:0,plays:0};S.cloud={safe:0,runs:0};S.ohm={best:0,runs:0};S.fire={best:0,plays:0};S.bag={items:[],best:0,checked:0};save();
+ Maze.reset(true);Cloud.reset();Ohm.reset();Fire.restart();Bag.render();renderProgress();renderBests();
+ toast('Усі результати лабораторії скинуто.',{type:'warn',action:{label:'Відновити',fn:()=>{S=snap;save();Bag.render();Fire.restart();Ohm.reset();Cloud.reset();Maze.reset(true);renderProgress();renderBests();renderSound();toast('Результати відновлено.',{type:'ok'})}}});});
+function renderBests(){
+ $('#mazeBest').innerHTML=ic('star')+'Рекорд: '+(S.maze.best>0?S.maze.best+' балів':'—');
+ $('#cBest').innerHTML=ic('shieldCheck')+'Безпечних виходів: '+S.cloud.safe+' / спроб '+S.cloud.runs;
+ $('#ohmBest').innerHTML=ic('star')+'Найшвидше знеструмлення: '+(S.ohm.best>0?S.ohm.best.toFixed(1)+' с':'—');
+ $('#fireBest').innerHTML=ic('trophy')+'Рекорд: '+(S.fire.plays>0?S.fire.best+'/40':'—');
+ $('#bagBest').innerHTML=ic('star')+'Рекорд: '+(S.bag.checked>0?S.bag.best+'/120':'—');}
+
+/* ============================================================
+   1. ЛАБІРИНТ ЕВАКУАЦІЇ
+============================================================ */
+const Maze=(function(){
+ const MAP=["################","#S...#....#....#","#....#.P..#..B.#","#....#....#....#","##.####.###..###","#..............#","#..M...#####...#","#......#...#.###","###.####.W.#...#","#........W.K.D.#","################"];
+ const COLS=16,ROWS=11,T=40,W=640,H=440;
+ const cv=$('#mazeCanvas'),ctx=cv.getContext('2d'),wrap=$('#mazeWrap'),veil=$('#mazeVeil'),veilIn=$('#mazeVeilIn');
+ let st=null,raf=null,lastT=0,stepAcc=0,held={},path=[],scale=1,dpr=1,flash=0,shakeT=0,lastTickSec=99,glassCool={};
+ function fresh(){return{x:1,y:1,fx:1,fy:1,time:30,running:false,paused:false,over:false,panel:false,kit:false,bonus:false,glass:0,face:[1,0]}}
+ function tile(x,y){return(MAP[y]&&MAP[y][x])||'#'}
+ function find(ch){for(let y=0;y<ROWS;y++){const x=MAP[y].indexOf(ch);if(x>-1)return[x,y]}return null}
+ function bfs(sx,sy,tx,ty){if(tile(tx,ty)==='#')return null;const block=c=>c==='#'||c==='M'||c==='W';
+  if(block(tile(tx,ty))&&!(tx===sx&&ty===sy))return null;
+  const q=[[sx,sy]],prev={},seen={};seen[sx+','+sy]=1;
+  while(q.length){const[cx,cy]=q.shift();if(cx===tx&&cy===ty){const p=[];let k=tx+','+ty;while(k!==sx+','+sy){const[a,b]=k.split(',').map(Number);p.unshift([a,b]);k=prev[k]}return p}
+   [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const nx=cx+dx,ny=cy+dy,k=nx+','+ny;if(!seen[k]&&!block(tile(nx,ny))){seen[k]=1;prev[k]=cx+','+cy;q.push([nx,ny])}})}
+  return null}
+ function resize(){const r=wrap.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);scale=r.width/W;
+  cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.width*(H/W)*dpr);cv.style.height=(r.width*(H/W))+'px';draw()}
+ function setVeil(html){if(html){veilIn.innerHTML=html;veil.classList.add('show')}else veil.classList.remove('show')}
+ function hud(){const t=Math.max(0,st.time);$('#mazeTime').textContent=t.toFixed(1)+' с';$('#mazeTime').classList.toggle('low',st.running&&t<=5);
+  const bar=$('#mazeBar');bar.style.width=(t/30*100)+'%';const bw=$('#mazeBarWrap');bw.classList.toggle('mid',t<=15&&t>5);bw.classList.toggle('low',t<=5);
+  $('#objPanel').classList.toggle('done',st.panel);$('#objKit').classList.toggle('done',st.kit);$('#objShelter').classList.toggle('done',st.over&&st.won);}
+ function step(dx,dy){const nx=st.x+dx,ny=st.y+dy,c=tile(nx,ny);st.face=[dx,dy];
+  if(c==='#')return;
+  st.x=nx;st.y=ny;
+  if(c==='P'&&!st.panel){st.panel=true;SFX.play('pick');toast('Рубильник вимкнено — лабораторію знеструмлено ✔',{type:'ok'});}
+  if(c==='K'&&!st.kit){st.kit=true;SFX.play('pick');toast('Аптечку підхоплено ✔',{type:'ok'});}
+  if(c==='B'&&!st.bonus){st.bonus=true;st.time=Math.min(30,st.time+5);SFX.play('pick');toast('Вода +5 секунд до таймера!',{type:'ok'});}
+  if(c==='W'){const k=nx+','+ny,now=performance.now();if(!glassCool[k]||now-glassCool[k]>1500){glassCool[k]=now;st.glass++;st.time-=4;flash=1;shakeT=.4;SFX.play('bad');toast('Скло розбитого вікна! −4 с. Тримайтеся подалі від вікон.',{type:'err'});}}
+  if(c==='M'){fail('Ви ступили на підозрілий предмет. У реальності це смертельний ризик: «Не підходь! Не чіпай! Не панікуй!» — обходьте лише перевіреною дорогою.');return}
+  if(c==='D'){if(st.panel&&st.kit)win();else{toast('Укриття приймає лише після завдань: '+(st.panel?'':'рубильник ')+(st.kit?'':'аптечка'),{type:'warn'});}}
+  hud();}
+ function loop(t){raf=requestAnimationFrame(loop);const dt=Math.min(.05,(t-lastT)/1000||0);lastT=t;
+  if(!st.running||st.paused)return;
+  st.time-=dt;flash=Math.max(0,flash-dt*2);shakeT=Math.max(0,shakeT-dt);
+  const sec=Math.ceil(st.time);if(st.time<=5&&sec!==lastTickSec){lastTickSec=sec;SFX.play('tick')}
+  if(st.time<=0){st.time=0;fail('Час вичерпано. В укритті потрібно бути за 3–5 хвилин, а на тренуванні — за 30 секунд. Спробуйте ще раз!');return}
+  stepAcc+=dt;const CAD=.13;
+  while(stepAcc>=CAD){stepAcc-=CAD;
+   let dx=0,dy=0;
+   if(held.up)dy=-1;else if(held.down)dy=1;else if(held.left)dx=-1;else if(held.right)dx=1;
+   if(dx||dy){path=[];step(dx,dy)}
+   else if(path.length){const[nx,ny]=path.shift();step(nx-st.x,ny-st.y)}
+   if(st.over)break;}
+  st.fx+=(st.x-st.fx)*Math.min(1,dt*14);st.fy+=(st.y-st.fy)*Math.min(1,dt*14);
+  hud();draw(t);}
+ function ensureLoop(){if(raf==null){lastT=performance.now();raf=requestAnimationFrame(loop)}}
+ function stopLoop(){if(raf!=null){cancelAnimationFrame(raf);raf=null}}
+ function draw(t){t=t||performance.now();ctx.setTransform(dpr*scale,0,0,dpr*scale,0,0);ctx.clearRect(0,0,W,H);
+  let ox=0,oy=0;if(shakeT>0&&!REDUCED){ox=(Math.random()-.5)*8*shakeT;oy=(Math.random()-.5)*8*shakeT}
+  ctx.save();ctx.translate(ox,oy);
+  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const c=tile(x,y),px=x*T,py=y*T;
+   if(c==='#'){ctx.fillStyle='#1E3A8A';ctx.fillRect(px,py,T,T);ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(px,py,T,4);}
+   else{ctx.fillStyle=(x+y)%2?'#F1F5F9':'#F8FAFC';ctx.fillRect(px,py,T,T);ctx.strokeStyle='#E2E8F0';ctx.strokeRect(px+.5,py+.5,T-1,T-1);}}
+  ctx.fillStyle='#94A3B8';ctx.font='700 10px Segoe UI,Arial';
+  ctx.fillText('КЛАС',1.2*T,1.05*T);ctx.fillText('ЛАБОРАТОРІЯ',6.1*T,1.05*T);ctx.fillText('КАБІНЕТ',11.2*T,1.05*T);ctx.fillText('КОРИДОР',5.5*T,5.9*T);ctx.fillText('СКЛО!',8.15*T,7.05*T);
+  const pulse=.5+.5*Math.sin(t/300);
+  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const c=tile(x,y),cx=x*T+T/2,cy=y*T+T/2;
+   if(c==='W'){ctx.fillStyle='#BAE6FD';ctx.fillRect(x*T+2,y*T+2,T-4,T-4);ctx.strokeStyle='rgba(220,38,38,'+(.4+.4*pulse)+')';ctx.lineWidth=2;ctx.strokeRect(x*T+3,y*T+3,T-6,T-6);ctx.strokeStyle='#0284C7';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx-10,cy-10);ctx.lineTo(cx+2,cy);ctx.lineTo(cx-4,cy+10);ctx.moveTo(cx+8,cy-8);ctx.lineTo(cx+3,cy+6);ctx.stroke();}
+   if(c==='P'){ctx.fillStyle=st.panel?'#94A3B8':'#FFD700';ctx.strokeStyle='#B45309';ctx.lineWidth=2;rr(cx-12,cy-14,24,28,5);ctx.fill();ctx.stroke();ctx.strokeStyle=st.panel?'#F8FAFC':'#7A4D00';ctx.lineWidth=2.5;ctx.beginPath();if(st.panel){ctx.moveTo(cx-6,cy);ctx.lineTo(cx-1,cy+5);ctx.lineTo(cx+7,cy-6)}else{ctx.moveTo(cx+3,cy-9);ctx.lineTo(cx-4,cy+1);ctx.lineTo(cx+2,cy+1);ctx.lineTo(cx-3,cy+9)}ctx.stroke();}
+   if(c==='K'&&!st.kit){ctx.fillStyle='#fff';ctx.strokeStyle='#DC2626';ctx.lineWidth=2;rr(cx-12,cy-10,24,20,5);ctx.fill();ctx.stroke();ctx.fillStyle='#DC2626';ctx.fillRect(cx-2.5,cy-7,5,14);ctx.fillRect(cx-7,cy-2.5,14,5);}
+   if(c==='B'&&!st.bonus){ctx.fillStyle='#7DD3FC';ctx.strokeStyle='#0284C7';ctx.lineWidth=2;rr(cx-7,cy-11,14,22,5);ctx.fill();ctx.stroke();ctx.fillStyle='#0284C7';ctx.fillRect(cx-4,cy-14,8,4);}
+   if(c==='M'){ctx.fillStyle='#5F6B45';ctx.beginPath();ctx.arc(cx,cy,10,0,7);ctx.fill();ctx.strokeStyle='#3F4A2A';ctx.lineWidth=2;ctx.stroke();ctx.strokeStyle='rgba(220,38,38,'+(.5+.5*pulse)+')';ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(cx,cy,15,0,7);ctx.stroke();ctx.setLineDash([]);}
+   if(c==='D'){ctx.fillStyle='#16A34A';rr(x*T+3,y*T+3,T-6,T-6,7);ctx.fill();ctx.fillStyle='#FFD700';ctx.beginPath();ctx.moveTo(cx,cy-11);ctx.lineTo(cx+9,cy-6);ctx.lineTo(cx+9,cy+2);ctx.quadraticCurveTo(cx+9,cy+9,cx,cy+12);ctx.quadraticCurveTo(cx-9,cy+9,cx-9,cy+2);ctx.lineTo(cx-9,cy-6);ctx.closePath();ctx.fill();ctx.fillStyle='#14532D';ctx.font='800 7px Segoe UI,Arial';ctx.textAlign='center';ctx.fillText('УКРИТТЯ',cx,y*T+T-5);ctx.textAlign='left';}}
+  if(path.length){ctx.fillStyle='rgba(245,158,11,.85)';path.forEach(([x,y])=>{ctx.beginPath();ctx.arc(x*T+T/2,y*T+T/2,3.5,0,7);ctx.fill()});}
+  const px=st.fx*T+T/2,py=st.fy*T+T/2;
+  ctx.fillStyle='rgba(0,87,183,.18)';ctx.beginPath();ctx.arc(px,py,17,0,7);ctx.fill();
+  ctx.fillStyle='#0057B7';ctx.beginPath();ctx.arc(px,py,12,0,7);ctx.fill();
+  ctx.strokeStyle='#FFD700';ctx.lineWidth=3;ctx.stroke();
+  ctx.fillStyle='#FFD700';ctx.beginPath();ctx.arc(px+st.face[0]*7,py+st.face[1]*7,3.5,0,7);ctx.fill();
+  ctx.restore();
+  if(flash>0){ctx.fillStyle='rgba(220,38,38,'+(flash*.3)+')';ctx.fillRect(0,0,W,H)}}
+ function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+ function start(){st=fresh();st.running=true;path=[];held={};glassCool={};lastTickSec=99;stepAcc=0;setVeil(null);S.maze.plays++;save();hud();ensureLoop();SFX.play('alarm');wrap.focus({preventScroll:true});}
+ function pause(silent){if(!st||!st.running||st.over||st.paused)return;st.paused=true;held={};
+  setVeil('<span class="veil-ic" style="background:var(--gold-tint);color:#8A5A00">'+ic('pause')+'</span><h3>Пауза</h3><p>Таймер зупинено. Продовжуйте, коли будете готові.</p><button class="btn btn-primary" type="button" data-mz="resume">'+ic('play')+'Продовжити</button>');
+  if(!silent)SFX.play('click');}
+ function resume(){if(!st||!st.paused)return;st.paused=false;setVeil(null);lastT=performance.now();wrap.focus({preventScroll:true});SFX.play('click')}
+ function win(){st.over=true;st.won=true;st.running=false;held={};
+  const score=Math.max(0,Math.round(100+st.time*10+(st.bonus?40:0)-st.glass*15));
+  const rec=score>S.maze.best;if(rec)S.maze.best=score;save();renderBests();renderProgress();SFX.play('win');hud();
+  setVeil('<span class="veil-ic" style="background:var(--green-tint);color:var(--green-deep)">'+ic('shieldCheck')+'</span><h3>Ви в укритті!</h3><div class="veil-score num">'+score+' балів</div><p>Рубильник вимкнено, аптечку взято, час у запасі: '+st.time.toFixed(1)+' с. Порушень (скло): '+st.glass+'.'+(rec?' <b>Новий рекорд!</b>':'')+'</p><button class="btn btn-gold" type="button" data-mz="start">'+ic('refresh')+'Ще раз</button>');}
+ function fail(reason){st.over=true;st.won=false;st.running=false;held={};SFX.play('bad');hud();
+  setVeil('<span class="veil-ic" style="background:var(--red-tint);color:var(--red)">'+ic('alert')+'</span><h3>Евакуацію провалено</h3><p>'+reason+'</p><button class="btn btn-primary" type="button" data-mz="start">'+ic('refresh')+'Спробувати знову</button>');}
+ function reset(silent){stopLoop();st=fresh();path=[];held={};hud();
+  setVeil('<span class="veil-ic" style="background:var(--blue-tint);color:var(--blue-deep)">'+ic('shield')+'</span><h3>Безпечний шлях в укриття</h3><p>30 секунд. Вимкніть рубильник (жовтий щиток), візьміть аптечку, оминайте скло й підозрілий предмет — і в укриття!</p><button class="btn btn-primary" type="button" data-mz="start">'+ic('play')+'Почати евакуацію</button>');
+  draw();if(!silent)SFX.play('click');}
+ veilIn.addEventListener('click',e=>{const b=e.target.closest('[data-mz]');if(!b)return;if(b.dataset.mz==='start')start();else resume()});
+ $('#mazeStart').addEventListener('click',()=>{if(st&&st.paused)resume();else start()});
+ $('#mazeRestart').addEventListener('click',()=>start());
+ $('#dpPause').addEventListener('click',()=>{if(!st||!st.running||st.over)return;st.paused?resume():pause()});
+ const dirMap={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+ $$('#dpad [data-dir]').forEach(b=>{const d=b.dataset.dir;
+  const on=e=>{e.preventDefault();held[d]=true;b.classList.add('held');if(st&&st.paused)resume()};
+  const off=()=>{held[d]=false;b.classList.remove('held')};
+  b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);});
+ window.addEventListener('keydown',e=>{if(active!=='maze'||!st||!st.running||st.over)return;
+  if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  const k=e.key.toLowerCase();let d=null;
+  if(k==='arrowup'||k==='w'||k==='ц')d='up';else if(k==='arrowdown'||k==='s'||k==='і')d='down';else if(k==='arrowleft'||k==='a'||k==='ф')d='left';else if(k==='arrowright'||k==='d'||k==='в')d='right';
+  else if(k===' '||k==='escape'){e.preventDefault();st.paused?resume():pause();return}
+  if(d){e.preventDefault();if(st.paused)resume();held[d]=true;}});
+ window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();
+  if(k==='arrowup'||k==='w'||k==='ц')held.up=false;if(k==='arrowdown'||k==='s'||k==='і')held.down=false;
+  if(k==='arrowleft'||k==='a'||k==='ф')held.left=false;if(k==='arrowright'||k==='d'||k==='в')held.right=false;});
+ cv.addEventListener('pointerdown',e=>{if(!st||!st.running||st.over||st.paused)return;
+  const r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*COLS),y=Math.floor((e.clientY-r.top)/r.height*ROWS);
+  const p=bfs(st.x,st.y,x,y);if(p&&p.length){path=p;SFX.play('click')}else if(tile(x,y)!=='#')toast('Автошлях туди небезпечний або неможливий — обходьте скло й предмет вручну.',{type:'warn'});});
+ window.addEventListener('resize',()=>{if(active==='maze')resize()});
+ st=fresh();reset(true);resize();
+ return{start,pause,reset,resize,draw};
+})();
+
+/* ---------- ВНП ЛІНІЙКА ---------- */
+const VNP=(function(){
+ const TYPES=[
+  {id:'pfm',name:'ПФМ-1 «Пелюстка»',lethal:2,frag:10,blast:20,safe:100,note:'Ураження стопи при наступанні; маскується під іграшку/листок.'},
+  {id:'f1',name:'Граната Ф-1',lethal:10,frag:200,blast:25,safe:200,note:'Уламки розлітаються до 200 м — «безпечних 20 метрів» не існує.'},
+  {id:'s152',name:'Снаряд 152 мм',lethal:40,frag:500,blast:80,safe:500,note:'Вирва до 6 м; уламки — понад 500 м. Відходьте за капітальне укриття.'},
+  {id:'tm',name:'Протитанкова міна ТМ-62',lethal:15,frag:100,blast:40,safe:300,note:'6–8 кг вибухівки; чутливі підривники спрацьовують і від людини.'}];
+ const svg=$('#vnpSvg'),range=$('#vnpRange');
+ function cur(){return TYPES.find(t=>t.id===S.vnp.type)||TYPES[1]}
+ function renderTypes(){$('#vnpTypes').innerHTML=TYPES.map(t=>'<button type="button" class="vnp-type'+(t.id===S.vnp.type?' on':'')+'" data-vt="'+t.id+'">'+t.name+'</button>').join('')}
+ function pct(v){return 60+v/500*560}
+ function render(){const t=cur(),d=S.vnp.d;range.value=d;range.style.setProperty('--p',(d/500*100)+'%');
+  $('#vnpDist').innerHTML=d+' м'+( $('#vnpStepsToggle').checked?'<small>≈ '+Math.round(d/0.7)+' кроків</small>':'<small>дистанція від предмета</small>');
+  let h='<defs><linearGradient id="vgSafe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#16A34A" stop-opacity=".28"/><stop offset="1" stop-color="#16A34A" stop-opacity=".12"/></linearGradient></defs>';
+  h+='<rect x="'+pct(t.safe)+'" y="26" width="'+(pct(500)-pct(t.safe))+'" height="86" fill="url(#vgSafe)" rx="6"/>';
+  h+='<rect x="'+pct(0)+'" y="26" width="'+(pct(t.blast)-pct(0))+'" height="86" fill="#F59E0B" opacity=".16" rx="6"/>';
+  h+='<rect x="'+pct(0)+'" y="40" width="'+(pct(t.frag)-pct(0))+'" height="58" fill="#EA580C" opacity=".2" rx="6"/>';
+  h+='<rect x="'+pct(0)+'" y="54" width="'+(pct(t.lethal)-pct(0))+'" height="30" fill="#DC2626" opacity=".55" rx="5"/>';
+  for(let m=0;m<=500;m+=50){const x=pct(m);h+='<line x1="'+x+'" y1="112" x2="'+x+'" y2="120" stroke="#64748B" stroke-width="1.5"/><text x="'+x+'" y="134" font-size="10" font-weight="700" fill="#64748B" text-anchor="middle" font-family="Segoe UI,Arial">'+m+'</text>'}
+  h+='<line x1="60" y1="112" x2="620" y2="112" stroke="#334155" stroke-width="2"/>';
+  h+='<text x="60" y="18" font-size="10.5" font-weight="800" fill="#B91C1C" font-family="Segoe UI,Arial">СМЕРТЕЛЬНА ЗОНА · 0–'+t.lethal+' м</text>';
+  h+='<text x="'+Math.min(pct(t.frag)+6,470)+'" y="52" font-size="10" font-weight="800" fill="#C2410C" font-family="Segoe UI,Arial">уламки ≤ '+t.frag+' м</text>';
+  h+='<text x="'+Math.min(pct(t.blast)+6,500)+'" y="34" font-size="10" font-weight="800" fill="#B45309" font-family="Segoe UI,Arial">хвиля ≤ '+t.blast+' м</text>';
+  h+='<text x="'+(pct(t.safe)+8)+'" y="18" font-size="10.5" font-weight="800" fill="#15803D" font-family="Segoe UI,Arial">відхід ≥ '+t.safe+' м'+(t.safe>=500?'+':'')+'</text>';
+  const mx=pct(d);
+  h+='<g transform="translate('+mx+',0)"><line x1="0" y1="24" x2="0" y2="112" stroke="#0057B7" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="0" cy="152" r="7" fill="#0057B7"/><path d="M0 145v-8" stroke="#0057B7" stroke-width="2.5"/><circle cx="0" cy="18" r="11" fill="#0057B7"/><text x="0" y="22" font-size="10" font-weight="800" fill="#FFD700" text-anchor="middle" font-family="Segoe UI,Arial">Ви</text></g>';
+  svg.innerHTML=h;
+  const v=$('#vnpVerdict');let cls,ttl,txt;
+  if(d<=t.lethal){cls='bad';ttl='Смертельна зона';txt='На цій відстані ураження практично неминуче. Не наближайтеся взагалі!'}
+  else if(d<=t.frag){cls='bad';ttl='Зона розльоту уламків';txt='Уламки дістають сюди. Відходьте щонайменше на '+t.safe+' м за укриття або складки місцевості.'}
+  else if(d<=t.blast){cls='warn';ttl='Дія вибухової хвилі';txt='Хвиля травмує навіть без уламків. Продовжуйте відхід до '+t.safe+' м.'}
+  else if(d<t.safe){cls='warn';ttl='Умовно безпечно, але відходьте далі';txt='Мінімальна безпечна дистанція евакуації для цього предмета — '+t.safe+' м'+(t.safe>=500?' і більше':'')+'.'}
+  else{cls='good';ttl='Поза межами розрахункових зон';txt='Ви за мінімальною безпечною дистанцією ('+t.safe+' м). Усе одно не наближайтеся та викличте 101/102.'}
+  v.className='verdict vnp-verdict show '+cls;
+  v.innerHTML='<h4>'+ic(cls==='good'?'shieldCheck':cls==='warn'?'alert':'ban')+' '+ttl+' · '+d+' м</h4><p>'+txt+' '+t.note+'</p>';}
+ $('#vnpTypes').addEventListener('click',e=>{const b=e.target.closest('[data-vt]');if(!b)return;S.vnp.type=b.dataset.vt;save();renderTypes();render();SFX.play('click')});
+ range.addEventListener('input',()=>{S.vnp.d=+range.value;save();render()});
+ $('#vnpStepsToggle').addEventListener('change',render);
+ renderTypes();render();
+ return{render};
+})();
+
+/* ============================================================
+   2. ХІМІЧНА ХМАРА
+============================================================ */
+const Cloud=(function(){
+ const cv=$('#cloudCanvas'),ctx=cv.getContext('2d');const W=660,H=430;
+ const DIRS=[{a:0,l:'Пн ↑'},{a:45,l:'Пн-Сх ↗'},{a:90,l:'Сх →'},{a:135,l:'Пд-Сх ↘'},{a:180,l:'Пд ↓'},{a:225,l:'Пд-Зх ↙'},{a:270,l:'Зх ←'},{a:315,l:'Пн-Зх ↖'}];
+ const FLOORS={basement:{l:'Підвал',y:330},f1:{l:'1-й поверх',y:280},f3:{l:'3-й поверх',y:225},roof:{l:'Дах',y:180}};
+ const FF={nh3:{basement:.25,f1:.6,f3:1.15,roof:1.45},cl2:{basement:1.6,f1:1.2,f3:.4,roof:.12}};
+ const BANDF={dry:.85,water:.55,acid:0,soda:0};
+ let cfg={sub:'nh3',wind:90,speed:4,int:2,floor:'f1',move:'perp',band:'acid'};
+ let run=null,raf=null,lastT=0,dpr=1,scale=1;
+ const SRC={x:110,y:250},BLD={x:470,y:170,w:130,h:190};
+ function windVec(){const r=(cfg.wind-90)*Math.PI/180;return[Math.cos(r),Math.sin(r)]}
+ function resize(){const r=cv.parentElement.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);scale=r.width/W;cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.width*H/W*dpr);cv.style.height=(r.width*H/W)+'px';drawStatic()}
+ function segInit(id,key,cast){const el=$(id);el.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||run)return;cfg[key]=cast?cast(b.dataset.v):b.dataset.v;sync();SFX.play('click')});}
+ segInit('#cSub','sub');segInit('#cInt','int',Number);segInit('#cFloor','floor');segInit('#cMove','move');segInit('#cBand','band');
+ function sync(){
+  $$('#cSub button').forEach(b=>b.classList.toggle('on',b.dataset.v===cfg.sub));
+  $$('#cInt button').forEach(b=>b.classList.toggle('on',+b.dataset.v===cfg.int));
+  $$('#cFloor button').forEach(b=>b.classList.toggle('on',b.dataset.v===cfg.floor));
+  $$('#cMove button').forEach(b=>b.classList.toggle('on',b.dataset.v===cfg.move));
+  $$('#cBand button').forEach(b=>b.classList.toggle('on',b.dataset.v===cfg.band));
+  const d=DIRS.find(x=>x.a===cfg.wind)||DIRS[2];$('#cWindLbl').textContent=d.l;
+  $('#cArrow').style.transform='rotate('+cfg.wind+'deg)';
+  $('#cSpeedVal').textContent=cfg.speed+' м/с';const sp=$('#cSpeed');sp.value=cfg.speed;sp.style.setProperty('--p',((cfg.speed-1)/9*100)+'%');
+  drawStatic();}
+ const dial=$('#cDial');
+ DIRS.forEach(d=>{const r=(d.a-90)*Math.PI/180,x=75+Math.cos(r)*66,y=75+Math.sin(r)*66;
+  const b=document.createElement('button');b.type='button';b.textContent=d.l.split(' ')[0];b.title='Вітер: '+d.l;b.dataset.a=d.a;
+  b.style.left=(x/150*100)+'%';b.style.top=(y/150*100)+'%';
+  b.addEventListener('click',()=>{if(run)return;cfg.wind=d.a;sync();SFX.play('click')});dial.appendChild(b);});
+ function syncDial(){$$('#cDial button').forEach(b=>b.classList.toggle('on',+b.dataset.a===cfg.wind))}
+ $('#cSpeed').addEventListener('input',e=>{if(run)return;cfg.speed=+e.target.value;sync()});
+ function puffColor(){return cfg.sub==='nh3'?'13,148,136':'124,154,30'}
+ function userPos(){return run?{x:run.ux,y:run.uy}:{x:BLD.x+BLD.w/2,y:FLOORS[cfg.floor].y}}
+ function concAt(x,y){if(!run)return 0;let c=0;for(const p of run.puffs){const dx=x-p.x,dy=y-p.y;c+=p.a*Math.exp(-(dx*dx+dy*dy)/(p.r*p.r))}return Math.min(1.6,c)}
+ function drawBase(t){ctx.setTransform(dpr*scale,0,0,dpr*scale,0,0);ctx.clearRect(0,0,W,H);
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#F0F7FF');g.addColorStop(1,'#F8FAFC');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#E8E2CE';ctx.fillRect(0,352,W,78);ctx.strokeStyle='#C9BFA0';ctx.beginPath();ctx.moveTo(0,352);ctx.lineTo(W,352);ctx.stroke();
+  ctx.fillStyle='#CBD5E1';ctx.fillRect(0,352,W,4);
+  ctx.fillStyle='#94A3B8';ctx.font='700 10px Segoe UI,Arial';ctx.fillText('ПРОМЗОНА · ДЖЕРЕЛО ВИКИДУ',30,382);ctx.fillText('ТЕРИТОРІЯ КОЛЕДЖУ',470,382);
+  ctx.fillStyle='#64748B';rr(SRC.x-26,SRC.y-14,52,40,10);ctx.fill();ctx.fillStyle='#475569';rr(SRC.x-18,SRC.y-30,36,20,7);ctx.fill();
+  ctx.fillStyle=cfg.sub==='nh3'?'#0D9488':'#7C9A1E';ctx.font='800 12px Segoe UI,Arial';ctx.textAlign='center';ctx.fillText(cfg.sub==='nh3'?'NH₃':'Cl₂',SRC.x,SRC.y+8);ctx.textAlign='left';
+  ctx.fillStyle='#fff';ctx.strokeStyle='#0057B7';ctx.lineWidth=2.5;rr(BLD.x,BLD.y,BLD.w,BLD.h,8);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#1E3A8A';rr(BLD.x,BLD.y-16,BLD.w,18,6);ctx.fill();ctx.fillStyle='#FFD700';ctx.font='800 10px Segoe UI,Arial';ctx.textAlign='center';ctx.fillText('КОЛЕДЖ',BLD.x+BLD.w/2,BLD.y-3);ctx.textAlign='left';
+  const fl=[['roof','Дах',186],['f3','3-й',228],['f1','1-й',282],['basement','Підвал',336]];
+  fl.forEach(([k,l,y])=>{ctx.strokeStyle='#DBEAFE';ctx.beginPath();ctx.moveTo(BLD.x+6,y+18);ctx.lineTo(BLD.x+BLD.w-6,y+18);ctx.stroke();
+   ctx.fillStyle=k===cfg.floor?'#0057B7':'#94A3B8';ctx.font=(k===cfg.floor?'800':'700')+' 10px Segoe UI,Arial';ctx.fillText(l,BLD.x+10,y+4);
+   let c=0;if(run){c=Math.min(1,concAt(BLD.x+BLD.w/2,y)*FF[cfg.sub][k]);ctx.fillStyle='rgba('+(cfg.sub==='nh3'?'13,148,136':'124,154,30')+','+(c*.55)+')';ctx.fillRect(BLD.x+44,y-10,BLD.w-52,24);}
+   ctx.fillStyle='#64748B';ctx.font='700 9px Segoe UI,Arial';ctx.fillText(Math.round(c*100)+'%',BLD.x+BLD.w-30,y+4);});
+  const[wx,wy]=windVec();
+  ctx.save();ctx.translate(52,52);ctx.fillStyle='#fff';ctx.strokeStyle='#D6E4FF';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,30,0,7);ctx.fill();ctx.stroke();
+  ctx.rotate(Math.atan2(wy,wx));ctx.strokeStyle='#0057B7';ctx.lineWidth=3.5;ctx.beginPath();ctx.moveTo(-16,0);ctx.lineTo(16,0);ctx.moveTo(16,0);ctx.lineTo(8,-6);ctx.moveTo(16,0);ctx.lineTo(8,6);ctx.stroke();ctx.restore();
+  ctx.fillStyle='#64748B';ctx.font='700 9px Segoe UI,Arial';ctx.fillText('ВІТЕР '+cfg.speed+' м/с',26,96);
+  if(!run){ctx.strokeStyle='rgba(22,163,74,.8)';ctx.lineWidth=3;ctx.setLineDash([7,6]);
+   const px=-wy,py=wx,s=Math.sign((BLD.x+65-SRC.x)*px+(FLOORS[cfg.floor].y-SRC.y)*py)||1;
+   const ux=BLD.x+65,uy=FLOORS[cfg.floor].y;ctx.beginPath();ctx.moveTo(ux,uy);ctx.lineTo(ux+px*s*70,uy+py*s*70);ctx.stroke();ctx.setLineDash([]);
+   ctx.fillStyle='#16A34A';ctx.beginPath();ctx.arc(ux+px*s*70,uy+py*s*70,5,0,7);ctx.fill();}
+  const u=userPos();
+  ctx.fillStyle='rgba(0,87,183,.18)';ctx.beginPath();ctx.arc(u.x,u.y,15,0,7);ctx.fill();
+  ctx.fillStyle='#0057B7';ctx.beginPath();ctx.arc(u.x,u.y,9,0,7);ctx.fill();ctx.strokeStyle='#FFD700';ctx.lineWidth=2.5;ctx.stroke();
+  ctx.fillStyle='#1E3A8A';ctx.font='800 9px Segoe UI,Arial';ctx.textAlign='center';ctx.fillText('ВИ',u.x,u.y-16);ctx.textAlign='left';}
+ function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+ function drawStatic(){if(run)return;drawBase();syncDial();}
+ function startRun(){if(run)return;
+  const[wx,wy]=windVec();const u={x:BLD.x+BLD.w/2,y:FLOORS[cfg.floor].y};
+  let mv=[0,0];const sp=26;
+  if(cfg.move==='against')mv=[-wx*sp,-wy*sp];else if(cfg.move==='with')mv=[wx*sp,wy*sp];
+  else if(cfg.move==='perp'){const px=-wy,py=wx,s=Math.sign((u.x-SRC.x)*px+(u.y-SRC.y)*py)||1;mv=[px*s*sp,py*s*sp]}
+  run={t:0,dur:9,puffs:[],spawn:0,ux:u.x,uy:u.y,mv,dose:0,peak:0,wx,wy};
+  $('#cRun').hidden=true;$('#cStop').hidden=false;$$('#cloudCtl button,#cloudCtl input').forEach(el=>{if(el.id!=='cStop')el.disabled=true});
+  $('#cVerdict').className='verdict';SFX.play('alarm');lastT=performance.now();if(raf==null)raf=requestAnimationFrame(loop);}
+ function loop(t){raf=requestAnimationFrame(loop);const dt=Math.min(.05,(t-lastT)/1000||0);lastT=t;if(!run)return;
+  run.t+=dt;run.spawn-=dt;
+  const rate=[0,.34,.22,.14][cfg.int];
+  if(run.spawn<=0&&run.t<run.dur-1.2){run.spawn=rate;run.puffs.push({x:SRC.x+(Math.random()-.5)*14,y:SRC.y+(Math.random()-.5)*14,r:10,a:.55,vx:run.wx*(18+cfg.speed*9)+(Math.random()-.5)*8,vy:run.wy*(18+cfg.speed*9)+(Math.random()-.5)*8,g:[0,14,22,30][cfg.int]})}
+  for(const p of run.puffs){p.x+=p.vx*dt;p.y+=p.vy*dt;p.r=Math.min(p.g+34,p.r+13*dt);p.a=Math.max(0,p.a-.045*dt)}
+  run.puffs=run.puffs.filter(p=>p.a>.02&&p.x>-80&&p.x<W+80&&p.y>-80&&p.y<H+80);
+  run.ux=clamp(run.ux+run.mv[0]*dt,20,W-20);run.uy=clamp(run.uy+run.mv[1]*dt,120,345);
+  const bandCorrect=(cfg.sub==='nh3'&&cfg.band==='acid')||(cfg.sub==='cl2'&&cfg.band==='soda');
+  const bf=bandCorrect?.25:(BANDF[cfg.band]||.85);
+  const eff=concAt(run.ux,run.uy)*FF[cfg.sub][cfg.floor]*bf;
+  run.dose+=eff*dt;run.peak=Math.max(run.peak,eff);
+  $('#cGauge').style.width=Math.min(100,eff/1.2*100)+'%';$('#cConcVal').textContent=Math.round(Math.min(1,concAt(run.ux,run.uy))*100)+'%';
+  drawBase(t);
+  for(const p of run.puffs){const gr=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);gr.addColorStop(0,'rgba('+puffColor()+','+p.a+')');gr.addColorStop(1,'rgba('+puffColor()+',0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();}
+  const u={x:run.ux,y:run.uy};ctx.fillStyle='#0057B7';ctx.beginPath();ctx.arc(u.x,u.y,9,0,7);ctx.fill();ctx.strokeStyle='#FFD700';ctx.lineWidth=2.5;ctx.stroke();
+  ctx.fillStyle='#1E3A8A';ctx.font='800 9px Segoe UI,Arial';ctx.textAlign='center';ctx.fillText('ВИ',u.x,u.y-16);ctx.textAlign='left';
+  ctx.fillStyle='#334155';ctx.font='800 12px Segoe UI,Arial';ctx.fillText('t = '+run.t.toFixed(1)+' с / '+run.dur+' с',W-130,26);
+  if(run.t>=run.dur)finish(false);}
+ function stopRun(silent){if(!run)return;finish(true,silent)}
+ function finish(aborted,silent){if(!run)return;const r=run;run=null;
+  if(raf!=null){cancelAnimationFrame(raf);raf=null}
+  $('#cRun').hidden=false;$('#cStop').hidden=true;$$('#cloudCtl button,#cloudCtl input').forEach(el=>el.disabled=false);
+  $('#cGauge').style.width='0%';$('#cConcVal').textContent='0%';
+  if(aborted){drawStatic();if(!silent)toast('Моделювання перервано.',{type:'warn'});return}
+  S.cloud.runs++;
+  const bandCorrect=(cfg.sub==='nh3'&&cfg.band==='acid')||(cfg.sub==='cl2'&&cfg.band==='soda');
+  const safe=r.peak<.3&&r.dose<.9;const mid=!safe&&r.peak<.75;
+  if(safe)S.cloud.safe++;save();renderBests();renderProgress();
+  const subL=cfg.sub==='nh3'?'Аміак (NH₃)':'Хлор (Cl₂)';
+  const bandTxt=bandCorrect?('Правильно: '+(cfg.sub==='nh3'?'лужний аміак нейтралізують слабкою кислотою — 2% лимонна/оцтова':'кислотний хлор нейтралізують слабкою основою — 2% питна сода')+'.'):('Помилка пов’язки: для '+subL+' потрібна '+(cfg.sub==='nh3'?'2% лимонна/оцтова кислота':'2% сода')+', а ви обрали «'+({dry:'суха',water:'вода',acid:'лимонна 2%',soda:'сода 2%'})[cfg.band]+'».');
+  const floorTxt=cfg.sub==='nh3'?'Аміак легший за повітря й піднімається: підвал і нижні поверхні безпечніші, дах — найгірше.':'Хлор важчий за повітря й стікає вниз: підвал — пастка, піднімайтеся на верхні поверхи.';
+  const moveTxt={perp:'Перпендикулярно вітру — правильний вихід із плями забруднення.',against:'Проти вітру ви йшли на джерело — небезпечно.',with:'За вітром ви лишалися в хмарі — так не виходять із зони.',stay:'Залишитись на місці в плямі — набрана доза.'}[cfg.move];
+  const v=$('#cVerdict');
+  v.className='verdict show '+(safe?'good':mid?'warn':'bad');
+  v.innerHTML='<h4>'+ic(safe?'shieldCheck':mid?'alert':'ban')+(safe?'Ви вийшли безпечно!':mid?'Помірна загроза — на межі зони':'Ураження: ви в зоні хмари')+'</h4>'+
+   '<ul><li>'+ic('drop')+'<span><b>Пов’язка:</b> '+bandTxt+'</span></li><li>'+ic('building')+'<span><b>Поверх:</b> '+floorTxt+'</span></li><li>'+ic('wind')+'<span><b>Рух:</b> '+moveTxt+'</span></li><li>'+ic('target')+'<span>Пікова інтенсивність: '+Math.round(Math.min(1,r.peak)*100)+'% · набрана доза: '+r.dose.toFixed(2)+' ум.од.</span></li></ul>'+
+   '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" type="button" data-cv="again">'+ic('refresh')+'Ще раз</button><button class="btn btn-ghost btn-sm" type="button" data-cv="rand">'+ic('dice')+'Нова аварія</button></div>';
+  SFX.play(safe?'win':'bad');drawStatic();}
+ $('#cVerdict').addEventListener('click',e=>{const b=e.target.closest('[data-cv]');if(!b)return;if(b.dataset.cv==='again')startRun();else randomize()});
+ function randomize(){if(run)return;cfg.sub=Math.random()<.5?'nh3':'cl2';cfg.wind=DIRS[Math.floor(Math.random()*8)].a;cfg.speed=1+Math.floor(Math.random()*10);cfg.int=1+Math.floor(Math.random()*3);sync();SFX.play('click');toast('Нова аварія згенерована. Оберіть захист і запустіть модель.',{type:'warn'})}
+ function reset(){if(run)stopRun(true);cfg={sub:'nh3',wind:90,speed:4,int:2,floor:'f1',move:'perp',band:'acid'};$('#cVerdict').className='verdict';sync();}
+ $('#cRun').addEventListener('click',startRun);$('#cStop').addEventListener('click',()=>stopRun(false));
+ $('#cRand').addEventListener('click',randomize);$('#cReset').addEventListener('click',()=>{reset();SFX.play('click')});
+ window.addEventListener('resize',()=>{if(active==='cloud')resize()});
+ sync();resize();
+ return{drawStatic,stopRun,reset,resize};
+})();
+
+/* ============================================================
+   3. ЗАКОН ОМА
+============================================================ */
+const Ohm=(function(){
+ const svg=$('#ohmSvg');
+ let U=220,R=6000,floor='wet',shoe='normal',mat=false,mop=false,phase='live',t=0,timer=null,journal=[];
+ const FM={dry:1,wet:.45,puddle:.2};
+ function Reff(){return R*FM[floor]*(shoe==='rubber'?6:1)*(mat?10:1)}
+ function mA(u,r){return u/r*1000}
+ function zone(i){if(i<1)return{l:'Невідчутний',c:'#DCFCE7',t:'#14532D',p:2};if(i<5)return{l:'Відчутний (поколювання)',c:'#ECFCCB',t:'#3F6212',p:14};if(i<10)return{l:'Больовий, судоми',c:'#FEF9C3',t:'#854D0E',p:30};if(i<15)return{l:'Невідпускаючий!',c:'#FFEDD5',t:'#9A3412',p:48};if(i<50)return{l:'Важкі судоми, параліч дихання',c:'#FEE2E2',t:'#991B1B',p:68};return{l:'Фібриляція — смертельно',c:'#DC2626',t:'#fff',p:88}}
+ function fmt(i){return i>=100?Math.round(i)+'':i>=10?i.toFixed(1):i.toFixed(2)}
+ function formula(){const i=mA(U,Reff()),z=zone(i);
+  $('#ohmI').textContent=fmt(i)+' мА';const ze=$('#ohmZone');ze.textContent=z.l;ze.style.background=z.c;ze.style.color=z.t;
+  $('#ohmMarker').style.left=z.p+'%';
+  $('#ohmUVal').textContent=U+' В';$('#ohmRVal').textContent=(R/1000).toFixed(1)+' кОм';
+  const u=$('#ohmU');u.style.setProperty('--p',((U-30)/350*100)+'%');const r=$('#ohmR');r.style.setProperty('--p',((R-500)/99500*100)+'%');}
+ function person(x,y,c,cls){return'<g class="'+(cls||'')+'" transform="translate('+x+','+y+')"><circle cx="0" cy="-34" r="10" fill="'+c+'"/><path d="M0 -24v26M-13 -12h26M0 2l-10 22M0 2l10 22" stroke="'+c+'" stroke-width="6" stroke-linecap="round" fill="none"/></g>'}
+ function render(){formula();
+  $$('#ohmFloor button').forEach(b=>b.classList.toggle('on',b.dataset.v===floor));
+  $$('#ohmShoe button').forEach(b=>b.classList.toggle('on',b.dataset.v===shoe));
+  $$('#ohmGear button').forEach(b=>{const g=b.dataset.g,on=g==='mat'?mat:mop;b.classList.toggle('on',on);b.innerHTML=(g==='mat'?ic('shield'):ic('hand'))+(g==='mat'?'Килимок: ':'Швабра: ')+(on?'так':'ні')});
+  $('#ohmPhase').innerHTML=ic(phase==='live'?'bolt':'shieldCheck')+'Фаза: '+(phase==='live'?'аварія':phase==='safe'?'знеструмлено':'ураження');
+  $('#ohmPhase').style.background=phase==='live'?'var(--gold-tint)':phase==='safe'?'var(--green-tint)':'var(--red-tint)';
+  $('#ohmPhase').style.color=phase==='live'?'#8A5A00':phase==='safe'?'var(--green-deep)':'var(--red-deep)';
+  const live=phase==='live';
+  let h='<defs><linearGradient id="ow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFF6FF"/><stop offset="1" stop-color="#F8FAFC"/></linearGradient></defs>';
+  h+='<rect width="660" height="430" fill="url(#ow)"/><rect y="330" width="660" height="100" fill="#E2E8F0"/><line x1="0" y1="330" x2="660" y2="330" stroke="#CBD5E1" stroke-width="2"/>';
+  if(floor!=='dry'){const rw=floor==='puddle'?150:95,ra=floor==='puddle'?.4:.22;h+='<ellipse cx="300" cy="352" rx="'+rw+'" ry="'+(floor==='puddle'?20:13)+'" fill="#3B82F6" opacity="'+ra+'"/><ellipse cx="345" cy="360" rx="'+(rw*.5)+'" ry="9" fill="#3B82F6" opacity="'+(ra*.8)+'"/>'}
+  h+='<text x="16" y="24" font-size="11" font-weight="800" fill="#64748B" font-family="Segoe UI,Arial">МАНІПУЛЯЦІЙНИЙ КАБІНЕТ · ПРОБІЙ ІЗОЛЯЦІЇ</text>';
+  h+='<g><rect x="180" y="252" width="180" height="14" rx="4" fill="#94A3B8"/><rect x="192" y="266" width="10" height="66" fill="#64748B"/><rect x="338" y="266" width="10" height="66" fill="#64748B"/><text x="196" y="248" font-size="9.5" font-weight="700" fill="#64748B" font-family="Segoe UI,Arial">металевий стіл (заземлення відсутнє)</text></g>';
+  h+='<g><rect x="215" y="196" width="110" height="58" rx="9" fill="#64748B" stroke="#475569" stroke-width="2.5"/><rect x="228" y="208" width="46" height="26" rx="4" fill="#0F172A"/><circle cx="298" cy="221" r="9" fill="'+(live?'#DC2626':'#16A34A')+'" class="'+(live?'blink-red':'')+'"/><text x="228" y="248" font-size="9" font-weight="800" fill="#F8FAFC" font-family="Segoe UI,Arial">ФІЗІОТЕРАПІЯ · '+U+' В</text>'+(live?'<path d="M330 210l10 8-7 2 9 9" stroke="#F59E0B" stroke-width="3" fill="none" class="blink-red"/>':'')+'</g>';
+  h+='<path d="M325 240 C 380 250, 420 260, 452 268" stroke="#334155" stroke-width="5" fill="none"/><path d="M452 268 C 470 272, 480 280, 486 292" stroke="#334155" stroke-width="5" fill="none"/>';
+  h+='<g><rect x="478" y="288" width="26" height="20" rx="4" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/><circle cx="486" cy="298" r="2.4" fill="#334155"/><circle cx="496" cy="298" r="2.4" fill="#334155"/></g>';
+  h+='<g id="ohmPanelG"><rect x="548" y="120" width="72" height="96" rx="9" fill="#F1F5F9" stroke="#475569" stroke-width="2.5"/><rect x="560" y="132" width="48" height="30" rx="4" fill="#FFD700" stroke="#B45309" stroke-width="2"/><path d="M584 138l-8 12h7l-6 12" stroke="#7A4D00" stroke-width="2.5" fill="none"/><rect x="576" y="172" width="16" height="30" rx="5" fill="'+(live?'#16A34A':'#DC2626')+'" transform="rotate('+(live?0:180)+' 584 187)"/><text x="556" y="230" font-size="9.5" font-weight="800" fill="#475569" font-family="Segoe UI,Arial">ЩИТОК · АВТОМАТ</text></g>';
+  h+='<g id="ohmMopG" opacity="'+(mop?1:.85)+'"><line x1="96" y1="150" x2="120" y2="322" stroke="#B45309" stroke-width="7" stroke-linecap="round"/><rect x="104" y="316" width="36" height="14" rx="4" fill="#94A3B8"/>'+(mop?'<circle cx="108" cy="236" r="26" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="5 4"/>':'')+'<text x="70" y="140" font-size="9.5" font-weight="800" fill="#B45309" font-family="Segoe UI,Arial">СУХА ДЕРЕВ’ЯНА ШВАБРА</text></g>';
+  h+='<g id="ohmMatG"><rect x="392" y="336" width="112" height="26" rx="6" fill="#1F2937" stroke="#FFD700" stroke-width="2.5" stroke-dasharray="8 5"/><text x="398" y="376" font-size="9.5" font-weight="800" fill="#475569" font-family="Segoe UI,Arial">ДІЕЛЕКТРИЧНИЙ КИЛИМОК</text></g>';
+  h+=person(360,300,'#B91C1C',live?'blink-red':'');
+  h+='<path d="M347 276 L 320 236" stroke="#B91C1C" stroke-width="6" stroke-linecap="round"/>';
+  h+='<text x="330" y="316" font-size="9.5" font-weight="800" fill="#B91C1C" font-family="Segoe UI,Arial">ПОТЕРПІЛИЙ</text>';
+  const rx=mat?446:582,ry=mat?322:308;
+  h+=person(rx,ry,'#0057B7');h+='<text x="'+(rx-26)+'" y="'+(ry+40)+'" font-size="9.5" font-weight="800" fill="#0057B7" font-family="Segoe UI,Arial">РЯТІВНИК'+(mat?' (на килимку)':'')+'</text>';
+  if(live)h+='<path d="M320 236 C 340 260, 352 276, 360 300 L 360 330 L 320 352" stroke="#DC2626" stroke-width="3" fill="none" class="e-flow" opacity=".8"/>';
+  h+='<path id="ohmActPath" d="" stroke="#F59E0B" stroke-width="4" fill="none" class="act-flash" style="opacity:0"/>';
+  const hs=(x,y,w,h2,act,label)=>'<g class="hotspot" data-act="'+act+'" tabindex="0" role="button" aria-label="'+label+'"><title>'+label+'</title><rect class="hs" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h2+'" rx="10"/></g>';
+  h+=hs(330,246,70,90,'grab','Схопити потерпілого за руку');
+  h+=hs(470,280,44,36,'plug','Висмикнути вилку');
+  h+=hs(544,112,84,116,'breaker','Вимкнути автомат');
+  h+=hs(66,132,80,200,'mop','Відкинути провід шваброю');
+  h+=hs(388,330,120,40,'mat','Стати на килимок');
+  svg.innerHTML=h;
+  $('#ohmJournal').innerHTML=journal.length?journal.map(j=>'<div class="j-row '+j.cls+'">'+ic(j.cls==='ok'?'check':j.cls==='bad'?'x':'alert')+'<span>'+j.t+'</span><b class="num">'+j.ma+'</b></div>').join(''):'<div class="j-row">'+ic('info')+'<span>Дій ще не було. Спершу оцініть умови!</span></div>';
+  $$('.hotspot',svg).forEach(g=>{g.addEventListener('click',()=>act(g.dataset.act));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(g.dataset.act)}})});}
+ function log(t,ma,cls){journal.unshift({t,ma,cls});if(journal.length>6)journal.pop()}
+ function flashPath(d){const p=$('#ohmActPath');if(!p)return;p.setAttribute('d',d);p.classList.remove('act-flash');void p.getBoundingClientRect();p.classList.add('act-flash');}
+ function verdict(cls,html){const v=$('#ohmVerdict');v.className='verdict show '+cls;v.innerHTML=html}
+ function startTimer(){stopTimer();timer=setInterval(()=>{if(phase!=='live')return;t+=.1;$('#ohmTime').textContent=t.toFixed(1)+' с';
+  if(t>=20){stopTimer();phase='fail';log('Зволікання: 20 с під струмом','фібриляція','bad');SFX.play('bad');
+   verdict('bad','<h4>'+ic('alert')+'Час вичерпано — фібриляція</h4><p>Кожна секунда під струмом різко знижує шанси. Діяти треба за 1–3 секунди: автомат або сухий діелектрик.</p>');render();}},100);}
+ function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+ function act(a){if(phase!=='live'){toast('Сцена завершена — скиньте її для нової спроби.',{type:'warn'});return}
+  const iContact=mA(U,Reff());
+  if(a==='mat'){mat=!mat;SFX.play('click');log(mat?'Рятівник став на діелектричний килимок':'Рятівник зійшов з килимка','R ×10','ok');render();return}
+  if(a==='mop'&&!mop){mop=true;SFX.play('click');log('Взято суху дерев’яну швабру','діелектрик','ok');render();return}
+  if(a==='grab'){const z=zone(iContact);flashPath('M'+(mat?446:582)+' '+(mat?300:286)+' L 360 290');
+   log('Схопив потерпілого за руку',fmt(iContact)+' мА','bad');SFX.play('zap');phase='fail';stopTimer();
+   verdict('bad','<h4>'+ic('alert')+'Рятувальника уражено струмом!</h4><p>Тіло потерпілого під напругою — доторк рукою пропускає струм через вас: <b>'+fmt(iContact)+' мА</b> ('+z.l+'). Торкатися людини під струмом заборонено за будь-яких умов. Спершу знеструмте!</p>');render();return}
+  if(a==='plug'){const safe=mat&&floor!=='puddle'&&(shoe==='rubber'||floor==='dry');
+   flashPath('M'+(mat?446:582)+' '+(mat?300:286)+' L 490 296');
+   if(safe){deenergize('Вилку вийнято сухою рукою з-під контролю напруги, стоячи на діелектрику','Прийнятно за умов',t);}
+   else{const i=mA(U,Reff()*.7),z=zone(i);log('Смикнув вилку без належного захисту',fmt(i)+' мА',i>=10?'bad':'warn');SFX.play('zap');
+    if(i>=10){phase='fail';stopTimer();verdict('bad','<h4>'+ic('alert')+'Ураження через руку!</h4><p>Волога підлога/звичайне взуття знизили опір: <b>'+fmt(i)+' мА</b> ('+z.l+'). Вилку можна чіпати лише сухою рукою на діелектрику; надійніше — автомат.</p>');render();}
+    else{verdict('warn','<h4>'+ic('alert')+'Ризиковано, але цього разу обійшлося</h4><p>'+fmt(i)+' мА — больовий поріг поруч. Не повторюйте: спершу килимок або автомат.</p>');render();}}
+   return}
+  if(a==='breaker'){flashPath('M'+(mat?446:582)+' '+(mat?300:286)+' L 584 190');deenergize('Автомат на щитку вимкнено — коло розірвано миттєво','Ідеально',t);return}
+  if(a==='mop'&&mop){flashPath('M'+(mat?446:582)+' '+(mat?300:286)+' L 340 262');
+   if(mat||floor==='dry'){deenergize('Провід відкинуто сухою дерев’яною шваброю (R дерева величезний → I≈0)','Добре',t);}
+   else{const i=mA(U,Reff()*.9);log('Швабра без килимка на вологій підлозі',fmt(i)+' мА','warn');SFX.play('bad');
+    verdict('warn','<h4>'+ic('alert')+'Суха швабра — правильно, але ноги в небезпеці</h4><p>Через вологу підлогу можливий струм кроку: '+fmt(i)+' мА. Станьте на килимок і повторіть — або одразу вимкніть автомат.</p>');render();}
+   return}}
+ function deenergize(method,rate,time){phase='safe';stopTimer();SFX.play('win');
+  log(method,'0 мА · '+time.toFixed(1)+' с','ok');
+  if(S.ohm.best===0||time<S.ohm.best)S.ohm.best=time;S.ohm.runs++;save();renderBests();renderProgress();
+  verdict('good','<h4>'+ic('shieldCheck')+'Струм усунено за '+time.toFixed(1)+' с — '+rate+'</h4><p>'+method+'. Далі за алгоритмом: викликати <b>103</b>, перевірити свідомість і дихання, за відсутності — СЛР, до приїзду — контроль стану. Огляньте опіки в місцях контакту.</p>');render();}
+ function reset(){stopTimer();phase='live';t=0;journal=[];mat=false;mop=false;$('#ohmTime').textContent='0.0 с';$('#ohmVerdict').className='verdict';render();if(active==='ohm')startTimer();}
+ $('#ohmU').addEventListener('input',e=>{U=+e.target.value;formula()});
+ $('#ohmR').addEventListener('input',e=>{R=+e.target.value;formula()});
+ $('#ohmFloor').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;floor=b.dataset.v;SFX.play('click');render()});
+ $('#ohmShoe').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;shoe=b.dataset.v;SFX.play('click');render()});
+ $('#ohmGear').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;if(b.dataset.g==='mat')mat=!mat;else mop=!mop;SFX.play('click');render()});
+ $('#ohmActs').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)act(b.dataset.act)});
+ $('#ohmReset').addEventListener('click',()=>{reset();SFX.play('click')});
+ $('#ohmRand').addEventListener('click',()=>{U=[127,220,380][Math.floor(Math.random()*3)];R=[1000,3000,6000,20000,80000][Math.floor(Math.random()*5)];floor=['dry','wet','puddle'][Math.floor(Math.random()*3)];shoe=Math.random()<.5?'normal':'rubber';reset();SFX.play('click');toast('Випадкові умови аварії згенеровано.',{type:'warn'})});
+ render();
+ return{render,reset,startTimer,stopTimer,get phase(){return phase}};
+})();
+
+/* ============================================================
+   4. ВОГНЕГАСНИКИ
+============================================================ */
+const Fire=(function(){
+ const svg=$('#fireSvg');
+ const TOOLS=[
+  {id:'co2',name:'ВВК',sub:'вуглекислотний · CO₂',art:'<svg viewBox="0 0 44 56"><rect x="14" y="14" width="16" height="38" rx="6" fill="#0F172A"/><rect x="17" y="6" width="10" height="10" rx="2" fill="#475569"/><path d="M27 10l12-4v8l-12 2z" fill="#334155"/><rect x="16" y="24" width="12" height="8" rx="2" fill="#FFD700"/></svg>'},
+  {id:'powder',name:'ВП',sub:'порошковий',art:'<svg viewBox="0 0 44 56"><rect x="14" y="12" width="16" height="40" rx="6" fill="#DC2626"/><rect x="17" y="5" width="10" height="9" rx="2" fill="#475569"/><path d="M27 8h10v4h-10z" fill="#334155"/><rect x="16" y="24" width="12" height="9" rx="2" fill="#fff"/><path d="M18 28h8" stroke="#DC2626" stroke-width="2"/></svg>'},
+  {id:'foam',name:'ВПВ',sub:'водопінний',art:'<svg viewBox="0 0 44 56"><rect x="14" y="12" width="16" height="40" rx="6" fill="#0284C7"/><rect x="17" y="5" width="10" height="9" rx="2" fill="#475569"/><path d="M27 8h10v4h-10z" fill="#334155"/><rect x="16" y="24" width="12" height="9" rx="2" fill="#fff"/><path d="M18 28c2-2 4 2 8 0" stroke="#0284C7" stroke-width="2" fill="none"/></svg>'},
+  {id:'blanket',name:'Покривало',sub:'пожежне (кошма)',art:'<svg viewBox="0 0 44 56"><rect x="8" y="16" width="28" height="30" rx="4" fill="#B91C1C"/><rect x="8" y="16" width="28" height="8" rx="4" fill="#fff"/><path d="M14 32h16M14 38h16" stroke="#fff" stroke-width="2.5"/><path d="M18 8v8M26 8v8" stroke="#B91C1C" stroke-width="3"/></svg>'}];
+ const ROUNDS=[
+  {id:'panel',name:'Щитова / комп’ютерний клас',cls:'E · під напругою',fx:330,fy:250,
+   pts:{co2:10,powder:6,foam:-1,blanket:-1},
+   why:{co2:'CO₂ не проводить струм (до 1000 В), не псує апаратуру — ідеально для щитової.',powder:'Порошок допустимий до 1000 В, але псує обладнання й задимлює приміщення — частковий залік.',foam:'Вода і піна проводять струм: коротке замикання та ураження рятівника! Категорично заборонено.',blanket:'Покривало не гасить тління всередині щита й саме може зайнятися — не для електроустановок.'}},
+  {id:'lab',name:'Спиртівка та ефір · фармлабораторія',cls:'B · ЛЗР',fx:330,fy:262,
+   pts:{co2:6,powder:10,foam:-1,blanket:10},
+   why:{co2:'CO₂ збиває полум’я, але струмінь може розплескати палаючий спирт — обережно, краще кошма.',powder:'Порошок ізолює пару ЛЗР від кисню — надійно для розлитих рідин.',foam:'Вода розносить палаючий спирт по столу — площа пожежі зростає!',blanket:'Перекрити кисень кошмою — класика для малого осередку ЛЗР у лабораторії.'}},
+  {id:'class',name:'Папір і меблі · навчальна аудиторія',cls:'A · тверді',fx:330,fy:268,
+   pts:{co2:4,powder:8,foam:10,blanket:5},
+   why:{co2:'CO₂ не охолоджує тліючі матеріали — пожежа може відновитися. Для класу A потрібне охолодження.',powder:'Порошок збиває полум’я, але тління лишається; задимлення в приміщенні з людьми.',foam:'Водопінний охолоджує й змочує — найкраще для паперу, дерева, меблів (клас A).',blanket:'Малий осередок накрити можна, але меблі тліють далі — частковий ефект.'}},
+  {id:'gen',name:'ПММ біля генератора',cls:'B · паливо',fx:330,fy:272,
+   pts:{co2:5,powder:10,foam:-1,blanket:5},
+   why:{co2:'На відкритому майданчику CO₂ здуває вітром — ефективність падає.',powder:'Порошок — робочий вибір для палаючого палива на відкритому майданчику.',foam:'Струмінь води розтікає палаюче паливо — пожежа розливається по майданчику!',blanket:'Малу пляму накрити можна, але великий розлив ПММ покривалом не перекриєш.'}}];
+ let round=0,score=0,sel=null,results=[],busy=false,pending=null,timers=[];
+ function later(fn,ms){const id=setTimeout(fn,ms);timers.push(id);return id}
+ function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+ function scene(r){const f=r.fx,fy=r.fy;
+  let bg='';
+  if(r.id==='panel')bg='<rect x="120" y="120" width="120" height="160" rx="8" fill="#475569"/><rect x="132" y="134" width="96" height="60" rx="4" fill="#0F172A"/><path d="M150 150h60M150 166h60M150 182h40" stroke="#3B82F6" stroke-width="4"/><rect x="420" y="150" width="130" height="130" rx="8" fill="#64748B"/><rect x="432" y="162" width="106" height="70" rx="4" fill="#0F172A"/><path d="M446 178h78M446 194h78M446 210h50" stroke="#22D3EE" stroke-width="4"/><text x="128" y="110" font-size="11" font-weight="800" fill="#475569" font-family="Segoe UI,Arial">ЕЛЕКТРОЩИТОВА · 380/220 В</text>';
+  if(r.id==='lab')bg='<rect x="150" y="270" width="360" height="16" rx="4" fill="#94A3B8"/><rect x="170" y="286" width="12" height="60" fill="#64748B"/><rect x="478" y="286" width="12" height="60" fill="#64748B"/><path d="M240 270l14-34h12l14 34z" fill="#BAE6FD" stroke="#0284C7" stroke-width="2"/><rect x="404" y="238" width="26" height="32" rx="5" fill="#F59E0B" stroke="#B45309" stroke-width="2"/><text x="398" y="230" font-size="9.5" font-weight="800" fill="#B45309" font-family="Segoe UI,Arial">ЕФІР</text><text x="158" y="120" font-size="11" font-weight="800" fill="#475569" font-family="Segoe UI,Arial">ФАРМАЦЕВТИЧНА ЛАБОРАТОРІЯ</text>';
+  if(r.id==='class')bg='<rect x="180" y="262" width="150" height="14" rx="4" fill="#B45309"/><rect x="192" y="276" width="10" height="66" fill="#92400E"/><rect x="308" y="276" width="10" height="66" fill="#92400E"/><rect x="360" y="252" width="120" height="24" rx="4" fill="#B45309"/><rect x="372" y="276" width="10" height="66" fill="#92400E"/><rect x="458" y="276" width="10" height="66" fill="#92400E"/><path d="M210 250l30-8 6 12-30 8z" fill="#fff" stroke="#94A3B8"/><path d="M250 246l26-6 5 10-26 6z" fill="#fff" stroke="#94A3B8"/><text x="188" y="120" font-size="11" font-weight="800" fill="#475569" font-family="Segoe UI,Arial">НАВЧАЛЬНА АУДИТОРІЯ</text>';
+  if(r.id==='gen')bg='<rect x="150" y="220" width="130" height="80" rx="8" fill="#475569"/><circle cx="180" cy="260" r="16" fill="#0F172A"/><rect x="212" y="238" width="52" height="30" rx="4" fill="#16A34A"/><path d="M280 250h30" stroke="#334155" stroke-width="6"/><rect x="420" y="230" width="60" height="76" rx="8" fill="#B91C1C"/><rect x="420" y="244" width="60" height="10" fill="#7F1D1D"/><text x="428" y="224" font-size="9.5" font-weight="800" fill="#B91C1C" font-family="Segoe UI,Arial">ПММ</text><text x="158" y="120" font-size="11" font-weight="800" fill="#475569" font-family="Segoe UI,Arial">ГЕНЕРАТОРНА · ВІДКРИТИЙ МАЙДАНЧИК</text>';
+  let h='<rect width="660" height="380" fill="#FBFDFF"/><rect y="330" width="660" height="50" fill="#E2E8F0"/>'+bg;
+  h+='<g id="fireG" transform="translate('+f+','+fy+')"><g class="smoke"><circle cx="6" cy="-70" r="12" fill="#94A3B8" opacity=".35"/><circle cx="-10" cy="-88" r="9" fill="#94A3B8" opacity=".3"/></g><path class="flame f3" d="M0 0c-26-8-30-34-16-56 4 10 10 14 14 16-4-18 2-34 10-44 2 14 12 20 16 32 6-6 8-14 8-22 12 16 16 40 4 58C28 -4 14 4 0 0z" fill="#EA580C"/><path class="flame f2" d="M0 -4c-16-6-18-24-9-38 3 7 7 9 10 11-2-12 2-22 7-29 2 9 8 13 11 21 4-4 5-9 5-14 8 11 10 27 2 39C20 -6 9 0 0 -4z" fill="#F59E0B"/><path class="flame" d="M0 -8c-9-4-10-14-5-22 2 4 4 5 6 6-1-7 1-12 4-16 1 5 4 7 6 12 2-2 3-5 3-8 4 6 5 15 1 22C11 -9 5 -6 0 -8z" fill="#FFD700"/></g>';
+  h+='<g id="jetG" class="jet"></g><g id="sparkG" class="sparks"><path d="M'+(f-40)+' '+(fy-60)+'l18 14-12 4 20 16" stroke="#F59E0B" stroke-width="5" fill="none"/><path d="M'+(f+44)+' '+(fy-70)+'l-16 16 12 3-18 18" stroke="#FDE68A" stroke-width="5" fill="none"/><circle cx="'+f+'" cy="'+(fy-30)+'" r="52" fill="#3B82F6" opacity=".25"/></g>';
+  h+='<g transform="translate(560,300)"><rect x="0" y="0" width="18" height="42" rx="6" fill="#334155"/><path d="M0 6l-34-16v14z" fill="#475569"/><text x="-38" y="56" font-size="9" font-weight="800" fill="#64748B" font-family="Segoe UI,Arial">РЯТІВНИК</text></g>';
+  h+='<text x="16" y="30" font-size="12" font-weight="800" fill="#1E3A8A" font-family="Segoe UI,Arial">ОСЕРЕДОК '+(round+1)+'/4 · '+r.name.toUpperCase()+'</text><text x="16" y="48" font-size="10.5" font-weight="700" fill="#B45309" font-family="Segoe UI,Arial">Клас пожежі: '+r.cls+'</text>';
+  return h;}
+ function jetArt(tool,f,fy){
+  if(tool==='co2')return'<path d="M556 306 L'+(f+30)+' '+(fy-10)+' L'+(f+30)+' '+(fy-52)+' L556 292z" fill="#E0F2FE" opacity=".85"/><circle cx="'+(f+16)+'" cy="'+(fy-26)+'" r="24" fill="#F0F9FF" opacity=".9"/><circle cx="'+(f-8)+'" cy="'+(fy-40)+'" r="16" fill="#fff" opacity=".8"/>';
+  if(tool==='powder')return'<path d="M556 306 L'+(f+26)+' '+(fy-4)+' L'+(f+26)+' '+(fy-56)+' L556 290z" fill="#FDE68A" opacity=".9"/><circle cx="'+(f+8)+'" cy="'+(fy-28)+'" r="26" fill="#FEF3C7" opacity=".9"/>';
+  if(tool==='foam')return'<path d="M556 302 C 480 280, 420 276, '+f+' '+(fy-24)+'" stroke="#3B82F6" stroke-width="12" fill="none" opacity=".85"/><path d="M556 306 C 480 290, 420 286, '+f+' '+(fy-14)+'" stroke="#BAE6FD" stroke-width="7" fill="none"/>';
+  return'<rect x="'+(f-46)+'" y="'+(fy-92)+'" width="92" height="96" rx="8" fill="#B91C1C" opacity=".92"/><rect x="'+(f-46)+'" y="'+(fy-92)+'" width="92" height="16" rx="8" fill="#fff" opacity=".9"/>';}
+ function render(){const r=ROUNDS[Math.min(round,3)];
+  svg.innerHTML=scene(r);
+  $('#fireDots').innerHTML=ROUNDS.map((x,i)=>{const res=results[i];const cls=res?(res.pts>0?'ok':'bad'):(i===round?'cur':'');return'<span class="r-dot '+cls+'"><i>'+(res?(res.pts>0?'✓':'✕'):(i+1))+'</i>'+x.name.split('·')[0].split('/')[0].trim().slice(0,18)+'</span>'}).join('');
+  $('#fireScore').innerHTML=ic('star')+'Бали: '+score+'/40';
+  $('#fireTools').innerHTML=TOOLS.map(t=>'<button type="button" class="tool-card'+(sel===t.id?' on':'')+'" data-tool="'+t.id+'">'+t.art+'<b>'+t.name+'</b><span>'+t.sub+'</span></button>').join('');
+  $('#fireApply').disabled=!sel||busy||round>=4;
+  $('#fireNext').hidden=true;}
+ function apply(){if(busy||!sel||round>=4)return;busy=true;const r=ROUNDS[round],tool=sel,pts=r.pts[tool];
+  $('#fireApply').disabled=true;
+  const jet=$('#jetG');jet.innerHTML=jetArt(tool,r.fx,r.fy);jet.classList.add('run');
+  SFX.play(tool==='blanket'?'click':'spray');
+  const shock=tool==='foam'&&r.id==='panel';
+  pending={r,tool,pts};
+  if(shock){later(()=>{$('#sparkG').classList.add('run');svg.classList.add('shake');SFX.play('zap')},450);}
+  later(()=>{if(pts>0)$('#fireG').classList.add('fire-out');else if(tool==='foam'){$('#fireG').classList.add('shake')}},900);
+  later(()=>finalizePending(),1500);}
+ function finalizePending(){if(!pending)return;clearTimers();const{r,tool,pts}=pending;pending=null;busy=false;
+  const good=pts>=8,mid=pts>0&&pts<8,bad=pts<=0;
+  if(pts>0)score+=pts;results[round]={pts:Math.max(0,pts)};
+  const v=$('#fireVerdict');v.className='verdict show '+(good?'good':mid?'warn':'bad');
+  v.innerHTML='<h4>'+ic(good?'shieldCheck':mid?'alert':'ban')+(good?'Правильний засіб! +'+pts+' балів':mid?'Частково правильно: +'+pts+' балів':'Небезпечна помилка: 0 балів')+'</h4><p>'+r.why[tool]+(bad&&tool==='foam'&&r.id==='panel'?' <b>Візуалізовано коротке замикання та ураження струмом.</b>':'')+'</p>';
+  SFX.play(good?'good':bad?'bad':'click');
+  round++;sel=null;
+  if(round>=4){S.fire.plays++;if(score>S.fire.best)S.fire.best=score;save();renderBests();renderProgress();
+   const rate=score>=36?'Експерт пожежної безпеки!':score>=24?'Добре — є що відшліфувати':score>=12?'Базовий рівень — перечитайте розбори':'Критично: повторіть класи пожеж і засоби гасіння';
+   v.innerHTML+='<p style="margin-top:8px"><b>Підсумок: '+score+'/40.</b> '+rate+'</p>';
+   $('#fireNext').hidden=true;$('#fireApply').disabled=true;
+   later(()=>{},0);renderDotsOnly();SFX.play(score>=24?'win':'bad');}
+  else{$('#fireNext').hidden=false;$('#fireApply').disabled=true;}
+  renderDotsOnly();$('#fireScore').innerHTML=ic('star')+'Бали: '+score+'/40';}
+ function renderDotsOnly(){$('#fireDots').innerHTML=ROUNDS.map((x,i)=>{const res=results[i];const cls=res?(res.pts>0?'ok':'bad'):(i===round?'cur':'');return'<span class="r-dot '+cls+'"><i>'+(res?(res.pts>0?'✓':'✕'):(i+1))+'</i>'+x.name.split('·')[0].split('/')[0].trim().slice(0,18)+'</span>'}).join('');}
+ function next(){if(round>=4)return;$('#fireVerdict').className='verdict';render();SFX.play('click');}
+ function restart(){clearTimers();pending=null;busy=false;round=0;score=0;sel=null;results=[];$('#fireVerdict').className='verdict';render();}
+ $('#fireTools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b||busy||round>=4)return;sel=b.dataset.tool;SFX.play('click');render()});
+ $('#fireApply').addEventListener('click',apply);
+ $('#fireNext').addEventListener('click',next);
+ $('#fireRestart').addEventListener('click',()=>{restart();SFX.play('click')});
+ render();
+ return{render,restart,finalizePending};
+})();
+
+/* ============================================================
+   5. РЮКЗАК БЕЗПЕКИ
+============================================================ */
+const Bag=(function(){
+ const LIMIT=3000,SLOTS=12;
+ const ITEMS=[
+  {id:'tourn',n:'Турнікет CAT',w:90,icon:'tourn',cat:'med',kind:'req',why:'Спиняє масивну кровотечу за десятки секунд — річ №1.'},
+  {id:'bint',n:'Бинт + гемостатичні серветки',w:120,icon:'medcross',cat:'med',kind:'req',why:'Тампонада й пов’язки там, де турнікет не дістане.'},
+  {id:'ki',n:'Калію йодид',w:20,icon:'pill',cat:'med',kind:'opt',why:'Лише за офіційним розпорядженням при загрозі радіоактивного йоду.'},
+  {id:'blanket',n:'Термоковдра',w:60,icon:'blanket',cat:'med',kind:'req',why:'Гіпотермія погіршує згортання крові — зігрівання за MARCH (H).'},
+  {id:'water',n:'Вода 0.5 л',w:520,icon:'bottle',cat:'life',kind:'req',why:'Пиття та промивання ран/очей.'},
+  {id:'torch',n:'Ліхтарик + батарейки',w:140,icon:'torch',cat:'gear',kind:'req',why:'Укриття без світла — травми й паніка.'},
+  {id:'power',n:'Павербанк',w:220,icon:'power',cat:'gear',kind:'opt',why:'Зв’язок і тривоги працюють, поки є живлення.'},
+  {id:'docs',n:'Копії документів у файлі',w:60,icon:'doc',cat:'life',kind:'req',why:'Ідентифікація, евакуація, медичні дані.'},
+  {id:'whistle',n:'Свисток',w:15,icon:'whistle',cat:'gear',kind:'req',why:'Сигнал рятувальникам, коли голосу немає.'},
+  {id:'food',n:'Сухпайок / батончики',w:350,icon:'food',cat:'life',kind:'req',why:'Енергія на довге перебування в укритті.'},
+  {id:'gloves',n:'Нітрилові рукавички ×2',w:20,icon:'gloves',cat:'med',kind:'req',why:'Біобезпека рятівника при контакті з кров’ю.'},
+  {id:'gel',n:'Антисептик-гель 50 мл',w:60,icon:'gel',cat:'med',kind:'opt',why:'Гігієна рук без відкритого спирту.'},
+  {id:'marker',n:'Маркер + блокнот',w:40,icon:'marker',cat:'med',kind:'req',why:'Записати ЧАС накладання турнікета — критично для медиків.'},
+  {id:'radio',n:'Радіоприймач',w:180,icon:'radio',cat:'gear',kind:'opt',why:'Офіційні повідомлення, коли інтернет впав.'},
+  {id:'cash',n:'Готівка дрібними',w:30,icon:'cash',cat:'life',kind:'opt',why:'Термінали не працюють без світла.'},
+  {id:'alcohol',n:'Пляшка спирту 0.5 л',w:480,icon:'bottle',cat:'risk',kind:'bad',why:'НЕБЕЗПЕЧНО: легкозаймиста рідина, пари спалахують від іскри. Для гігієни досить гелю 50 мл.'},
+  {id:'lighter',n:'Запальничка + аерозольний балон',w:90,icon:'lighter',cat:'risk',kind:'bad',why:'КАТЕГОРИЧНО: відкритий вогонь біля балона під тиском = вибух у рюкзаку.'},
+  {id:'jar',n:'Скляна банка з крупами',w:650,icon:'jar',cat:'risk',kind:'bad',why:'Скло б’ється і ріже речі та руки; крупи пересипте в пакет — мінус 500 г.'},
+  {id:'book',n:'Велика книга «для укриття»',w:900,icon:'book',cat:'life',kind:'risky',why:'Зайва вага: 900 г замість води чи аптечки. Офлайн-книга на телефоні — 0 г.'},
+  {id:'spray',n:'Газовий балончик',w:250,icon:'spray',cat:'risk',kind:'bad',why:'Балон під тиском: нагрів/удар у транспорті чи укритті — ризик розриву.'}];
+ const CATS=[{id:'all',n:'Усі 20'},{id:'med',n:'Медицина'},{id:'gear',n:'Спорядження'},{id:'life',n:'Побут'},{id:'risk',n:'Сумнівні?'}];
+ let filter='all';
+ const grid=$('#itemsGrid'),zone=$('#bagZone'),slotsEl=$('#bagSlots');
+ function item(id){return ITEMS.find(i=>i.id===id)}
+ function weight(){return S.bag.items.reduce((s,id)=>s+item(id).w,0)}
+ function reqCount(){return ITEMS.filter(i=>i.kind==='req'&&S.bag.items.includes(i.id)).length}
+ function renderFilters(){$('#bagFilters').innerHTML=CATS.map(c=>'<button type="button" class="chip'+(filter===c.id?'':'')+'" data-f="'+c.id+'" style="'+(filter===c.id?'background:var(--grad-blue);color:#fff':'background:#fff;border:1.5px solid var(--line-blue);color:var(--ink2)')+'">'+c.n+'</button>').join('')}
+ function render(){renderFilters();
+  grid.innerHTML=ITEMS.filter(i=>filter==='all'||i.cat===filter).map(i=>{const inB=S.bag.items.includes(i.id);
+   return'<button type="button" class="item-tile'+(inB?' in-bag':'')+'" draggable="'+(!inB)+'" data-item="'+i.id+'" aria-label="'+esc(i.n)+', '+i.w+' грамів"><span class="item-ic">'+ic(i.icon)+'</span><b>'+i.n+'</b><span class="item-w num">'+i.w+' г</span></button>'}).join('');
+  let sh='';for(let k=0;k<SLOTS;k++){const id=S.bag.items[k];
+   if(id){const it=item(id);sh+='<button type="button" class="slot filled'+(it.kind==='risky'?' warn-item':'')+'" data-slot="'+k+'" title="'+esc(it.n)+' — прибрати">'+ic(it.icon)+'<small>'+esc(it.n.split(' ')[0])+'</small></button>'}
+   else sh+='<span class="slot" aria-hidden="true"></span>'}
+  slotsEl.innerHTML=sh;
+  const w=weight();$('#bagWeight').textContent=w+' / '+LIMIT+' г';
+  $('#bagBar').style.width=Math.min(100,w/LIMIT*100)+'%';$('#bagBarWrap').classList.toggle('hot',w>LIMIT*.85);
+  $('#bagReq').textContent=reqCount()+'/10';$('#bagSlotsCount').textContent=S.bag.items.length+'/'+SLOTS;
+  save();}
+ function explain(cls,title,text){const v=$('#bagVerdict');v.className='verdict show '+cls;v.innerHTML='<h4>'+ic(cls==='good'?'check':cls==='bad'?'ban':'alert')+title+'</h4><p>'+text+'</p>';}
+ function add(id){const it=item(id);if(!it||S.bag.items.includes(id))return;
+  const tile=grid.querySelector('[data-item="'+id+'"]');
+  const reject=msg=>{if(tile){tile.classList.remove('reject');void tile.offsetWidth;tile.classList.add('reject')}SFX.play('bad');explain('bad','Відхилено: '+it.n,msg);toast('Рюкзак відхилив: '+it.n,{type:'err'})};
+  if(it.kind==='bad')return reject(it.why);
+  if(S.bag.items.length>=SLOTS)return reject('Немає вільних комірок (ліміт 12). Приберіть щось менш важливе.');
+  if(weight()+it.w>LIMIT)return reject('Перевищено ліміт ваги 3 кг. Важке «зайве» витісняє воду й медицину.');
+  S.bag.items.push(id);SFX.play('pick');
+  if(it.kind==='risky')explain('warn','Прийнято з застереженням: '+it.n,it.why);
+  else explain('good','Додано: '+it.n,it.why);
+  render();}
+ function removeAt(k){const id=S.bag.items[k];if(!id)return;S.bag.items.splice(k,1);SFX.play('click');render();toast('Прибрано: '+item(id).n,{type:'warn'})}
+ grid.addEventListener('click',e=>{const t=e.target.closest('[data-item]');if(t)add(t.dataset.item)});
+ grid.addEventListener('dragstart',e=>{const t=e.target.closest('[data-item]');if(!t||t.classList.contains('in-bag')){e.preventDefault();return}e.dataTransfer.setData('text/plain',t.dataset.item);e.dataTransfer.effectAllowed='copy';t.classList.add('dragging')});
+ grid.addEventListener('dragend',e=>{const t=e.target.closest('[data-item]');if(t)t.classList.remove('dragging')});
+ zone.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='copy';zone.classList.add('over')});
+ zone.addEventListener('dragleave',e=>{if(!zone.contains(e.relatedTarget))zone.classList.remove('over')});
+ zone.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('over');const id=e.dataTransfer.getData('text/plain');if(id)add(id)});
+ slotsEl.addEventListener('click',e=>{const s=e.target.closest('[data-slot]');if(s)removeAt(+s.dataset.slot)});
+ $('#bagFilters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;SFX.play('click');render()});
+ $('#bagCheck').addEventListener('click',()=>{
+  const req=ITEMS.filter(i=>i.kind==='req'),missing=req.filter(i=>!S.bag.items.includes(i.id));
+  const opt=ITEMS.filter(i=>i.kind==='opt'&&S.bag.items.includes(i.id)).length;
+  const risky=ITEMS.filter(i=>i.kind==='risky'&&S.bag.items.includes(i.id)).length;
+  const score=Math.max(0,(req.length-missing.length)*10+opt*4-risky*5);
+  S.bag.checked++;if(score>S.bag.best)S.bag.best=score;save();renderBests();renderProgress();
+  const rate=score>=110?'Еталонний рюкзак безпеки!':score>=90?'Добре — бракує дрібниць':score>=60?'Базовий рівень — доповніть обов’язкове':'Перезберіть: без обов’язкових речей рюкзак не рятує';
+  const cls=missing.length===0&&risky===0?'good':missing.length<=3?'warn':'bad';
+  explain(cls,'Оцінка збірки: '+score+'/120 · '+rate,
+   (missing.length?'<b>Бракує обов’язкового:</b> '+missing.map(m=>m.n).join(', ')+'. ':'Усі 10 обов’язкових речей на місці. ')+
+   (risky?'<b>Зайва вага:</b> книга (−5 балів). ':'')+'Додаткових корисних: '+opt+'/5. Вага: '+weight()+' г.');
+  SFX.play(cls==='good'?'win':'bad');});
+ $('#bagReset').addEventListener('click',()=>{const snap=[...S.bag.items];S.bag.items=[];render();$('#bagVerdict').className='verdict';
+  toast('Рюкзак спорожнено.',{type:'warn',action:{label:'Відновити',fn:()=>{S.bag.items=snap;render();toast('Вміст рюкзака відновлено.',{type:'ok'})}}});});
+ render();
+ return{render};
+})();
+
+/* ---------- INIT ---------- */
+const hash=(location.hash||'').replace('#tab-','');
+setTab(TABS.some(t=>t.id===hash)?hash:(S.tab||'maze'),false);
+renderProgress();renderBests();
+let tick=false;
+addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;
+ $('#topbar').classList.toggle('scrolled',scrollY>8);
+ const m=document.documentElement.scrollHeight-innerHeight;
+ $('#pageProg').style.width=(m>0?Math.min(100,scrollY/m*100):0)+'%';});},{passive:true});
+save();
+})();
+</script>
+</body>
+</html>
