@@ -330,7 +330,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .tray-filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
 .items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;max-height:520px;overflow-y:auto;padding:4px}
 .items-grid::-webkit-scrollbar{width:9px}
-.item-tile{border:1.5px solid var(--line-blue);border-radius:12px;background:#fff;padding:10px 8px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;cursor:grab;transition:all .15s}
+.item-tile{border:1.5px solid var(--line-blue);border-radius:12px;background:#fff;padding:10px 8px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;cursor:grab;transition:all .15s;touch-action:manipulation}
 .item-tile:hover{border-color:var(--sky);transform:translateY(-2px);box-shadow:var(--sh-sm)}
 .item-tile.dragging{opacity:.45;transform:scale(.95)}
 .item-tile.in-bag{opacity:.38;pointer-events:none}
@@ -383,6 +383,38 @@ footer{background:linear-gradient(170deg,#10275C,#1E3A8A 55%,#0F2B66);color:#DBE
 .foot-in p{color:#B9CDF5}
 .foot-right{margin-left:auto;text-align:right;color:#9FB8E8;font-size:11.5px}
 .flag-mini{width:26px;height:18px;border-radius:4px;overflow:hidden;display:inline-block;vertical-align:-4px;margin-right:7px}
+/* ================= РЕЖИМИ / МОДАЛІ / ЗВІТ ================= */
+body.exam .learn-only{display:none!important}
+#modeSeg{padding:3px}
+#modeSeg button{padding:6px 11px;font-size:12px;min-height:32px}
+.about-btn{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line-blue);color:var(--blue-deep);font-weight:800;font-size:13px;padding:8px 13px;border-radius:11px;box-shadow:var(--sh-sm);min-height:42px}
+.about-btn:hover{border-color:var(--sky);background:var(--bg2)}
+.about-btn b{width:20px;height:20px;border-radius:50%;background:var(--grad-blue);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+.modal-veil{position:fixed;inset:0;z-index:1300;display:grid;place-items:center;background:rgba(15,23,42,.5);backdrop-filter:blur(6px);padding:18px}
+.modal-veil[hidden]{display:none}
+.modal-card{background:#fff;border-radius:18px;box-shadow:var(--sh-lg);max-width:640px;width:100%;max-height:min(86vh,760px);overflow:auto;padding:22px 24px;border:1px solid var(--line-blue)}
+.modal-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.modal-head h3{font-size:18px;display:flex;gap:9px;align-items:center}
+.modal-head h3 .ic{color:var(--amber)}
+.modal-x{margin-left:auto;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:var(--muted);border:1.5px solid var(--line-blue);flex:none}
+.modal-x:hover{color:var(--red);border-color:#FCA5A5}
+.modal-card h4{font-size:12.5px;margin:13px 0 4px;color:var(--blue-deep);text-transform:uppercase;letter-spacing:.05em}
+.modal-card p{font-size:13.5px;color:var(--ink2)}
+.about-keys{list-style:none;display:grid;gap:5px;font-size:13px;color:var(--ink2)}
+.about-keys b{color:var(--blue-ink)}
+.rep-meta{font-size:12.5px;color:var(--muted)}
+.rep-table,.vnp-table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+.rep-table th,.rep-table td,.vnp-table th,.vnp-table td{border:1px solid var(--line-blue);padding:8px 10px;text-align:left}
+.rep-table th,.vnp-table th{background:var(--bg2);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2)}
+.rep-table td b,.vnp-table td b{color:var(--blue-deep)}
+.rep-ok{color:var(--green-deep);font-weight:800}
+.rep-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.vnp-table{font-size:12.3px}
+.f-note{font-size:11.3px;color:#BBD6FF;margin-top:7px;line-height:1.45}
+.med-q{margin-top:10px;padding:12px;border-radius:11px;background:#fff;border:1.5px solid var(--line-blue)}
+.med-q b{font-size:13px;color:var(--blue-ink)}
+.med-opts{display:grid;gap:6px;margin-top:8px}
+.med-ans{margin-top:8px;font-size:13px}
 @media (max-width:1020px){
   .sim-grid,.sim-grid.rev,.bag-grid,#p-maze .sim-grid{grid-template-columns:1fr}
   .side-card{order:2}
@@ -394,21 +426,57 @@ footer{background:linear-gradient(170deg,#10275C,#1E3A8A 55%,#0F2B66);color:#DBE
 @media (max-width:640px){
   :root{--nav-h:58px}
   .wrap{padding:0 14px}
-  .brand-t b{font-size:12.5px;max-width:150px}
+  .brand-t{display:none}
   .prog-chip span{display:none}
   .sound-btn span{display:none}
-  .tab-btn{padding:9px 13px;font-size:12.5px}
+  .about-btn span{display:none}
+  #modeSeg button{padding:5px 8px;font-size:11px;min-height:30px}
+  .top-right{gap:6px}
+  .tabbar{padding:6px 2px}
+  .tab-btn{padding:8px 11px;font-size:12.5px;min-height:44px}
   .tab-btn small{display:none}
-  .dpad{grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px)}
+  .panel{padding-top:12px}
+  .panel-head{margin-bottom:12px;gap:8px}
+  .panel-head p{font-size:12.3px}
+  #p-maze .stage-card{padding:10px}
+  #p-maze .sim-grid{gap:10px}
+  .maze-hud{gap:6px;margin-bottom:8px}
+  .maze-timer{font-size:20px;min-width:72px}
+  .obj-chips{gap:4px}
+  .obj-chip{font-size:10.3px;padding:3px 8px}
+  .act-row{gap:6px}
+  #p-maze .canvas-wrap{min-height:0}
+  .rooms-strip{padding-top:8px;gap:6px}
+  .room-chip{padding:4px 9px;font-size:11px}
+  #p-maze .side-card{padding:12px;gap:10px}
+  #p-maze .side-card>h3:first-child{display:none}
+  .dpad{display:flex;gap:6px;justify-content:flex-start}
+  .dpad span{display:none}
+  .dpad button{width:46px;height:46px;flex:none}
+  .dpad [data-dir=left]{order:1}
+  .dpad [data-dir=up]{order:2}
+  .dpad .dp-mid{order:3}
+  .dpad [data-dir=down]{order:4}
+  .dpad [data-dir=right]{order:5}
   .legend{grid-template-columns:1fr}
   .lc-head .chip{margin-left:0}
   .foot-right{margin-left:0;text-align:left}
   .toasts{right:12px;bottom:12px}
+  .modal-card{padding:16px}
+  .rep-table th,.rep-table td,.vnp-table th,.vnp-table td{padding:6px 7px;font-size:11.5px}
 }
 @media (prefers-reduced-motion:reduce){
   .glow,.flame,.smoke,.blink-red,.maze-timer.low,.obj-chip.alert{animation:none!important}
   html{scroll-behavior:auto}
   .panel.on{animation:none}
+}
+@media print{
+  body>*:not(#reportModal){display:none!important}
+  #reportModal{position:static;display:block!important;background:#fff;padding:0}
+  #reportModal[hidden]{display:none!important}
+  #reportModal .modal-card{max-width:100%;max-height:none;overflow:visible;box-shadow:none;border:0;padding:0}
+  .no-print{display:none!important}
+  .rep-table th,.rep-table td{border-color:#94A3B8}
 }
 </style>
 </head>
@@ -480,6 +548,10 @@ footer{background:linear-gradient(170deg,#10275C,#1E3A8A 55%,#0F2B66);color:#DBE
       <span class="brand-t"><b>Лабораторія безпеки · Симулятори 2.0</b><span>ОСКАР–2027 · модуль 6</span></span>
     </a>
     <div class="top-right">
+      <div class="seg" id="modeSeg" role="group" aria-label="Режим лабораторії: навчання або контроль">
+        <button type="button" data-mode="learn" class="on">Навчання</button><button type="button" data-mode="exam">Контроль</button>
+      </div>
+      <button class="about-btn" id="aboutBtn" type="button" aria-haspopup="dialog" title="Методичний паспорт модуля"><b>?</b><span>Про модуль</span></button>
       <span class="chip prog-chip"><svg class="ic"><use href="#i-trophy"/></svg><span>Опановано:&nbsp;</span><b class="num" id="topProg">0/5</b></span>
       <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true"><svg class="ic"><use href="#i-vol"/></svg><span>Звук: увімк.</span></button>
     </div>
@@ -502,6 +574,7 @@ footer{background:linear-gradient(170deg,#10275C,#1E3A8A 55%,#0F2B66);color:#DBE
     <div class="lab-progress">
       <span style="font-size:13px;font-weight:700">Опановано симуляцій: <b class="num" id="labDone">0/5</b></span>
       <div class="lp-segs" id="labSegs"></div>
+      <button class="btn btn-gold btn-sm" id="reportOpenBtn" type="button" hidden><svg class="ic"><use href="#i-doc"/></svg>Звіт 5/5</button>
       <button class="btn btn-ghost btn-sm" id="resetAll" type="button"><svg class="ic"><use href="#i-trash"/></svg>Скинути все</button>
     </div>
   </div>
@@ -517,7 +590,7 @@ footer{background:linear-gradient(170deg,#10275C,#1E3A8A 55%,#0F2B66);color:#DBE
       <div class="panel-head">
         <span class="tag" style="background:var(--blue-tint);color:var(--blue-deep)">Симуляція 1 · ЦЗ + пожежна безпека + просторові рішення</span>
         <h2>Лабіринт евакуації: загаси осередок і вийди в укриття</h2>
-        <p>Корпус охоплений вогнем по периметру, а на 6-й секунді у складовій спалахує осередок і перекриває прохід. Візьміть вогнегасник у кабінеті, підійдіть до вогню та загасіть його (клавіша <b>F</b> або кнопка «Загасити»), вимкніть рубильник у лабораторії, підхопіть аптечку — і лише тоді укриття прийме групу. На все — <b>45 секунд</b>.</p>
+        <p>Корпус охоплений вогнем по периметру, а на 6-й секунді в коморі спалахує осередок (клас A — тверді речовини, без електрообладнання) і перекриває прохід. Візьміть вогнегасник у кабінеті, <b>спершу вимкніть рубильник у лабораторії</b> (він знеструмлює окрему лінію), потім підійдіть до вогню та загасіть його (клавіша <b>F</b> або кнопка «Загасити»), підхопіть аптечку — і лише тоді укриття прийме групу. На все — <b>45 секунд</b>.</p>
       </div>
       <div class="sim-grid">
         <div class="card stage-card">
@@ -526,8 +599,8 @@ footer{background:linear-gradient(170deg,#10275C,#1E3A8A 55%,#0F2B66);color:#DBE
             <div class="timer-bar" id="mazeBarWrap"><i id="mazeBar"></i></div>
             <div class="obj-chips">
               <span class="chip obj-chip" id="objExt"><svg class="ic"><use href="#i-ext"/></svg>Вогнегасник</span>
-              <span class="chip obj-chip" id="objFire"><svg class="ic"><use href="#i-flame"/></svg>Загасити осередок</span>
               <span class="chip obj-chip" id="objPanel"><svg class="ic"><use href="#i-bolt"/></svg>Рубильник</span>
+              <span class="chip obj-chip" id="objFire"><svg class="ic"><use href="#i-flame"/></svg>Загасити осередок</span>
               <span class="chip obj-chip" id="objKit"><svg class="ic"><use href="#i-medcross"/></svg>Аптечка</span>
               <span class="chip obj-chip" id="objShelter"><svg class="ic"><use href="#i-shield"/></svg>Укриття</span>
             </div>
@@ -536,18 +609,18 @@ footer{background:linear-gradient(170deg,#10275C,#1E3A8A 55%,#0F2B66);color:#DBE
               <div class="spray-wrap" id="sprayWrap"><span class="spray-lbl">Гасіння…</span><div class="spray-bar"><i id="sprayBar"></i></div><span class="spray-lbl num" id="sprayLeft">1.6 с</span></div>
             </div>
           </div>
-          <div class="canvas-wrap" id="mazeWrap" tabindex="0" aria-label="Ігрове поле лабіринту евакуації з вогнем по периметру та осередком пожежі у складовій">
+          <div class="canvas-wrap" id="mazeWrap" tabindex="0" aria-label="Ігрове поле лабіринту евакуації з вогнем по периметру та осередком пожежі в коморі">
             <canvas id="mazeCanvas" width="640" height="440"></canvas>
             <div class="veil" id="mazeVeil"><div class="veil-in" id="mazeVeilIn"></div></div>
           </div>
-          <div class="rooms-strip">
+          <div class="rooms-strip learn-only">
             <span class="rs-label"><svg class="ic"><use href="#i-building"/></svg>Приміщення поверху:</span>
             <div class="rooms" id="mazeRooms" role="group" aria-label="Підсвітити приміщення на схемі">
               <button type="button" class="room-chip" data-room="class">Клас</button>
               <button type="button" class="room-chip" data-room="lab">Лабораторія</button>
               <button type="button" class="room-chip" data-room="cab">Кабінет</button>
               <button type="button" class="room-chip" data-room="cor">Коридор</button>
-              <button type="button" class="room-chip" data-room="store">Складова</button>
+              <button type="button" class="room-chip" data-room="store">Комора</button>
               <button type="button" class="room-chip" data-room="shel">Укриття</button>
             </div>
           </div>
@@ -570,8 +643,8 @@ footer{background:linear-gradient(170deg,#10275C,#1E3A8A 55%,#0F2B66);color:#DBE
             <b><svg class="ic"><use href="#i-listChecks"/></svg>Порядок дій (45 с)</b>
             <ol id="missionList">
               <li data-m="ext">Взяти вогнегасник у кабінеті</li>
-              <li data-m="fire">Підійти до осередку й загасити (F)</li>
               <li data-m="panel">Вимкнути рубильник у лабораторії</li>
+              <li data-m="fire">Підійти до осередку й загасити (F)</li>
               <li data-m="kit">Підхопити аптечку</li>
               <li data-m="shel">Дістатися укриття</li>
             </ol>
@@ -587,9 +660,9 @@ footer{background:linear-gradient(170deg,#10275C,#1E3A8A 55%,#0F2B66);color:#DBE
               <button type="button" data-lvl="3">Сильний</button>
             </div>
             <label class="chk-line"><input type="checkbox" id="fireSmoke" checked>Дим та іскри над вогнем</label>
-            <p class="fire-note">Полум’я по периметру — візуальна імітація: воно не блокує клітинки. А от осередок у складовій перекриває прохід, доки його не загасиш.</p>
+            <p class="fire-note">Полум’я по периметру — декоративна напівпрозора імітація: воно не блокує клітинки. Осередок у коморі — клас A (тверді речовини, без електрообладнання); рубильник знеструмлює окрему лінію лабораторії — вимкніть його до гасіння.</p>
           </div>
-          <p class="hint"><svg class="ic"><use href="#i-info"/></svg>Тап по вогнегаснику чи по вогню прокладає маршрут автоматично: біля осередку гасіння стартує само. Назва приміщення під полем підсвічує його на схемі.</p>
+          <p class="hint learn-only"><svg class="ic"><use href="#i-info"/></svg>Тап по вогнегаснику чи по вогню прокладає маршрут автоматично: біля осередку гасіння стартує само. Назва приміщення під полем підсвічує його на схемі.</p>
         </div>
       </div>
 
@@ -607,6 +680,9 @@ footer{background:linear-gradient(170deg,#10275C,#1E3A8A 55%,#0F2B66);color:#DBE
           <span class="chip" style="background:var(--red-tint);color:var(--red-deep)"><svg class="ic"><use href="#i-alert"/></svg>Навчальні орієнтовні значення</span>
         </div>
         <div class="vnp-types" id="vnpTypes" role="group" aria-label="Тип вибухонебезпечного предмета"></div>
+        <div class="seg" id="vnpTerr" role="group" aria-label="Тип місцевості" style="margin-bottom:14px">
+          <button type="button" data-t="open" class="on">Відкрита місцевість</button><button type="button" data-t="urban">Забудова (капітальна стіна)</button>
+        </div>
         <div class="vnp-slider-row">
           <span class="vnp-dist num" id="vnpDist">150 м<small id="vnpSteps">≈ 214 кроків</small></span>
           <input type="range" id="vnpRange" min="0" max="500" step="5" value="150" aria-label="Відстань до предмета, метрів">
@@ -614,7 +690,12 @@ footer{background:linear-gradient(170deg,#10275C,#1E3A8A 55%,#0F2B66);color:#DBE
         </div>
         <svg class="vnp-svg" id="vnpSvg" viewBox="0 0 640 170" role="img" aria-label="Шкала зон ураження"></svg>
         <div class="verdict show warn" id="vnpVerdict" style="margin-top:12px"></div>
-        <p class="hint" style="margin-top:12px"><svg class="ic"><use href="#i-info"/></svg>Реальна небезпека завжди більша за розрахункову. Побачили предмет — не наближайтеся, відійдіть перевіреною дорогою та телефонуйте 101 / 102.</p>
+        <table class="vnp-table" aria-label="Орієнтовні безпечні дистанції за типами предметів">
+          <thead><tr><th>Предмет</th><th>Смертельна зона</th><th>Уламки</th><th>Хвиля</th><th>Відхід: відкрито</th><th>Відхід: забудова*</th></tr></thead>
+          <tbody id="vnpRows"></tbody>
+        </table>
+        <p class="hint" style="margin-top:8px"><svg class="ic"><use href="#i-info"/></svg>*Забудова: лише за капітальною цегляною/бетонною стіною без вікон — дистанцію скорочено вдвічі, але не менше подвійної смертельної зони. Це навчальні орієнтири, а не бойові нормативи.</p>
+        <p class="hint" style="margin-top:10px"><svg class="ic"><use href="#i-info"/></svg>Реальна небезпека завжди більша за розрахункову. Побачили предмет — не наближайтеся, відійдіть перевіреною дорогою та телефонуйте 101 / 102.</p>
       </div>
     </div>
 
@@ -641,13 +722,14 @@ footer{background:linear-gradient(170deg,#10275C,#1E3A8A 55%,#0F2B66);color:#DBE
             <div class="seg" id="cInt"><button type="button" data-v="1">Малий</button><button type="button" data-v="2" class="on">Середній</button><button type="button" data-v="3">Великий</button></div>
           </div>
           <div class="ctl-group"><label>Моє розташування</label>
-            <div class="seg" id="cFloor"><button type="button" data-v="basement">Підвал</button><button type="button" data-v="f1" class="on">1-й поверх</button><button type="button" data-v="f3">3-й поверх</button><button type="button" data-v="roof">Дах</button></div>
+            <div class="seg" id="cFloor"><button type="button" data-v="basement">Підвал</button><button type="button" data-v="f1" class="on">1-й поверх</button><button type="button" data-v="f2">2-й поверх</button><button type="button" data-v="f3">3-й поверх</button><button type="button" data-v="roof">Дах</button></div>
           </div>
           <div class="ctl-group"><label>Напрямок руху</label>
             <div class="seg" id="cMove"><button type="button" data-v="against">Проти вітру</button><button type="button" data-v="with">За вітром</button><button type="button" data-v="perp" class="on">Перпендикулярно</button><button type="button" data-v="stay">Залишитись</button></div>
           </div>
           <div class="ctl-group"><label>Розчин для ватно-марлевої пов’язки</label>
             <div class="seg" id="cBand"><button type="button" data-v="dry">Суха</button><button type="button" data-v="water">Вода</button><button type="button" data-v="acid">Лимонна 2%</button><button type="button" data-v="soda">Сода 2%</button></div>
+            <p class="hint" id="cBandNote" style="font-size:12px"></p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button class="btn btn-primary btn-sm" id="cRun" type="button" style="flex:1"><svg class="ic"><use href="#i-play"/></svg>Запустити моделювання</button>
@@ -674,7 +756,7 @@ footer{background:linear-gradient(170deg,#10275C,#1E3A8A 55%,#0F2B66);color:#DBE
               <span><i style="background:#16A34A"></i>Рекомендований вихід</span>
               <span><i style="background:rgba(59,130,246,.45)"></i>Напрямок вітру</span>
             </div>
-            <p class="hint" style="margin-top:12px"><svg class="ic"><use href="#i-info"/></svg>Стовпчик праворуч у будівлі — відносна концентрація по поверхах просто зараз: аміак піднімається вгору, хлор стікає в підвал. Зелена стрілка — вихід перпендикулярно вітру.</p>
+            <p class="hint" style="margin-top:12px"><svg class="ic"><use href="#i-info"/></svg>Стовпчик праворуч у будівлі — відносна концентрація по поверхах просто зараз: аміак піднімається вгору, хлор стікає в підвал. <span class="learn-only">Зелена стрілка — вихід перпендикулярно вітру.</span></p>
           </div>
           <div class="verdict" id="cVerdict" style="margin-top:14px" aria-live="polite"></div>
         </div>
@@ -701,7 +783,10 @@ footer{background:linear-gradient(170deg,#10275C,#1E3A8A 55%,#0F2B66);color:#DBE
         </div>
         <div class="card side-card">
           <h3><svg class="ic"><use href="#i-bolt"/></svg>Умови та формула</h3>
-          <div class="ctl-group"><label>Напруга мережі U <span class="range-val num" id="ohmUVal">220 В</span></label><input type="range" id="ohmU" min="30" max="380" step="10" value="220"></div>
+          <div class="ctl-group"><label>Напруга мережі U <span class="range-val num" id="ohmUVal">230 В</span></label><input type="range" id="ohmU" min="30" max="400" step="10" value="230"></div>
+          <div class="seg" id="ohmGrid" style="width:100%" role="group" aria-label="Тип мережі">
+            <button type="button" data-u="230" class="on" style="flex:1">Мережа 230 В</button><button type="button" data-u="400" style="flex:1">Трифазна 380–400 В</button>
+          </div>
           <div class="ctl-group"><label>Опір тіла R <span class="range-val num" id="ohmRVal">6.0 кОм</span></label><input type="range" id="ohmR" min="500" max="100000" step="500" value="6000"></div>
           <div class="ctl-group"><label>Стан підлоги</label><div class="seg" id="ohmFloor"><button type="button" data-v="dry">Суха</button><button type="button" data-v="wet" class="on">Волога</button><button type="button" data-v="puddle">Калюжа</button></div></div>
           <div class="ctl-group"><label>Взуття рятувальника</label><div class="seg" id="ohmShoe"><button type="button" data-v="normal" class="on">Звичайне</button><button type="button" data-v="rubber">Гумове</button></div></div>
@@ -715,6 +800,7 @@ footer{background:linear-gradient(170deg,#10275C,#1E3A8A 55%,#0F2B66);color:#DBE
             <span class="f-zone" id="ohmZone" style="background:#DCFCE7;color:#14532D">—</span>
             <div class="ohm-scale"><span class="ohm-marker" id="ohmMarker" style="left:0%"></span></div>
             <div class="ohm-thr"><span>0</span><span>1</span><span>5</span><span>10</span><span>15</span><span>50</span><span>100+ мА</span></div>
+            <div class="f-note" id="ohmNote"></div>
           </div>
           <h3><svg class="ic"><use href="#i-hand"/></svg>Дії (клік по сцені або тут)</h3>
           <div style="display:grid;gap:7px" id="ohmActs">
@@ -735,13 +821,13 @@ footer{background:linear-gradient(170deg,#10275C,#1E3A8A 55%,#0F2B66);color:#DBE
       <div class="panel-head">
         <span class="tag" style="background:var(--red-tint);color:var(--red-deep)">Симуляція 4 · пожежна безпека + ОП</span>
         <h2>Пожежний щит: обери вогнегасник під тип пожежі</h2>
-        <p>Чотири осередки займання в медколеджі спалахують почергово. Оберіть засіб гасіння та направте струмінь. Пам’ятайте: водопінний на електрощитку під напругою — це коротке замикання та ураження струмом.</p>
+        <p>П’ять осередків займання в медколеджі спалахують почергово. Оберіть засіб гасіння та направте струмінь. <span class="learn-only">Пам’ятайте: водопінний на електрощитку під напругою — це коротке замикання та ураження струмом.</span></p>
       </div>
       <div class="sim-grid">
         <div class="card stage-card">
           <div class="maze-hud">
             <div class="round-dots" id="fireDots"></div>
-            <span class="chip best-chip" style="margin-left:auto" id="fireScore"><svg class="ic"><use href="#i-star"/></svg>Бали: 0/40</span>
+            <span class="chip best-chip" style="margin-left:auto" id="fireScore"><svg class="ic"><use href="#i-star"/></svg>Бали: 0/50</span>
           </div>
           <svg class="fire-stage" id="fireSvg" viewBox="0 0 660 380" role="img" aria-label="Осередок пожежі"></svg>
           <div class="verdict" id="fireVerdict" style="margin-top:12px" aria-live="polite"></div>
@@ -753,7 +839,7 @@ footer{background:linear-gradient(170deg,#10275C,#1E3A8A 55%,#0F2B66);color:#DBE
           <button class="btn btn-primary" id="fireNext" type="button" hidden><svg class="ic"><use href="#i-right"/></svg>Наступний осередок</button>
           <button class="btn btn-ghost btn-sm" id="fireRestart" type="button"><svg class="ic"><use href="#i-refresh"/></svg>Почати тренажер заново</button>
           <span class="chip best-chip" id="fireBest"><svg class="ic"><use href="#i-trophy"/></svg>Рекорд: —</span>
-          <p class="hint"><svg class="ic"><use href="#i-info"/></svg>Класи пожеж: A — тверді (папір, меблі), B — рідини (спирт, ефір, ПММ), E — електроустановки під напругою. CO₂ (ВВК) — до 1000 В; водопінний під напругою заборонений.</p>
+          <p class="hint learn-only"><svg class="ic"><use href="#i-info"/></svg>Класи пожеж: A — тверді (папір, меблі), B — рідини (спирт, ефір, ПММ), E — електроустановки під напругою. CO₂ (ВВК) — до 1000 В; водопінний під напругою заборонений. Порошковий (ВП) небажаний біля чутливої медаппаратури та в закритих приміщеннях: щільне запилення й подразнення дихальних шляхів — у таких випадках перевага вуглекислотному (ВВК / CO₂).</p>
         </div>
       </div>
     </div>
@@ -763,7 +849,7 @@ footer{background:linear-gradient(170deg,#10275C,#1E3A8A 55%,#0F2B66);color:#DBE
       <div class="panel-head">
         <span class="tag" style="background:var(--gold-tint);color:#8A5A00">Симуляція 5 · ЦЗ + домедична готовність</span>
         <h2>Рюкзак безпеки: збери тривожну валізку / аптечку укриття</h2>
-        <p>Перетягніть (або торкніться на смартфоні) потрібні речі в рюкзак: ліміт 3 кг і 12 комірок. Небезпечні предмети система відхилить і одразу пояснить ризик; зайва вага знизить оцінку. Клік по речі в рюкзаку — прибрати.</p>
+        <p><b>Сценарій: укриття коледжу на 4–6 годин.</b> Саме на цей час розраховані ліміт 3 кг і 12 комірок. Перетягніть (або торкніться на смартфоні) потрібні речі в рюкзак. Небезпечні предмети система відхилить і одразу пояснить ризик; зайва вага знизить оцінку. Клік по речі в рюкзаку — прибрати.</p>
       </div>
       <div class="bag-grid">
         <div class="card stage-card">
@@ -773,7 +859,7 @@ footer{background:linear-gradient(170deg,#10275C,#1E3A8A 55%,#0F2B66);color:#DBE
         <div class="card side-card">
           <div class="bag-zone" id="bagZone">
             <h3><svg class="ic ic-lg"><use href="#i-bag"/></svg>Рюкзак безпеки</h3>
-            <p class="bag-sub">Перетягніть сюди або торкніться предмета · клік по комірці — прибрати</p>
+            <p class="bag-sub">Сценарій: 4–6 год в укритті · перетягніть сюди або торкніться предмета · клік по комірці — прибрати</p>
             <div class="slots" id="bagSlots"></div>
             <div class="weight-row"><span>Вага</span><span class="num" id="bagWeight">0 / 3000 г</span></div>
             <div class="weight-bar" id="bagBarWrap"><i id="bagBar"></i></div>
@@ -801,6 +887,44 @@ footer{background:linear-gradient(170deg,#10275C,#1E3A8A 55%,#0F2B66);color:#DBE
     <div class="foot-right"><svg class="flag-mini" viewBox="0 0 26 18"><rect width="26" height="9" fill="#0057B7"/><rect y="9" width="26" height="9" fill="#FFD700"/></svg>Модуль «Симулятори 2.0» до проєкту «Безпечний освітній простір»<br>Автономний HTML · без зовнішніх бібліотек · працює офлайн</div>
   </div>
 </footer>
+
+<div class="modal-veil" id="aboutModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-head"><h3 id="aboutTitle"><svg class="ic"><use href="#i-info"/></svg>Методичний паспорт модуля</h3><button class="modal-x" type="button" data-close aria-label="Закрити"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <p class="rep-meta">Всеукраїнський конкурс «Педагогічний ОСКАР–2027» · КЗ СОР «Шосткинський фаховий медичний коледж» · Анікушин Роман Сергійович · спеціальності І5 «Медсестринство», І8 «Фармація».</p>
+    <h4>Назва та мета</h4>
+    <p>«Інтерактивна лабораторія безпеки (Симулятори 2.0)» — модуль проєкту «Безпечний освітній простір медичного коледжу». Мета: сформувати в здобувачів освіти практичні алгоритми безпечних дій — евакуація під час пожежі, хімічна аварія, електротравма, вибір вогнегасника, тривожний рюкзак — через безпечну помилку в симуляції та миттєвий методичний розбір.</p>
+    <h4>Інтегровані дисципліни</h4>
+    <p>Фізика · хімія · охорона праці · цивільний захист · домедична допомога (медико-фармацевтичний профіль: І5 «Медсестринство», І8 «Фармація»).</p>
+    <h4>Орієнтовний час</h4>
+    <p>5–7 хв на одну симуляцію · загалом ≈30–35 хв. Режим «Навчання» показує всі підказки; режим «Контроль» приховує їх для об’єктивного оцінювання.</p>
+    <h4>Клавіатурні скорочення</h4>
+    <ul class="about-keys">
+      <li><b>Стрілки / WASD (ЦФІВ)</b> — рух у лабіринті евакуації</li>
+      <li><b>F / Enter</b> — загасити осередок пожежі</li>
+      <li><b>Пробіл</b> — пауза / продовжити</li>
+      <li><b>Тап / клік по полю</b> — автоматичний маршрут до предмета</li>
+      <li><b>Esc</b> — закрити модальне вікно</li>
+    </ul>
+    <p class="hint" style="margin-top:12px"><svg class="ic"><use href="#i-shieldCheck"/></svg>Повна автономність: один HTML-файл, без CDN, зовнішніх бібліотек і бекенду — працює офлайн; рекорди та прогрес зберігаються локально (localStorage).</p>
+    <div class="rep-actions no-print"><button class="btn btn-primary btn-sm" type="button" data-close>Зрозуміло</button></div>
+  </div>
+</div>
+
+<div class="modal-veil" id="reportModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="repTitle">
+    <div class="modal-head"><h3 id="repTitle"><svg class="ic"><use href="#i-trophy"/></svg>Результат лабораторії (5/5)</h3><button class="modal-x no-print" type="button" data-close aria-label="Закрити"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <p class="rep-meta">КЗ СОР «Шосткинський фаховий медичний коледж» · Анікушин Р. С. · «Симулятори 2.0» · ОСКАР–2027<br>Здобувач освіти опанував(ла) всі 5 симуляцій. Дата: <b id="repDate">—</b></p>
+    <table class="rep-table"><thead><tr><th>Симуляція</th><th>Статус</th><th>Кращий результат</th></tr></thead><tbody id="repRows"></tbody></table>
+    <p class="rep-meta">Режим «Контроль» — оцінювання без підказок; «Навчання» — з поясненнями. Результати збережено локально в браузері.</p>
+    <div class="rep-actions no-print">
+      <button class="btn btn-primary btn-sm" id="repCopy" type="button"><svg class="ic"><use href="#i-doc"/></svg>Скопіювати звіт</button>
+      <button class="btn btn-gold btn-sm" id="repPrint" type="button"><svg class="ic"><use href="#i-marker"/></svg>Зберегти PDF / Друк</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-close>Закрити</button>
+    </div>
+  </div>
+</div>
+
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script>
@@ -814,10 +938,11 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const clone=o=>JSON.parse(JSON.stringify(o));
 const KEY='simlab2.v5';
 function load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){return null}}
-const DEF={sound:true,tab:'maze',maze:{best:0,plays:0,fire:{on:true,lvl:2,smoke:true}},cloud:{safe:0,runs:0},ohm:{best:0,runs:0},fire:{best:0,plays:0},bag:{items:[],best:0,checked:0},vnp:{type:'f1',d:150}};
+const DEF={sound:true,tab:'maze',mode:'learn',reportShown:false,maze:{best:0,plays:0,fire:{on:true,lvl:2,smoke:true}},cloud:{safe:0,runs:0},ohm:{best:0,runs:0},fire:{best:0,plays:0},bag:{items:[],best:0,checked:0},vnp:{type:'f1',d:150,terr:'open'}};
 let S=load();if(!S)S=clone(DEF);else{const d=clone(DEF);for(const k in d){if(!(k in S))S[k]=d[k]}for(const k of['maze','cloud','ohm','fire','bag','vnp']){for(const kk in d[k])if(!(k in S[k]))S[k][kk]=d[k][kk]}}
 if(!S.maze.fire)S.maze.fire={on:true,lvl:2,smoke:true};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const isExam=()=>S.mode==='exam';
 
 /* ---------- ЗВУК ---------- */
 const SFX={ctx:null,master:null,
@@ -843,6 +968,14 @@ function renderSound(){soundBtn.classList.toggle('off',!S.sound);soundBtn.setAtt
 soundBtn.addEventListener('click',()=>{S.sound=!S.sound;save();renderSound();if(S.sound)SFX.play('click');toast(S.sound?'Звукові ефекти увімкнено.':'Звукові ефекти вимкнено.',{type:'warn'});});
 renderSound();
 
+/* ---------- РЕЖИМ НАВЧАННЯ / КОНТРОЛЬ ---------- */
+function applyMode(){document.body.classList.toggle('exam',isExam());
+ $$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===S.mode));}
+$('#modeSeg').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b||b.dataset.mode===S.mode)return;
+ S.mode=b.dataset.mode;save();applyMode();SFX.play('click');
+ toast(isExam()?'Режим «Контроль»: підказки приховано — працюйте самостійно.':'Режим «Навчання»: підказки та пояснення увімкнено.',{type:'warn'});
+ if(active==='maze')Maze.draw();if(active==='cloud')Cloud.resize();if(active==='fire')Fire.render();});
+
 /* ---------- ТОСТИ ---------- */
 const toastsEl=$('#toasts');
 function toast(msg,opt){opt=opt||{};const t=document.createElement('div');t.className='toast '+(opt.type||'');
@@ -854,18 +987,27 @@ function toast(msg,opt){opt=opt||{};const t=document.createElement('div');t.clas
  if(opt.action)$('.t-act',t).addEventListener('click',()=>{opt.action.fn();kill()});
  toastsEl.appendChild(t);while(toastsEl.children.length>4)toastsEl.firstChild.remove();}
 
+/* ---------- МОДАЛЬНІ ВІКНА ---------- */
+function openModal(sel){const m=$(sel);m.hidden=false;const x=$('.modal-x',m);if(x)x.focus({preventScroll:true});}
+function closeModal(m){m.hidden=true;}
+$$('.modal-veil').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))closeModal(m)});});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.modal-veil').forEach(m=>{if(!m.hidden)closeModal(m)})});
+$('#aboutBtn').addEventListener('click',()=>{SFX.play('click');openModal('#aboutModal')});
+
 /* ---------- ТАБИ / ПРОГРЕС ---------- */
 const TABS=[
  {id:'maze',n:1,icon:'shield',t:'Лабіринт евакуації',s:'загаси осередок · 45 с'},
  {id:'cloud',n:2,icon:'wind',t:'Хімічна хмара',s:'вітер і щільність газу'},
  {id:'ohm',n:3,icon:'bolt',t:'Закон Ома та електробезпека',s:'I = U / R наживо'},
- {id:'fire',n:4,icon:'flame',t:'Вибір вогнегасника',s:'4 осередки пожежі'},
+ {id:'fire',n:4,icon:'flame',t:'Вибір вогнегасника',s:'5 осередків пожежі'},
  {id:'bag',n:5,icon:'bag',t:'Рюкзак безпеки',s:'drag-and-drop конструктор'}];
 function doneFlags(){return{maze:S.maze.best>0,cloud:S.cloud.safe>0,ohm:S.ohm.best>0,fire:S.fire.plays>0,bag:S.bag.checked>0}}
 function renderProgress(){const f=doneFlags();const n=Object.values(f).filter(Boolean).length;
  $('#topProg').textContent=n+'/5';$('#labDone').textContent=n+'/5';
  $('#labSegs').innerHTML=TABS.map(t=>'<span class="lp-seg'+(f[t.id]?' full':'')+'"><i></i></span>').join('');
- $$('.tab-btn').forEach(b=>{const d=$('.done-dot',b);if(d)d.classList.toggle('ok',f[b.dataset.tab])});}
+ $$('.tab-btn').forEach(b=>{const d=$('.done-dot',b);if(d)d.classList.toggle('ok',f[b.dataset.tab])});
+ $('#reportOpenBtn').hidden=n<5;
+ if(n===5&&!S.reportShown){S.reportShown=true;save();setTimeout(openReport,700);}}
 const tabbar=$('#tabbar');
 tabbar.innerHTML=TABS.map(t=>'<button type="button" role="tab" class="tab-btn" data-tab="'+t.id+'" aria-selected="false" aria-controls="p-'+t.id+'"><i>'+t.n+'</i>'+ic(t.icon)+'<span>'+t.t+'<small>'+t.s+'</small></span><span class="done-dot"></span></button>').join('');
 let active=null;
@@ -887,30 +1029,49 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden){Maze.leave();Cloud.leave();Ohm.stopTimer()}
  else{if(active==='maze')Maze.enter();if(active==='cloud')Cloud.enter();if(active==='ohm'&&Ohm.phase==='live')Ohm.startTimer()}});
 $('#resetAll').addEventListener('click',()=>{const snap=clone(S);
- S.maze={best:0,plays:0,fire:clone(S.maze.fire)};S.cloud={safe:0,runs:0};S.ohm={best:0,runs:0};S.fire={best:0,plays:0};S.bag={items:[],best:0,checked:0};save();
+ S.maze={best:0,plays:0,fire:clone(S.maze.fire)};S.cloud={safe:0,runs:0};S.ohm={best:0,runs:0};S.fire={best:0,plays:0};S.bag={items:[],best:0,checked:0};S.reportShown=false;save();
  Maze.reset(true);Cloud.reset();Ohm.reset();Fire.restart();Bag.render();VNP.render();renderProgress();renderBests();
- toast('Усі результати лабораторії скинуто.',{type:'warn',action:{label:'Відновити',fn:()=>{const snd=S.sound,tab=S.tab,fir=clone(S.maze.fire);S=snap;S.sound=snd;S.tab=tab;S.maze.fire=fir;save();
-  Bag.render();Fire.restart();Ohm.reset();Cloud.reset();Maze.reset(true);VNP.render();renderProgress();renderBests();renderSound();toast('Результати відновлено.',{type:'ok'})}}});});
+ toast('Усі результати лабораторії скинуто.',{type:'warn',action:{label:'Відновити',fn:()=>{const snd=S.sound,tab=S.tab,md=S.mode,fir=clone(S.maze.fire);S=snap;S.sound=snd;S.tab=tab;S.mode=md;S.maze.fire=fir;save();
+  Bag.render();Fire.restart();Ohm.reset();Cloud.reset();Maze.reset(true);VNP.render();renderProgress();renderBests();renderSound();applyMode();toast('Результати відновлено.',{type:'ok'})}}});});
 function renderBests(){
  $('#mazeBest').innerHTML=ic('star')+'Рекорд: '+(S.maze.best>0?S.maze.best+' балів':'—');
  $('#cBest').innerHTML=ic('shieldCheck')+'Безпечних виходів: '+S.cloud.safe+' / спроб '+S.cloud.runs;
  $('#ohmBest').innerHTML=ic('star')+'Найшвидше знеструмлення: '+(S.ohm.best>0?S.ohm.best.toFixed(1)+' с':'—');
- $('#fireBest').innerHTML=ic('trophy')+'Рекорд: '+(S.fire.plays>0?S.fire.best+'/40':'—');
+ $('#fireBest').innerHTML=ic('trophy')+'Рекорд: '+(S.fire.plays>0?S.fire.best+'/50':'—');
  $('#bagBest').innerHTML=ic('star')+'Рекорд: '+(S.bag.checked>0?S.bag.best+'/120':'—');}
 
+/* ---------- ПІДСУМКОВА КАРТКА 5/5 ---------- */
+function repData(){const f=doneFlags();return[
+ {n:'1. Лабіринт евакуації',ok:f.maze,v:S.maze.best>0?S.maze.best+' балів':'—'},
+ {n:'2. Хімічна хмара (NH₃ / Cl₂)',ok:f.cloud,v:'безпечних виходів: '+S.cloud.safe+' із '+S.cloud.runs+' спроб'},
+ {n:'3. Електробезпека (I = U / R)',ok:f.ohm,v:S.ohm.best>0?'знеструмлення за '+S.ohm.best.toFixed(1)+' с':'—'},
+ {n:'4. Пожежний щит',ok:f.fire,v:S.fire.plays>0?S.fire.best+'/50 балів':'—'},
+ {n:'5. Рюкзак безпеки',ok:f.bag,v:S.bag.checked>0?S.bag.best+'/120 балів':'—'}];}
+function openReport(){const d=new Date(),rows=repData();
+ $('#repDate').textContent=d.toLocaleDateString('uk-UA')+' · '+d.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
+ $('#repRows').innerHTML=rows.map(r=>'<tr><td>'+r.n+'</td><td class="'+(r.ok?'rep-ok':'')+'">'+(r.ok?'✔ опановано':'— не завершено')+'</td><td><b>'+r.v+'</b></td></tr>').join('');
+ openModal('#reportModal');SFX.play('win');}
+$('#reportOpenBtn').addEventListener('click',openReport);
+$('#repPrint').addEventListener('click',()=>window.print());
+$('#repCopy').addEventListener('click',()=>{const d=new Date();
+ const txt='ЛАБОРАТОРІЯ БЕЗПЕКИ «СИМУЛЯТОРИ 2.0» — РЕЗУЛЬТАТ 5/5\nКЗ СОР «Шосткинський фаховий медичний коледж» · Анікушин Р. С. · ОСКАР–2027\nДата: '+d.toLocaleDateString('uk-UA')+' '+d.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})+'\n'+repData().map(r=>(r.ok?'[+] ':'[ ] ')+r.n+' — '+r.v).join('\n')+'\nРежим: '+(isExam()?'Контроль':'Навчання')+' · Опановано: 5/5';
+ const ok=()=>toast('Скопійовано',{type:'ok'});
+ const fb=()=>{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){toast('Не вдалося скопіювати — виділіть текст звіту вручну.',{type:'err'})}ta.remove()};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,fb);else fb();});
+
 /* ============================================================
-   1. ЛАБІРИНТ: вогнегасник → загасити осередок → евакуація
+   1. ЛАБІРИНТ: вогнегасник → рубильник → загасити → евакуація
 ============================================================ */
 const Maze=(function(){
  const MAP=["################","#S...#....#....#","#....#.P..#.EB.#","#....#....#....#","##.####.###..###","#..............#","#..M...#####...#","#......#...#.###","###.####.W.#F..#","#........W.K.D.#","################"];
  const COLS=16,ROWS=11,T=40,W=640,H=440,TIME=45,IGNITE_AT=6,SPRAY_DUR=1.6;
- const FX=12,FY=8,EX=12,EY=2;
+ const FX=12,FY=8,EX=12,EY=2,PX=7,PY=2;
  const ROOMS={
   class:{n:'Клас',x0:1,y0:1,x1:4,y1:3},
   lab:{n:'Лабораторія',x0:6,y0:1,x1:9,y1:3},
   cab:{n:'Кабінет',x0:11,y0:1,x1:14,y1:3},
   cor:{n:'Коридор',x0:1,y0:5,x1:14,y1:5},
-  store:{n:'Складова',x0:12,y0:6,x1:14,y1:8},
+  store:{n:'Комора',x0:12,y0:6,x1:14,y1:8},
   shel:{n:'Укриття',x0:10,y0:9,x1:14,y1:9}};
  const cv=$('#mazeCanvas'),ctx=cv.getContext('2d'),wrap=$('#mazeWrap'),veil=$('#mazeVeil'),veilIn=$('#mazeVeilIn');
  let st=null,raf=null,lastT=0,stepAcc=0,held={},path=[],scale=1,dpr=1,lastW=0,flash=0,shakeT=0,lastTickSec=99,glassCool={},bumpCool=0,hl=null,hlTimer=null;
@@ -944,6 +1105,11 @@ const Maze=(function(){
   g.fillStyle='rgba(234,88,12,.82)';tongue(g,x,baseY,w,h,sway);g.fill();
   g.fillStyle='rgba(245,158,11,.92)';tongue(g,x,baseY,w*.64,h*.74,sway*.85);g.fill();
   if(layers>2){g.fillStyle='rgba(255,236,170,.95)';tongue(g,x,baseY,w*.34,h*.44,sway*.7);g.fill();}}
+ /* ---- декоративне напівпрозоре полум’я периметра ---- */
+ function flameSoft(g,x,baseY,w,h,sway,layers){
+  g.fillStyle='rgba(234,88,12,.30)';tongue(g,x,baseY,w,h,sway);g.fill();
+  g.fillStyle='rgba(245,158,11,.34)';tongue(g,x,baseY,w*.64,h*.74,sway*.85);g.fill();
+  if(layers>2){g.fillStyle='rgba(255,236,170,.38)';tongue(g,x,baseY,w*.34,h*.44,sway*.7);g.fill();}}
  /* ---- осередок пожежі в приміщенні ---- */
  function drawRoomFire(g,cx,cy,t,state,age){
   if(state==='idle')return;
@@ -1021,41 +1187,41 @@ const Maze=(function(){
   return k;}
  function updateEmbers(dt,t){
   if(!fire.on||!fire.smoke||REDUCED){embers.length=0;return}
-  const k=fireK();emberAcc+=dt*7*k;
-  while(emberAcc>=1&&embers.length<46){emberAcc-=1;
+  const k=fireK();emberAcc+=dt*5*k;
+  while(emberAcc>=1&&embers.length<30){emberAcc-=1;
    const a=anchors[(Math.random()*anchors.length)|0];
    embers.push({x:a.x+(Math.random()-.5)*16,y:a.y-8,vx:(Math.random()-.5)*12,vy:18+Math.random()*34,l:0,max:.9+Math.random()*.9,r:.8+Math.random()*1.4});}
   for(let i=embers.length-1;i>=0;i--){const e=embers[i];e.l+=dt;e.x+=e.vx*dt;e.y-=e.vy*dt;e.vy*=1-.18*dt;if(e.l>=e.max)embers.splice(i,1);}}
  function drawFire(g,t){
   if(!fire.on)return;
   const ft=REDUCED?0:t,k=fireK(),step=fire.lvl===1?2:1,layers=fire.lvl===1?2:3;
-  const A=(.10+.07*k)*(.92+.08*Math.sin(ft/260));
+  const A=(.05+.04*k)*(.92+.08*Math.sin(ft/260));
   let gr=g.createLinearGradient(0,0,0,T+12);
-  gr.addColorStop(0,'rgba(249,115,22,'+(A*1.7)+')');gr.addColorStop(1,'rgba(249,115,22,0)');
+  gr.addColorStop(0,'rgba(249,115,22,'+(A*1.15)+')');gr.addColorStop(1,'rgba(249,115,22,0)');
   g.fillStyle=gr;g.fillRect(0,0,W,T+12);
   gr=g.createLinearGradient(0,H,0,H-T-12);
-  gr.addColorStop(0,'rgba(249,115,22,'+(A*1.7)+')');gr.addColorStop(1,'rgba(249,115,22,0)');
+  gr.addColorStop(0,'rgba(249,115,22,'+(A*1.15)+')');gr.addColorStop(1,'rgba(249,115,22,0)');
   g.fillStyle=gr;g.fillRect(0,H-T-12,W,T+12);
   gr=g.createLinearGradient(0,0,T+12,0);
-  gr.addColorStop(0,'rgba(249,115,22,'+(A*1.7)+')');gr.addColorStop(1,'rgba(249,115,22,0)');
+  gr.addColorStop(0,'rgba(249,115,22,'+(A*1.15)+')');gr.addColorStop(1,'rgba(249,115,22,0)');
   g.fillStyle=gr;g.fillRect(0,0,T+12,H);
   gr=g.createLinearGradient(W,0,W-T-12,0);
-  gr.addColorStop(0,'rgba(249,115,22,'+(A*1.7)+')');gr.addColorStop(1,'rgba(249,115,22,0)');
+  gr.addColorStop(0,'rgba(249,115,22,'+(A*1.15)+')');gr.addColorStop(1,'rgba(249,115,22,0)');
   g.fillStyle=gr;g.fillRect(W-T-12,0,T+12,H);
   if(fire.smoke){for(let i=0;i<anchors.length;i+=5){const a=anchors[i];
-   const p=((ft/16+a.s*30)%70),y=a.y-18-p,r=5+p*.13,al=.17*(1-p/70);
+   const p=((ft/16+a.s*30)%70),y=a.y-18-p,r=5+p*.13,al=.12*(1-p/70);
    if(al<=0)continue;
    g.fillStyle='rgba(100,116,139,'+al.toFixed(3)+')';
    g.beginPath();g.arc(a.x+Math.sin(ft/400+a.s)*4,y,r,0,7);g.fill();}}
   for(let i=0;i<anchors.length;i+=step){const a=anchors[i];
    const flick=.82+.18*Math.sin(ft/95+a.s*3)+.06*Math.sin(ft/47+a.s);
-   const h=Math.min(T-6,(13+13*k)*flick);
-   const w=15+5*k+2*Math.sin(ft/130+a.s);
+   const h=Math.min(T-6,(9+8*k)*flick);
+   const w=12+4*k+2*Math.sin(ft/130+a.s);
    const sway=Math.sin(ft/210+a.s)*3.2;
-   flameAt(g,a.x,a.y,w,h,sway,layers);
-   if(fire.lvl===3){flameAt(g,a.x+9,a.y,w*.6,h*.7,-sway,2);}}
+   flameSoft(g,a.x,a.y,w,h,sway,layers);
+   if(fire.lvl===3){flameSoft(g,a.x+9,a.y,w*.6,h*.7,-sway,2);}}
   for(const e of embers){const al=Math.max(0,1-e.l/e.max);
-   g.fillStyle='rgba(255,'+(190+Math.round(50*al))+',120,'+(al*.9).toFixed(3)+')';
+   g.fillStyle='rgba(255,'+(190+Math.round(50*al))+',120,'+(al*.55).toFixed(3)+')';
    g.beginPath();g.arc(e.x,e.y,e.r,0,7);g.fill();}}
  /* ---- чоловічок ---- */
  function drawStudent(g,px,py,t,o){
@@ -1124,7 +1290,7 @@ const Maze=(function(){
   const g=c.getContext('2d');if(!g)return box;
   g.setTransform(k,0,0,k,0,0);
   if(kind==='#')wallCell(g,0,0);
-  else if(kind==='PF'){wallCell(g,0,0);flameAt(g,14,38,15,26,-2,3);flameAt(g,28,38,13,20,2,3);}
+  else if(kind==='PF'){wallCell(g,0,0);flameSoft(g,14,38,15,26,-2,3);flameSoft(g,28,38,13,20,2,3);}
   else{floorCell(g,0,0,false);
    if(kind==='S')drawStudent(g,20,21,0,{face:[0,1],kit:false,moving:false,arrow:false});
    else if(kind==='F')drawRoomFire(g,20,20,0,'burning',6);
@@ -1135,14 +1301,14 @@ const Maze=(function(){
   const rows=[
    {k:'S',txt:'<b>Здобувач освіти (ви)</b> — чоловічок крокує, несе вогнегасник і аптечку'},
    {k:'E',txt:'<b>Вогнегасник</b> — червоний балон у кабінеті, торкніться, щоб взяти'},
-   {k:'F',txt:'<b>Осередок пожежі</b> — спалахує у складовій на 6-й с і перекриває прохід'},
+   {k:'F',txt:'<b>Осередок пожежі</b> — спалахує в коморі на 6-й с і перекриває прохід'},
    {k:'D',txt:'<b>Укриття</b> — зелена клітинка зі щитом, приймає лише після всіх завдань'},
    {k:'P',pair:true,txt:'<b>Щиток у лабораторії</b>: жовтий — рубильник увімкнено, сірий — вимкнено'},
    {k:'K',txt:'<b>Аптечка</b> — білий ящик із червоним хрестом, обов’язково підхопити'},
    {k:'B',txt:'<b>Пляшка води</b> — блакитна, бонус +5 с до таймера'},
    {k:'W',txt:'<b>Скло розбитого вікна</b> — блакитна клітинка з тріщинами: −4 с і травма'},
    {k:'M',txt:'<b>Підозрілий предмет</b> — оливковий диск у червоному пунктирі: крок = провал'},
-   {k:'PF',txt:'<b>Вогонь по периметру</b> — полум’я на зовнішніх стінах, прохід не блокує'},
+   {k:'PF',txt:'<b>Вогонь по периметру</b> — декоративне полум’я на зовнішніх стінах, прохід не блокує'},
    {k:'#',txt:'<b>Стіна корпусу</b> — темно-синій блок, пройти не можна'},
    {k:'.',txt:'<b>Вільний прохід</b> — світла клітинка підлоги (клас, коридор, кабінет)'}];
   rows.forEach(r=>{
@@ -1167,6 +1333,7 @@ const Maze=(function(){
   fire.lvl=+b.dataset.lvl;save();renderFireCtl();SFX.play('fire');draw();});
  $('#fireSmoke').addEventListener('change',e=>{fire.smoke=e.target.checked;if(!fire.smoke)embers.length=0;save();SFX.play('click');draw();});
  function highlight(id){
+  if(isExam()){toast('Режим «Контроль»: підсвічування приміщень вимкнено.',{type:'warn'});return}
   const r=ROOMS[id];if(!r)return;
   hl={r:r,until:performance.now()+1800};
   $$('#mazeRooms .room-chip').forEach(b=>b.classList.toggle('on',b.dataset.room===id));
@@ -1198,7 +1365,7 @@ const Maze=(function(){
   const fc=$('#objFire');fc.classList.toggle('done',st.fireState==='out');fc.classList.toggle('alert',burning());
   $('#objPanel').classList.toggle('done',st.panel);$('#objKit').classList.toggle('done',st.kit);
   $('#objShelter').classList.toggle('done',st.over&&st.won);
-  const can=st.running&&!st.paused&&!st.over&&burning()&&st.ext&&nearFire()&&!st.spray;
+  const can=st.running&&!st.paused&&!st.over&&burning()&&st.ext&&st.panel&&nearFire()&&!st.spray;
   $('#putOutBtn').hidden=!can;
   const sw=$('#sprayWrap');sw.classList.toggle('on',!!st.spray);
   if(st.spray){const p=st.spray.t/SPRAY_DUR;$('#sprayBar').style.width=(p*100)+'%';$('#sprayLeft').textContent=Math.max(0,SPRAY_DUR-st.spray.t).toFixed(1)+' с';}
@@ -1212,7 +1379,7 @@ const Maze=(function(){
    st.time=Math.max(0,st.time-4);
    toast('Вогонь спалахнув просто під ногами! −4 с, вас відкинуло вбік.',{type:'err'});
   }else{
-   toast('🔥 Пожежа у складовій! Прохід перекрито — візьміть вогнегасник у кабінеті та загасіть осередок.',{type:'err',timeout:6500});
+   toast('🔥 Пожежа в коморі (клас A)! Прохід перекрито — візьміть вогнегасник, вимкніть рубильник у лабораторії та загасіть осередок.',{type:'err',timeout:6500});
   }
   hud();}
  function startSpray(){
@@ -1220,6 +1387,8 @@ const Maze=(function(){
   if(!burning()){toast('Осередок уже загашено.',{type:'ok'});return}
   if(!st.ext){toast('Немає чим гасити! Візьміть вогнегасник у кабінеті (червоний балон).',{type:'warn'});
    const p=bfs(st.x,st.y,EX,EY);if(p)path=p;return}
+  if(!st.panel){toast('Спершу знеструмте лабораторію: вимкніть рубильник (жовтий щиток) — і лише тоді гасіть осередок.',{type:'warn'});
+   const p=bfs(st.x,st.y,PX,PY);if(p)path=p;return}
   if(!nearFire()){toast('Підійдіть впритул до осередку — гасити можна з сусідньої клітинки.',{type:'warn'});return}
   st.spray={t:0};path=[];held={};st.autoSpray=false;
   st.face=[Math.sign(FX-st.x),Math.sign(FY-st.y)];
@@ -1227,7 +1396,7 @@ const Maze=(function(){
  function finishSpray(){
   st.spray=null;st.fireState='out';st.outT=performance.now();
   SFX.play('good');flash=0;
-  toast('Осередок загашено ✔ Прохід у складовій вільний. Далі: рубильник, аптечка — і в укриття.',{type:'ok',timeout:5600});
+  toast('Осередок загашено ✔ Прохід у коморі вільний. Далі: аптечка — і в укриття.',{type:'ok',timeout:5600});
   hud();}
  function step(dx,dy){
   const nx=st.x+dx,ny=st.y+dy,c=tile(nx,ny);st.face=[dx,dy];
@@ -1238,7 +1407,7 @@ const Maze=(function(){
     toast('Стіна вогню! −3 с. Без вогнегасника сюди не пройти — загасіть осередок.',{type:'err'});}
    return;}
   st.x=nx;st.y=ny;st.walkT=performance.now();
-  if(c==='E'&&!st.ext){st.ext=true;SFX.play('pick');toast('Вогнегасник у руках ✔ Тепер підійдіть до вогню й натисніть «Загасити» (F).',{type:'ok',timeout:5600});}
+  if(c==='E'&&!st.ext){st.ext=true;SFX.play('pick');toast('Вогнегасник у руках ✔ Далі: рубильник у лабораторії, потім гасіння осередку (F).',{type:'ok',timeout:5600});}
   if(c==='P'&&!st.panel){st.panel=true;SFX.play('pick');toast('Рубильник вимкнено — лабораторію знеструмлено ✔',{type:'ok'});}
   if(c==='K'&&!st.kit){st.kit=true;SFX.play('pick');toast('Аптечку підхоплено — чоловічок несе її в руці ✔',{type:'ok'});}
   if(c==='B'&&!st.bonus){st.bonus=true;st.time=Math.min(TIME,st.time+5);SFX.play('pick');toast('Вода +5 секунд до таймера!',{type:'ok'});}
@@ -1246,14 +1415,14 @@ const Maze=(function(){
   if(c==='M'){fail('Ви ступили на підозрілий предмет. У реальності це смертельний ризик: «Не підходь! Не чіпай! Не панікуй!» — обходьте лише перевіреною дорогою.');return}
   if(c==='D'){
    if(st.panel&&st.kit&&st.fireState==='out')win();
-   else{const need=[];if(!st.ext)need.push('вогнегасник');if(st.fireState!=='out')need.push('загасити осередок');if(!st.panel)need.push('рубильник');if(!st.kit)need.push('аптечка');
+   else{const need=[];if(!st.ext)need.push('вогнегасник');if(!st.panel)need.push('рубильник');if(st.fireState!=='out')need.push('загасити осередок');if(!st.kit)need.push('аптечка');
     toast('Укриття приймає лише після всіх завдань. Залишилось: '+need.join(', ')+'.',{type:'warn'});}}
   hud();}
  function loop(t){raf=requestAnimationFrame(loop);const dt=Math.min(.05,(t-lastT)/1000||0);lastT=t;
   if(st.running&&!st.paused){
    st.time-=dt;flash=Math.max(0,flash-dt*2);shakeT=Math.max(0,shakeT-dt);
    const sec=Math.ceil(st.time);if(st.time<=5&&sec!==lastTickSec){lastTickSec=sec;SFX.play('tick')}
-   if(st.time<=0){st.time=0;fail('Час вичерпано. Спершу гасіння, потім евакуація — розподіляйте час: вогнегасник → осередок → рубильник → аптечка → укриття.');return}
+   if(st.time<=0){st.time=0;fail('Час вичерпано. Розподіляйте час: вогнегасник → рубильник → гасіння осередку → аптечка → укриття.');return}
    if(st.fireState==='idle'&&(TIME-st.time)>=IGNITE_AT)ignite();
    if(st.spray){
     st.spray.t+=dt;
@@ -1265,7 +1434,7 @@ const Maze=(function(){
      if(held.up)dy=-1;else if(held.down)dy=1;else if(held.left)dx=-1;else if(held.right)dx=1;
      if(dx||dy){path=[];st.autoSpray=false;step(dx,dy)}
      else if(path.length){const[nx,ny]=path.shift();step(nx-st.x,ny-st.y)}
-     else if(st.autoSpray){st.autoSpray=false;if(burning()&&st.ext&&nearFire())startSpray();}
+     else if(st.autoSpray){st.autoSpray=false;if(burning()&&st.ext&&st.panel&&nearFire())startSpray();}
      if(st.over||st.spray)break;}
    }
    st.fx+=(st.x-st.fx)*Math.min(1,dt*14);st.fy+=(st.y-st.fy)*Math.min(1,dt*14);
@@ -1280,7 +1449,7 @@ const Maze=(function(){
   ctx.save();ctx.translate(ox,oy);
   for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
    if(tile(x,y)==='#')wallCell(ctx,x*T,y*T);else floorCell(ctx,x*T,y*T,(x+y)%2===1);}
-  if(hl){const r=hl.r;
+  if(hl&&!isExam()){const r=hl.r;
    for(let y=r.y0;y<=r.y1;y++)for(let x=r.x0;x<=r.x1;x++){
     if(tile(x,y)==='#')continue;
     ctx.fillStyle='rgba(255,215,0,.34)';ctx.fillRect(x*T+1,y*T+1,T-2,T-2);
@@ -1288,7 +1457,7 @@ const Maze=(function(){
   drawFire(ctx,t);
   ctx.fillStyle='#94A3B8';ctx.font='700 10px Segoe UI,Arial';
   ctx.fillText('КЛАС',1.2*T,1.05*T);ctx.fillText('ЛАБОРАТОРІЯ',6.1*T,1.05*T);ctx.fillText('КАБІНЕТ',11.2*T,1.05*T);
-  ctx.fillText('КОРИДОР',5.5*T,5.9*T);ctx.fillText('СКЛО!',8.15*T,7.05*T);ctx.fillText('СКЛАДОВА',12.05*T,6.2*T);
+  ctx.fillText('КОРИДОР',5.5*T,5.9*T);ctx.fillText('СКЛО!',8.15*T,7.05*T);ctx.fillText('КОМОРА',12.05*T,6.2*T);
   for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const c=tile(x,y);
    if(c==='.'||c==='#'||c==='S')continue;
    if(c==='K'&&st.kit)continue;
@@ -1296,10 +1465,10 @@ const Maze=(function(){
    if(c==='E'&&st.ext)continue;
    if(c==='F'){drawRoomFire(ctx,x*T+T/2,y*T+T/2,t,st.fireState,(t-st.igniteT)/1000);continue;}
    drawObj(ctx,c,x*T+T/2,y*T+T/2,t,{off:st.panel});}
-  if(path.length){ctx.fillStyle='rgba(245,158,11,.85)';path.forEach(([x,y])=>{ctx.beginPath();ctx.arc(x*T+T/2,y*T+T/2,3.5,0,7);ctx.fill()});}
+  if(path.length&&!isExam()){ctx.fillStyle='rgba(245,158,11,.85)';path.forEach(([x,y])=>{ctx.beginPath();ctx.arc(x*T+T/2,y*T+T/2,3.5,0,7);ctx.fill()});}
   drawStudent(ctx,st.fx*T+T/2,st.fy*T+T/2,t,{face:st.face,kit:st.kit,ext:st.ext,moving:!REDUCED&&st.running&&!st.paused&&!st.spray&&(t-st.walkT)<175});
   drawSpray(ctx,t);
-  if(burning()&&st.ext&&nearFire()&&!st.spray){
+  if(burning()&&st.ext&&st.panel&&nearFire()&&!st.spray){
    const px=st.fx*T+T/2,py=st.fy*T+T/2;
    ctx.fillStyle='rgba(220,38,38,.92)';rr(ctx,px-30,py-40,60,16,8);ctx.fill();
    ctx.fillStyle='#fff';ctx.font='800 9px Segoe UI,Arial';ctx.textAlign='center';ctx.fillText('F — гасити',px,py-29);ctx.textAlign='left';}
@@ -1314,11 +1483,11 @@ const Maze=(function(){
  function win(){st.over=true;st.won=true;st.running=false;held={};st.spray=null;
   const score=Math.max(0,Math.round(100+st.time*8+(st.bonus?40:0)+60-st.glass*15));
   const rec=score>S.maze.best;if(rec)S.maze.best=score;save();renderBests();renderProgress();SFX.play('win');hud();
-  setVeil('<span class="veil-ic" style="background:var(--green-tint);color:var(--green-deep)">'+ic('shieldCheck')+'</span><h3>Осередок загашено, група в укритті!</h3><div class="veil-score num">'+score+' балів</div><p>Вогнегасник застосовано, рубильник вимкнено, аптечку взято. Час у запасі: '+st.time.toFixed(1)+' с. Порушень (скло): '+st.glass+'.'+(rec?' <b>Новий рекорд!</b>':'')+'</p><button class="btn btn-gold" type="button" data-mz="start">'+ic('refresh')+'Ще раз</button>');}
+  setVeil('<span class="veil-ic" style="background:var(--green-tint);color:var(--green-deep)">'+ic('shieldCheck')+'</span><h3>Осередок загашено, група в укритті!</h3><div class="veil-score num">'+score+' балів</div><p>Рубильник вимкнено, вогнегасник застосовано, аптечку взято. Час у запасі: '+st.time.toFixed(1)+' с. Порушень (скло): '+st.glass+'.'+(rec?' <b>Новий рекорд!</b>':'')+'</p><button class="btn btn-gold" type="button" data-mz="start">'+ic('refresh')+'Ще раз</button>');}
  function fail(reason){st.over=true;st.won=false;st.running=false;held={};st.spray=null;SFX.play('bad');hud();
   setVeil('<span class="veil-ic" style="background:var(--red-tint);color:var(--red)">'+ic('alert')+'</span><h3>Евакуацію провалено</h3><p>'+reason+'</p><button class="btn btn-primary" type="button" data-mz="start">'+ic('refresh')+'Спробувати знову</button>');}
  function reset(silent){stopLoop();st=fresh();path=[];held={};hl=null;embers.length=0;hud();
-  setVeil('<span class="veil-ic" style="background:var(--orange-tint);color:var(--orange-deep)">'+ic('flame')+'</span><h3>Пожежа в корпусі — 45 секунд</h3><p>На 6-й секунді у <b>складовій</b> спалахне осередок і перекриє прохід. Візьміть <b>вогнегасник</b> у кабінеті, підійдіть і загасіть (<b>F</b>), вимкніть рубильник, візьміть аптечку — і в укриття.</p><button class="btn btn-primary" type="button" data-mz="start">'+ic('play')+'Почати евакуацію</button>');
+  setVeil('<span class="veil-ic" style="background:var(--orange-tint);color:var(--orange-deep)">'+ic('flame')+'</span><h3>Пожежа в корпусі — 45 секунд</h3><p>На 6-й секунді в <b>коморі</b> спалахне осередок (клас A) і перекриє прохід. Візьміть <b>вогнегасник</b> у кабінеті, вимкніть <b>рубильник</b> у лабораторії, підійдіть і загасіть (<b>F</b>), візьміть аптечку — і в укриття.</p><button class="btn btn-primary" type="button" data-mz="start">'+ic('play')+'Почати евакуацію</button>');
   resize();draw();if(active==='maze'&&!REDUCED)ensureLoop();if(!silent)SFX.play('click');}
  function enter(){resize();if(!REDUCED)ensureLoop();else draw();}
  function leave(){pause(true);stopLoop();}
@@ -1333,6 +1502,7 @@ const Maze=(function(){
   b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);});
  window.addEventListener('keydown',e=>{if(active!=='maze'||!st||!st.running||st.over)return;
   if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  if(document.querySelector('.modal-veil:not([hidden])'))return;
   const k=e.key.toLowerCase();
   if(k==='f'||k==='а'||k==='enter'){e.preventDefault();startSpray();return}
   let d=null;
@@ -1349,6 +1519,8 @@ const Maze=(function(){
   if(x===FX&&y===FY&&burning()){
    if(!st.ext){toast('Спершу візьміть вогнегасник у кабінеті — ведемо вас до нього.',{type:'warn'});
     const p=bfs(st.x,st.y,EX,EY);if(p){path=p;st.autoSpray=false;SFX.play('click')}return;}
+   if(!st.panel){toast('Спершу вимкніть рубильник у лабораторії — знеструмте лінію перед гасінням.',{type:'warn'});
+    const p=bfs(st.x,st.y,PX,PY);if(p){path=p;st.autoSpray=false;SFX.play('click')}return;}
    if(nearFire()){startSpray();return;}
    let best=null;
    [[FX,FY-1],[FX+1,FY],[FX,FY+1],[FX-1,FY]].forEach(([a,b])=>{
@@ -1372,11 +1544,14 @@ const VNP=(function(){
   {id:'tm',name:'Протитанкова міна ТМ-62',lethal:15,frag:100,blast:40,safe:300,note:'6–8 кг вибухівки; чутливі підривники спрацьовують і від людини.'}];
  const svg=$('#vnpSvg'),range=$('#vnpRange');
  const cur=()=>TYPES.find(t=>t.id===S.vnp.type)||TYPES[1];
+ const safeEff=t=>S.vnp.terr==='urban'?Math.max(t.lethal*2,Math.round(t.safe/2)):t.safe;
  const pct=v=>60+v/500*560;
  function renderTypes(){$('#vnpTypes').innerHTML=TYPES.map(t=>'<button type="button" class="vnp-type'+(t.id===S.vnp.type?' on':'')+'" data-vt="'+t.id+'">'+t.name+'</button>').join('')}
- function render(){const t=cur(),d=S.vnp.d;range.value=d;range.style.setProperty('--p',(d/500*100)+'%');
+ function renderTerr(){$$('#vnpTerr button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.vnp.terr))}
+ function renderTable(){$('#vnpRows').innerHTML=TYPES.map(t=>'<tr><td>'+t.name+'</td><td>0–'+t.lethal+' м</td><td>≤ '+t.frag+' м</td><td>≤ '+t.blast+' м</td><td><b>≥ '+t.safe+' м</b></td><td>≥ '+Math.max(t.lethal*2,Math.round(t.safe/2))+' м</td></tr>').join('')}
+ function render(){const t=cur(),d=S.vnp.d,se=safeEff(t),urb=S.vnp.terr==='urban';range.value=d;range.style.setProperty('--p',(d/500*100)+'%');
   $('#vnpDist').innerHTML=d+' м'+($('#vnpStepsToggle').checked?'<small>≈ '+Math.round(d/0.7)+' кроків</small>':'<small>дистанція від предмета</small>');
-  let h='<rect x="'+pct(t.safe)+'" y="26" width="'+(pct(500)-pct(t.safe))+'" height="86" fill="#16A34A" opacity=".16" rx="6"/>';
+  let h='<rect x="'+pct(se)+'" y="26" width="'+(pct(500)-pct(se))+'" height="86" fill="#16A34A" opacity=".16" rx="6"/>';
   h+='<rect x="'+pct(0)+'" y="26" width="'+(pct(t.blast)-pct(0))+'" height="86" fill="#F59E0B" opacity=".18" rx="6"/>';
   h+='<rect x="'+pct(0)+'" y="40" width="'+(pct(t.frag)-pct(0))+'" height="58" fill="#EA580C" opacity=".22" rx="6"/>';
   h+='<rect x="'+pct(0)+'" y="54" width="'+(pct(t.lethal)-pct(0))+'" height="30" fill="#DC2626" opacity=".6" rx="5"/>';
@@ -1385,21 +1560,23 @@ const VNP=(function(){
   h+='<text x="60" y="18" font-size="10.5" font-weight="800" fill="#B91C1C" font-family="Segoe UI,Arial">СМЕРТЕЛЬНА ЗОНА · 0–'+t.lethal+' м</text>';
   h+='<text x="'+Math.min(pct(t.frag)+6,460)+'" y="52" font-size="10" font-weight="800" fill="#C2410C" font-family="Segoe UI,Arial">уламки ≤ '+t.frag+' м</text>';
   h+='<text x="'+Math.min(pct(t.blast)+6,494)+'" y="34" font-size="10" font-weight="800" fill="#B45309" font-family="Segoe UI,Arial">хвиля ≤ '+t.blast+' м</text>';
-  h+='<text x="'+(pct(t.safe)+8)+'" y="18" font-size="10.5" font-weight="800" fill="#15803D" font-family="Segoe UI,Arial">відхід ≥ '+t.safe+' м'+(t.safe>=500?'+':'')+'</text>';
+  h+='<text x="'+(pct(se)+8)+'" y="18" font-size="10.5" font-weight="800" fill="#15803D" font-family="Segoe UI,Arial">відхід ≥ '+se+' м'+(se>=500?'+':'')+(urb?' · стіна':'')+'</text>';
   h+='<g transform="translate('+pct(d)+',0)"><line x1="0" y1="24" x2="0" y2="112" stroke="#0057B7" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="0" cy="152" r="7" fill="#0057B7"/><path d="M0 145v-8" stroke="#0057B7" stroke-width="2.5"/><circle cx="0" cy="18" r="11" fill="#0057B7"/><text x="0" y="22" font-size="10" font-weight="800" fill="#FFD700" text-anchor="middle" font-family="Segoe UI,Arial">Ви</text></g>';
   svg.innerHTML=h;
   const v=$('#vnpVerdict');let cls,ttl,txt;
+  const urbNote=urb?' Умова скорочення: ви за капітальною цегляною/бетонною стіною без вікон.':'';
   if(d<=t.lethal){cls='bad';ttl='Смертельна зона';txt='На цій відстані ураження практично неминуче. Не наближайтеся взагалі!'}
-  else if(d<=t.frag){cls='bad';ttl='Зона розльоту уламків';txt='Уламки дістають сюди. Відходьте щонайменше на '+t.safe+' м за укриття або складки місцевості.'}
-  else if(d<=t.blast){cls='warn';ttl='Дія вибухової хвилі';txt='Хвиля травмує навіть без уламків. Продовжуйте відхід до '+t.safe+' м.'}
-  else if(d<t.safe){cls='warn';ttl='Умовно безпечно, але відходьте далі';txt='Мінімальна безпечна дистанція евакуації для цього предмета — '+t.safe+' м.'}
-  else{cls='good';ttl='Поза межами розрахункових зон';txt='Ви за мінімальною безпечною дистанцією ('+t.safe+' м). Усе одно не наближайтеся та викличте 101/102.'}
+  else if(d<=t.frag){cls='bad';ttl='Зона розльоту уламків';txt='Уламки дістають сюди. Відходьте щонайменше на '+se+' м за укриття або складки місцевості.'+urbNote}
+  else if(d<=t.blast){cls='warn';ttl='Дія вибухової хвилі';txt='Хвиля травмує навіть без уламків. Продовжуйте відхід до '+se+' м.'+urbNote}
+  else if(d<se){cls='warn';ttl='Умовно безпечно, але відходьте далі';txt='Мінімальна безпечна дистанція евакуації для цього предмета ('+(urb?'забудова':'відкрита місцевість')+') — '+se+' м.'}
+  else{cls='good';ttl='Поза межами розрахункових зон';txt='Ви за мінімальною безпечною дистанцією ('+se+' м, '+(urb?'забудова — капітальна стіна':'відкрита місцевість')+'). Усе одно не наближайтеся та викличте 101/102.'}
   v.className='verdict show '+cls;v.style.marginTop='12px';
   v.innerHTML='<h4>'+ic(cls==='good'?'shieldCheck':cls==='warn'?'alert':'ban')+ttl+' · '+d+' м</h4><p>'+txt+' '+t.note+'</p>';}
  $('#vnpTypes').addEventListener('click',e=>{const b=e.target.closest('[data-vt]');if(!b)return;S.vnp.type=b.dataset.vt;save();renderTypes();render();SFX.play('click')});
+ $('#vnpTerr').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;S.vnp.terr=b.dataset.t;save();renderTerr();render();SFX.play('click')});
  range.addEventListener('input',()=>{S.vnp.d=+range.value;save();render()});
  $('#vnpStepsToggle').addEventListener('change',render);
- renderTypes();render();
+ renderTypes();renderTerr();renderTable();render();
  return{render};
 })();
 
@@ -1409,12 +1586,12 @@ const VNP=(function(){
 const Cloud=(function(){
  const cv=$('#cloudCanvas'),ctx=cv.getContext('2d'),wrap=$('#cloudWrap'),W=660,H=430;
  const DIRS=[{a:0,l:'Пн ↑'},{a:45,l:'Пн-Сх ↗'},{a:90,l:'Сх →'},{a:135,l:'Пд-Сх ↘'},{a:180,l:'Пд ↓'},{a:225,l:'Пд-Зх ↙'},{a:270,l:'Зх ←'},{a:315,l:'Пн-Зх ↖'}];
- const FY={basement:330,f1:280,f3:225,roof:180};
- const FF={nh3:{basement:.25,f1:.6,f3:1.15,roof:1.45},cl2:{basement:1.6,f1:1.2,f3:.4,roof:.12}};
+ const FY={basement:330,f1:280,f2:253,f3:225,roof:180};
+ const FF={nh3:{basement:.25,f1:.6,f2:.9,f3:1.15,roof:1.45},cl2:{basement:1.6,f1:1.2,f2:.75,f3:.4,roof:.12}};
  const BANDF={dry:.9,water:.6,acid:1,soda:1};
  const SRC={x:110,y:250},BLD={x:470,y:170,w:130,h:190};
  let cfg={sub:'nh3',wind:90,speed:4,int:2,floor:'f1',move:'perp',band:'acid'};
- let run=null,raf=null,lastT=0,dpr=1,scale=1,lastW=0;
+ let run=null,raf=null,lastT=0,dpr=1,scale=1,lastW=0,finishedOnce=false;
  const windVec=()=>{const r=(cfg.wind-90)*Math.PI/180;return[Math.cos(r),Math.sin(r)]};
  const bandOK=()=>(cfg.sub==='nh3'&&cfg.band==='acid')||(cfg.sub==='cl2'&&cfg.band==='soda');
  const bandFactor=()=>bandOK()?.3:BANDF[cfg.band];
@@ -1445,7 +1622,7 @@ const Cloud=(function(){
   ctx.fillStyle='#fff';ctx.strokeStyle='#0057B7';ctx.lineWidth=2.5;rr(BLD.x,BLD.y,BLD.w,BLD.h,8);ctx.fill();ctx.stroke();
   ctx.fillStyle='#1E3A8A';rr(BLD.x,BLD.y-16,BLD.w,18,6);ctx.fill();
   ctx.fillStyle='#FFD700';ctx.font='800 10px Segoe UI,Arial';ctx.textAlign='center';ctx.fillText('КОЛЕДЖ',BLD.x+BLD.w/2,BLD.y-3);ctx.textAlign='left';
-  [['roof','Дах',186],['f3','3-й',228],['f1','1-й',282],['basement','Підвал',336]].forEach(([k,l,y])=>{
+  [['roof','Дах',186],['f3','3-й',228],['f2','2-й',255],['f1','1-й',282],['basement','Підвал',336]].forEach(([k,l,y])=>{
    ctx.strokeStyle='#DBEAFE';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(BLD.x+6,y+18);ctx.lineTo(BLD.x+BLD.w-6,y+18);ctx.stroke();
    const c=run?Math.min(1,concAt(BLD.x+BLD.w/2,y)*FF[cfg.sub][k]):0;
    if(c>0.01){ctx.fillStyle='rgba('+puffRGB()+','+(c*.6)+')';ctx.fillRect(BLD.x+44,y-10,BLD.w-52,24);}
@@ -1455,7 +1632,8 @@ const Cloud=(function(){
   ctx.rotate(ang);ctx.strokeStyle='#0057B7';ctx.lineWidth=3.5;ctx.beginPath();ctx.moveTo(-16,0);ctx.lineTo(16,0);ctx.moveTo(16,0);ctx.lineTo(8,-6);ctx.moveTo(16,0);ctx.lineTo(8,6);ctx.stroke();ctx.restore();
   ctx.fillStyle='#64748B';ctx.font='700 9px Segoe UI,Arial';ctx.fillText('ВІТЕР '+cfg.speed+' м/с',24,96);
   const u=run?{x:run.ux,y:run.uy}:{x:BLD.x+BLD.w/2,y:FY[cfg.floor]};
-  if(!run){const px=-wy,py=wx,s=Math.sign((u.x-SRC.x)*px+(u.y-SRC.y)*py)||1;
+  const showExit=run?!isExam():finishedOnce;
+  if(showExit){const px=-wy,py=wx,s=Math.sign((u.x-SRC.x)*px+(u.y-SRC.y)*py)||1;
    ctx.strokeStyle='rgba(22,163,74,.9)';ctx.lineWidth=3;ctx.setLineDash([7,6]);
    ctx.beginPath();ctx.moveTo(u.x,u.y);ctx.lineTo(u.x+px*s*78,u.y+py*s*78);ctx.stroke();ctx.setLineDash([]);
    ctx.fillStyle='#16A34A';ctx.beginPath();ctx.arc(u.x+px*s*78,u.y+py*s*78,5,0,7);ctx.fill();}
@@ -1502,6 +1680,11 @@ const Cloud=(function(){
   $('#cArrow').style.transform='rotate('+cfg.wind+'deg)';
   $('#cSpeedVal').textContent=cfg.speed+' м/с';const sp=$('#cSpeed');sp.value=cfg.speed;sp.style.setProperty('--p',((cfg.speed-1)/9*100)+'%');
   $$('#cDial button').forEach(b=>b.classList.toggle('on',+b.dataset.a===cfg.wind));
+  const notes={dry:'Суха пов’язка затримує лише аерозоль — хімічної нейтралізації газу немає.',
+   water:'Вода зволожує й частково розчиняє газ, але хімічно його не нейтралізує.',
+   acid:'Слабка лимонна кислота нейтралізує лужний аміак: NH₃ + H⁺ → NH₄⁺ — утворюється безпечніша сіль амонію.',
+   soda:'Лужний розчин соди нейтралізує кислотний хлор: Cl₂ + 2NaHCO₃ → NaCl + NaClO + 2CO₂ + H₂O — хлор зв’язується у солі.'};
+  $('#cBandNote').innerHTML=ic('info')+notes[cfg.band];
   draw(performance.now());}
  function segInit(id,key,cast){$(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||run)return;
   cfg[key]=cast?cast(b.dataset.v):b.dataset.v;sync();SFX.play('click')});}
@@ -1526,13 +1709,14 @@ const Cloud=(function(){
   $('#cRun').hidden=false;$('#cStop').hidden=true;lock(false);
   $('#cGauge').style.width='0%';$('#cConcVal').textContent='0%';
   if(aborted){$('#cDose').textContent='0.00 ум. од.';draw(performance.now());if(!silent)toast('Моделювання перервано.',{type:'warn'});return}
+  finishedOnce=true;
   S.cloud.runs++;
   const ok=bandOK(),safe=r.peak<.25&&r.dose<.6,mid=!safe&&r.peak<.65;
   if(safe)S.cloud.safe++;save();renderBests();renderProgress();
   const subL=cfg.sub==='nh3'?'Аміак (NH₃)':'Хлор (Cl₂)';
   const bandTxt=ok?('Правильно: '+(cfg.sub==='nh3'?'лужний аміак нейтралізують слабкою кислотою — 2% лимонна/оцтова':'кислотний хлор нейтралізують слабкою основою — 2% питна сода')+'.'):
    ('Помилка пов’язки: для '+subL+' потрібна '+(cfg.sub==='nh3'?'2% лимонна/оцтова кислота':'2% сода')+', а ви обрали «'+({dry:'суха',water:'вода',acid:'лимонна 2%',soda:'сода 2%'})[cfg.band]+'».');
-  const floorTxt=cfg.sub==='nh3'?'Аміак легший за повітря й піднімається: підвал і нижні поверхні безпечніші, дах — найгірше.':'Хлор важчий за повітря й стікає вниз: підвал — пастка, піднімайтеся на верхні поверхи.';
+  const floorTxt=cfg.sub==='nh3'?'Аміак легший за повітря й піднімається: підвал і нижні поверхи безпечніші, дах — найгірше.':'Хлор важчий за повітря й стікає вниз: підвал — пастка, піднімайтеся на верхні поверхи.';
   const moveTxt={perp:'Перпендикулярно вітру — правильний вихід із плями забруднення.',against:'Проти вітру ви йшли на джерело — небезпечно.',with:'За вітром ви лишалися в хмарі — так не виходять із зони.',stay:'Залишитись на місці в плямі — набрана доза.'}[cfg.move];
   const v=$('#cVerdict');v.className='verdict show '+(safe?'good':mid?'warn':'bad');v.style.marginTop='14px';
   v.innerHTML='<h4>'+ic(safe?'shieldCheck':mid?'alert':'ban')+(safe?'Ви вийшли безпечно!':mid?'Помірна загроза — на межі зони':'Ураження: ви в зоні хмари')+'</h4>'+
@@ -1541,10 +1725,10 @@ const Cloud=(function(){
   $('#cDose').textContent=r.dose.toFixed(2)+' ум. од.';
   SFX.play(safe?'win':'bad');draw(performance.now());}
  $('#cVerdict').addEventListener('click',e=>{const b=e.target.closest('[data-cv]');if(!b)return;b.dataset.cv==='again'?startRun():randomize()});
- function randomize(){if(run)return;cfg.sub=Math.random()<.5?'nh3':'cl2';cfg.wind=DIRS[Math.floor(Math.random()*8)].a;
+ function randomize(){if(run)return;finishedOnce=false;cfg.sub=Math.random()<.5?'nh3':'cl2';cfg.wind=DIRS[Math.floor(Math.random()*8)].a;
   cfg.speed=1+Math.floor(Math.random()*10);cfg.int=1+Math.floor(Math.random()*3);sync();SFX.play('click');
   toast('Нова аварія згенерована. Оберіть захист і запустіть модель.',{type:'warn'})}
- function reset(){if(run)finish(true,true);cfg={sub:'nh3',wind:90,speed:4,int:2,floor:'f1',move:'perp',band:'acid'};
+ function reset(){if(run)finish(true,true);finishedOnce=false;cfg={sub:'nh3',wind:90,speed:4,int:2,floor:'f1',move:'perp',band:'acid'};
   $('#cVerdict').className='verdict';$('#cDose').textContent='0.00 ум. од.';$('#cGauge').style.width='0%';$('#cConcVal').textContent='0%';sync();}
  $('#cRun').addEventListener('click',startRun);
  $('#cStop').addEventListener('click',stopRun);
@@ -1559,18 +1743,23 @@ const Cloud=(function(){
 ============================================================ */
 const Ohm=(function(){
  const svg=$('#ohmSvg');
- let U=220,R=6000,floor='wet',shoe='normal',mat=false,mop=false,phase='live',t=0,timer=null,journal=[];
+ let U=230,R=6000,floor='wet',shoe='normal',mat=false,mop=false,phase='live',t=0,timer=null,journal=[];
  const FM={dry:1,wet:.45,puddle:.2};
  const Reff=()=>R*FM[floor]*(shoe==='rubber'?6:1)*(mat?10:1);
  const mA=(u,r)=>u/r*1000;
- function zone(i){if(i<1)return{l:'Невідчутний',c:'#DCFCE7',t:'#14532D',p:2};if(i<5)return{l:'Відчутний (поколювання)',c:'#ECFCCB',t:'#3F6212',p:14};
-  if(i<10)return{l:'Больовий, судоми',c:'#FEF9C3',t:'#854D0E',p:30};if(i<15)return{l:'Невідпускаючий!',c:'#FFEDD5',t:'#9A3412',p:48};
-  if(i<50)return{l:'Важкі судоми, параліч дихання',c:'#FEE2E2',t:'#991B1B',p:68};return{l:'Фібриляція — смертельно',c:'#DC2626',t:'#fff',p:88}}
+ function zone(i){if(i<1)return{l:'Невідчутний',c:'#DCFCE7',t:'#14532D',p:2,d:'0–1 мА · невідчутний: поріг сприйняття не досягнуто.'};
+  if(i<5)return{l:'Відчутний (поколювання)',c:'#ECFCCB',t:'#3F6212',p:14,d:'1–5 мА · відчутний: поколювання, м’язи ще слухаються.'};
+  if(i<10)return{l:'Больовий, судоми',c:'#FEF9C3',t:'#854D0E',p:30,d:'5–10 мА · больовий: судоми, але відпустити провід ще можливо.'};
+  if(i<15)return{l:'Невідпускаючий!',c:'#FFEDD5',t:'#9A3412',p:48,d:'10–15 мА · невідпускаючий: судома м’язів «приковує» руку до провідника.'};
+  if(i<50)return{l:'Важкі судоми, параліч дихання',c:'#FEE2E2',t:'#991B1B',p:68,d:'15–50 мА · параліч дихання: без допомоги дихання зупиняється.'};
+  return{l:'Фібриляція — смертельно',c:'#DC2626',t:'#fff',p:88,d:'50–100+ мА · ризик фібриляції серця: потрібні СЛР і дефібриляція.'}}
  const fmt=i=>i>=100?Math.round(i)+'':i>=10?i.toFixed(1):i.toFixed(2);
  function formula(){const i=mA(U,Reff()),z=zone(i);
   $('#ohmI').textContent=fmt(i)+' мА';const ze=$('#ohmZone');ze.textContent=z.l;ze.style.background=z.c;ze.style.color=z.t;
   $('#ohmMarker').style.left=z.p+'%';$('#ohmUVal').textContent=U+' В';$('#ohmRVal').textContent=(R/1000).toFixed(1)+' кОм';
-  $('#ohmU').style.setProperty('--p',((U-30)/350*100)+'%');$('#ohmR').style.setProperty('--p',((R-500)/99500*100)+'%');}
+  $('#ohmNote').textContent='Фізіологічна дія: '+z.d;
+  $('#ohmU').style.setProperty('--p',((U-30)/370*100)+'%');$('#ohmR').style.setProperty('--p',((R-500)/99500*100)+'%');
+  $$('#ohmGrid button').forEach(b=>{const u=+b.dataset.u;b.classList.toggle('on',u===230?U<380:U>=380)});}
  const person=(x,y,c,cls)=>'<g class="'+(cls||'')+'" transform="translate('+x+','+y+')"><circle cx="0" cy="-34" r="10" fill="'+c+'"/><path d="M0 -24v26M-13 -12h26M0 2l-10 22M0 2l10 22" stroke="'+c+'" stroke-width="6" stroke-linecap="round" fill="none"/></g>';
  function render(){formula();
   $$('#ohmFloor button').forEach(b=>b.classList.toggle('on',b.dataset.v===floor));
@@ -1634,19 +1823,29 @@ const Ohm=(function(){
  function deenergize(method,rate,time){phase='safe';stopTimer();SFX.play('win');
   log(method,'0 мА · '+time.toFixed(1)+' с','ok');
   if(S.ohm.best===0||time<S.ohm.best)S.ohm.best=time;S.ohm.runs++;save();renderBests();renderProgress();
-  verdict('good','<h4>'+ic('shieldCheck')+'Струм усунено за '+time.toFixed(1)+' с — '+rate+'</h4><p>'+method+'. Далі за алгоритмом: викликати <b>103</b>, перевірити свідомість і дихання, за відсутності — СЛР, до приїзду — контроль стану. Огляньте опіки в місцях контакту.</p>');render();}
+  verdict('good','<h4>'+ic('shieldCheck')+'Струм усунено за '+time.toFixed(1)+' с — '+rate+'</h4><p>'+method+'. Тепер — домедична допомога (І5 «Медсестринство»): дайте відповідь на фінальне питання.</p>'+
+   '<div class="med-q" id="ohmMedQ"><b>Що робимо одразу після знеструмлення?</b><div class="med-opts">'+
+   '<button type="button" class="btn btn-ghost btn-sm" data-med="ok">Перевірити свідомість і дихання → виклик 103 → за потреби СЛР</button>'+
+   '<button type="button" class="btn btn-ghost btn-sm" data-med="w1">Дати води й нашатирю</button>'+
+   '<button type="button" class="btn btn-ghost btn-sm" data-med="w2">Перенести в коридор і чекати</button></div></div>');render();}
+ $('#ohmVerdict').addEventListener('click',e=>{const b=e.target.closest('[data-med]');if(!b)return;const q=$('#ohmMedQ');if(!q)return;
+  const a=b.dataset.med;
+  const txt=a==='ok'?'✔ Правильно: перевіряємо свідомість (голос/плече), дихання оцінюємо ≤10 с; немає дихання — виклик 103 і СЛР 30:2 до приїзду медиків; дихає — стабільне бокове положення й постійний контроль.':a==='w1'?'✘ Ні: людину без свідомості не поїмо й не напуваємо, нашатир під ніс може спричинити рефлекторну зупинку дихання. Правильно: свідомість/дихання → 103 → за потреби СЛР.':'✘ Ні: без потреби потерпілого не переміщуємо (ризик травми шийного відділу). Правильно: свідомість/дихання → 103 → за потреби СЛР.';
+  q.innerHTML='<b>Що робимо одразу після знеструмлення?</b><p class="med-ans" style="color:'+(a==='ok'?'var(--green-deep)':'var(--red-deep)')+'">'+txt+'</p>';
+  SFX.play(a==='ok'?'good':'bad');});
  function reset(){stopTimer();phase='live';t=0;journal=[];mat=false;mop=false;
   $('#ohmTime').textContent='0.0 с';$('#ohmVerdict').className='verdict';render();
   if(active==='ohm'&&!document.hidden)startTimer();}
  $('#ohmU').addEventListener('input',e=>{U=+e.target.value;formula()});
  $('#ohmR').addEventListener('input',e=>{R=+e.target.value;formula()});
+ $('#ohmGrid').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;U=+b.dataset.u;SFX.play('click');render()});
  $('#ohmFloor').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;floor=b.dataset.v;SFX.play('click');render()});
  $('#ohmShoe').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;shoe=b.dataset.v;SFX.play('click');render()});
  $('#ohmGear').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;
   if(b.dataset.g==='mat')mat=!mat;else mop=!mop;SFX.play('click');render()});
  $('#ohmActs').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)act(b.dataset.act)});
  $('#ohmReset').addEventListener('click',()=>{reset();SFX.play('click')});
- $('#ohmRand').addEventListener('click',()=>{U=[127,220,380][Math.floor(Math.random()*3)];
+ $('#ohmRand').addEventListener('click',()=>{U=[127,230,400][Math.floor(Math.random()*3)];
   R=[1000,3000,6000,20000,80000][Math.floor(Math.random()*5)];floor=['dry','wet','puddle'][Math.floor(Math.random()*3)];
   shoe=Math.random()<.5?'normal':'rubber';reset();SFX.play('click');toast('Випадкові умови аварії згенеровано.',{type:'warn'})});
  render();
@@ -1665,26 +1864,29 @@ const Fire=(function(){
   {id:'blanket',name:'Покривало',sub:'пожежне (кошма)',art:'<svg viewBox="0 0 44 56"><rect x="8" y="16" width="28" height="30" rx="4" fill="#B91C1C"/><rect x="8" y="16" width="28" height="8" rx="4" fill="#fff"/><path d="M14 32h16M14 38h16" stroke="#fff" stroke-width="2.5"/><path d="M18 8v8M26 8v8" stroke="#B91C1C" stroke-width="3"/></svg>'}];
  const ROUNDS=[
   {id:'panel',name:'Щитова / комп’ютерний клас',short:'Щитова',cls:'E · під напругою',fx:330,fy:250,pts:{co2:10,powder:6,foam:-1,blanket:-1},
-   why:{co2:'CO₂ не проводить струм (до 1000 В), не псує апаратуру — ідеально для щитової.',powder:'Порошок допустимий до 1000 В, але псує обладнання й задимлює приміщення — частковий залік.',foam:'Вода і піна проводять струм: коротке замикання та ураження рятівника! Категорично заборонено.',blanket:'Покривало не гасить тління всередині щита й саме може зайнятися — не для електроустановок.'}},
+   why:{co2:'CO₂ не проводить струм (до 1000 В), не псує апаратуру — ідеально для щитової.',powder:'Порошок допустимий до 1000 В, але псує обладнання, щільно запилює повітря й подразнює дихальні шляхи — частковий залік.',foam:'Вода і піна проводять струм: коротке замикання та ураження рятівника! Категорично заборонено.',blanket:'Покривало не гасить тління всередині щита й саме може зайнятися — не для електроустановок.'}},
   {id:'lab',name:'Спиртівка та ефір · фармлабораторія',short:'Лабораторія',cls:'B · ЛЗР',fx:330,fy:262,pts:{co2:6,powder:10,foam:-1,blanket:10},
    why:{co2:'CO₂ збиває полум’я, але струмінь може розплескати палаючий спирт — обережно, краще кошма.',powder:'Порошок ізолює пару ЛЗР від кисню — надійно для розлитих рідин.',foam:'Вода розносить палаючий спирт по столу — площа пожежі зростає!',blanket:'Перекрити кисень кошмою — класика для малого осередку ЛЗР у лабораторії.'}},
   {id:'class',name:'Папір і меблі · навчальна аудиторія',short:'Аудиторія',cls:'A · тверді',fx:330,fy:268,pts:{co2:4,powder:8,foam:10,blanket:5},
    why:{co2:'CO₂ не охолоджує тліючі матеріали — пожежа може відновитися. Для класу A потрібне охолодження.',powder:'Порошок збиває полум’я, але тління лишається; задимлення в приміщенні з людьми.',foam:'Водопінний охолоджує й змочує — найкраще для паперу, дерева, меблів (клас A).',blanket:'Малий осередок накрити можна, але меблі тліють далі — частковий ефект.'}},
   {id:'gen',name:'ПММ біля генератора',short:'Генераторна',cls:'B · паливо',fx:330,fy:272,pts:{co2:5,powder:10,foam:-1,blanket:5},
-   why:{co2:'На відкритому майданчику CO₂ здуває вітром — ефективність падає.',powder:'Порошок — робочий вибір для палаючого палива на відкритому майданчику.',foam:'Струмінь води розтікає палаюче паливо — пожежа розливається по майданчику!',blanket:'Малу пляму накрити можна, але великий розлив ПММ покривалом не перекриєш.'}}];
+   why:{co2:'На відкритому майданчику CO₂ здуває вітром — ефективність падає.',powder:'Порошок — робочий вибір для палаючого палива на відкритому майданчику.',foam:'Струмінь води розтікає палаюче паливо — пожежа розливається по майданчику!',blanket:'Малу пляму накрити можна, але великий розлив ПММ покривалом не перекриєш.'}},
+  {id:'pharm',name:'Спирти та настоянки · фармацевтична лабораторія',short:'Спирти',cls:'B · ЛЗР (спирти)',fx:330,fy:266,pts:{co2:10,powder:6,foam:-1,blanket:7},
+   why:{co2:'CO₂ не залишає слідів і не шкодить чутливій медаппаратурі — оптимально для спиртів у закритій лабораторії.',powder:'Порошок збиває полум’я, але щільне запилення псує апаратуру й подразнює дихальні шляхи в закритому приміщенні — частковий залік, перевага CO₂.',foam:'Спирти руйнують піну, а вода розносить палаючу рідину по столу — площа пожежі зростає!',blanket:'Кошма перекриває кисень — добре для невеликої плями; великий розлив спирту нею не перекрити.'}}];
  let round=0,score=0,sel=null,results=[],busy=false,pending=null,timers=[];
  const later=(fn,ms)=>{const id=setTimeout(fn,ms);timers.push(id);return id};
  const clearTimers=()=>{timers.forEach(clearTimeout);timers=[]};
  function scene(r){const f=r.fx,fy=r.fy;let bg='';
-  if(r.id==='panel')bg='<rect x="120" y="120" width="120" height="160" rx="8" fill="#475569"/><rect x="132" y="134" width="96" height="60" rx="4" fill="#0F172A"/><path d="M150 150h60M150 166h60M150 182h40" stroke="#3B82F6" stroke-width="4"/><rect x="420" y="150" width="130" height="130" rx="8" fill="#64748B"/><rect x="432" y="162" width="106" height="70" rx="4" fill="#0F172A"/><path d="M446 178h78M446 194h78M446 210h50" stroke="#22D3EE" stroke-width="4"/><text x="128" y="110" font-size="11" font-weight="800" fill="#475569" font-family="Segoe UI,Arial">ЕЛЕКТРОЩИТОВА · 380/220 В</text>';
+  if(r.id==='panel')bg='<rect x="120" y="120" width="120" height="160" rx="8" fill="#475569"/><rect x="132" y="134" width="96" height="60" rx="4" fill="#0F172A"/><path d="M150 150h60M150 166h60M150 182h40" stroke="#3B82F6" stroke-width="4"/><rect x="420" y="150" width="130" height="130" rx="8" fill="#64748B"/><rect x="432" y="162" width="106" height="70" rx="4" fill="#0F172A"/><path d="M446 178h78M446 194h78M446 210h50" stroke="#22D3EE" stroke-width="4"/><text x="128" y="110" font-size="11" font-weight="800" fill="#475569" font-family="Segoe UI,Arial">ЕЛЕКТРОЩИТОВА · 380/230 В</text>';
   if(r.id==='lab')bg='<rect x="150" y="270" width="360" height="16" rx="4" fill="#94A3B8"/><rect x="170" y="286" width="12" height="60" fill="#64748B"/><rect x="478" y="286" width="12" height="60" fill="#64748B"/><path d="M240 270l14-34h12l14 34z" fill="#BAE6FD" stroke="#0284C7" stroke-width="2"/><rect x="404" y="238" width="26" height="32" rx="5" fill="#F59E0B" stroke="#B45309" stroke-width="2"/><text x="398" y="230" font-size="9.5" font-weight="800" fill="#B45309" font-family="Segoe UI,Arial">ЕФІР</text><text x="158" y="120" font-size="11" font-weight="800" fill="#475569" font-family="Segoe UI,Arial">ФАРМАЦЕВТИЧНА ЛАБОРАТОРІЯ</text>';
   if(r.id==='class')bg='<rect x="180" y="262" width="150" height="14" rx="4" fill="#B45309"/><rect x="192" y="276" width="10" height="66" fill="#92400E"/><rect x="308" y="276" width="10" height="66" fill="#92400E"/><rect x="360" y="252" width="120" height="24" rx="4" fill="#B45309"/><rect x="372" y="276" width="10" height="66" fill="#92400E"/><rect x="458" y="276" width="10" height="66" fill="#92400E"/><path d="M210 250l30-8 6 12-30 8z" fill="#fff" stroke="#94A3B8"/><path d="M250 246l26-6 5 10-26 6z" fill="#fff" stroke="#94A3B8"/><text x="188" y="120" font-size="11" font-weight="800" fill="#475569" font-family="Segoe UI,Arial">НАВЧАЛЬНА АУДИТОРІЯ</text>';
   if(r.id==='gen')bg='<rect x="150" y="220" width="130" height="80" rx="8" fill="#475569"/><circle cx="180" cy="260" r="16" fill="#0F172A"/><rect x="212" y="238" width="52" height="30" rx="4" fill="#16A34A"/><path d="M280 250h30" stroke="#334155" stroke-width="6"/><rect x="420" y="230" width="60" height="76" rx="8" fill="#B91C1C"/><rect x="420" y="244" width="60" height="10" fill="#7F1D1D"/><text x="428" y="224" font-size="9.5" font-weight="800" fill="#B91C1C" font-family="Segoe UI,Arial">ПММ</text><text x="158" y="120" font-size="11" font-weight="800" fill="#475569" font-family="Segoe UI,Arial">ГЕНЕРАТОРНА · ВІДКРИТИЙ МАЙДАНЧИК</text>';
+  if(r.id==='pharm')bg='<rect x="150" y="272" width="360" height="14" rx="4" fill="#94A3B8"/><rect x="166" y="286" width="12" height="60" fill="#64748B"/><rect x="482" y="286" width="12" height="60" fill="#64748B"/><rect x="188" y="216" width="150" height="8" rx="3" fill="#B45309"/><rect x="196" y="188" width="18" height="28" rx="4" fill="#BAE6FD" stroke="#0284C7" stroke-width="2"/><rect x="222" y="184" width="20" height="32" rx="4" fill="#FDE68A" stroke="#B45309" stroke-width="2"/><rect x="250" y="190" width="16" height="26" rx="4" fill="#FECACA" stroke="#B91C1C" stroke-width="2"/><path d="M300 272c20-8 60-8 84 0z" fill="#F59E0B" opacity=".5"/><rect x="420" y="236" width="30" height="36" rx="5" fill="#F59E0B" stroke="#B45309" stroke-width="2"/><text x="414" y="228" font-size="9.5" font-weight="800" fill="#B45309" font-family="Segoe UI,Arial">СПИРТ 96%</text><text x="158" y="120" font-size="11" font-weight="800" fill="#475569" font-family="Segoe UI,Arial">ФАРМАЦЕВТИЧНА ЛАБОРАТОРІЯ · РОЗЛИВ ЛЗР</text>';
   let h='<rect width="660" height="380" fill="#FBFDFF"/><rect y="330" width="660" height="50" fill="#E2E8F0"/>'+bg;
   h+='<g id="fireG" transform="translate('+f+','+fy+')"><g class="smoke"><circle cx="6" cy="-70" r="12" fill="#94A3B8" opacity=".35"/><circle cx="-10" cy="-88" r="9" fill="#94A3B8" opacity=".3"/></g><path class="flame f3" d="M0 0c-26-8-30-34-16-56 4 10 10 14 14 16-4-18 2-34 10-44 2 14 12 20 16 32 6-6 8-14 8-22 12 16 16 40 4 58C28 -4 14 4 0 0z" fill="#EA580C"/><path class="flame f2" d="M0 -4c-16-6-18-24-9-38 3 7 7 9 10 11-2-12 2-22 7-29 2 9 8 13 11 21 4-4 5-9 5-14 8 11 10 27 2 39C20 -6 9 0 0 -4z" fill="#F59E0B"/><path class="flame" d="M0 -8c-9-4-10-14-5-22 2 4 4 5 6 6-1-7 1-12 4-16 1 5 4 7 6 12 2-2 3-5 3-8 4 6 5 15 1 22C11 -9 5 -6 0 -8z" fill="#FFD700"/></g>';
   h+='<g id="jetG" class="jet"></g><g id="sparkG" class="sparks"><path d="M'+(f-40)+' '+(fy-60)+'l18 14-12 4 20 16" stroke="#F59E0B" stroke-width="5" fill="none"/><path d="M'+(f+44)+' '+(fy-70)+'l-16 16 12 3-18 18" stroke="#FDE68A" stroke-width="5" fill="none"/><circle cx="'+f+'" cy="'+(fy-30)+'" r="52" fill="#3B82F6" opacity=".25"/></g>';
   h+='<g transform="translate(560,300)"><rect x="0" y="0" width="18" height="42" rx="6" fill="#334155"/><path d="M0 6l-34-16v14z" fill="#475569"/><text x="-38" y="56" font-size="9" font-weight="800" fill="#64748B" font-family="Segoe UI,Arial">РЯТІВНИК</text></g>';
-  h+='<text x="16" y="30" font-size="12" font-weight="800" fill="#1E3A8A" font-family="Segoe UI,Arial">ОСЕРЕДОК '+Math.min(round+1,4)+'/4 · '+r.name.toUpperCase()+'</text><text x="16" y="48" font-size="10.5" font-weight="700" fill="#B45309" font-family="Segoe UI,Arial">Клас пожежі: '+r.cls+'</text>';
+  h+='<text x="16" y="30" font-size="12" font-weight="800" fill="#1E3A8A" font-family="Segoe UI,Arial">ОСЕРЕДОК '+Math.min(round+1,5)+'/5 · '+r.name.toUpperCase()+'</text>'+(isExam()?'':'<text x="16" y="48" font-size="10.5" font-weight="700" fill="#B45309" font-family="Segoe UI,Arial">Клас пожежі: '+r.cls+'</text>');
   return h;}
  function jetArt(tool,f,fy){
   if(tool==='co2')return'<path d="M556 306 L'+(f+30)+' '+(fy-10)+' L'+(f+30)+' '+(fy-52)+' L556 292z" fill="#E0F2FE" opacity=".85"/><circle cx="'+(f+16)+'" cy="'+(fy-26)+'" r="24" fill="#F0F9FF" opacity=".9"/><circle cx="'+(f-8)+'" cy="'+(fy-40)+'" r="16" fill="#fff" opacity=".8"/>';
@@ -1694,11 +1896,11 @@ const Fire=(function(){
  function dots(){$('#fireDots').innerHTML=ROUNDS.map((x,i)=>{const res=results[i];
   const cls=res?(res.pts>0?'ok':'bad'):(i===round?'cur':'');
   return'<span class="r-dot '+cls+'"><i>'+(res?(res.pts>0?'✓':'✕'):(i+1))+'</i>'+x.short+'</span>'}).join('');}
- function render(){svg.innerHTML=scene(ROUNDS[Math.min(round,3)]);dots();
-  $('#fireScore').innerHTML=ic('star')+'Бали: '+score+'/40';
+ function render(){svg.innerHTML=scene(ROUNDS[Math.min(round,4)]);dots();
+  $('#fireScore').innerHTML=ic('star')+'Бали: '+score+'/50';
   $('#fireTools').innerHTML=TOOLS.map(t=>'<button type="button" class="tool-card'+(sel===t.id?' on':'')+'" data-tool="'+t.id+'">'+t.art+'<b>'+t.name+'</b><span>'+t.sub+'</span></button>').join('');
-  $('#fireApply').disabled=!sel||busy||round>=4;$('#fireNext').hidden=true;}
- function apply(){if(busy||!sel||round>=4)return;busy=true;const r=ROUNDS[round],tool=sel,pts=r.pts[tool];
+  $('#fireApply').disabled=!sel||busy||round>=5;$('#fireNext').hidden=true;}
+ function apply(){if(busy||!sel||round>=5)return;busy=true;const r=ROUNDS[round],tool=sel,pts=r.pts[tool];
   $('#fireApply').disabled=true;
   const jet=$('#jetG');jet.innerHTML=jetArt(tool,r.fx,r.fy);jet.classList.add('run');
   SFX.play(tool==='blanket'?'click':'spray');pending={r,tool,pts};
@@ -1711,15 +1913,15 @@ const Fire=(function(){
   const v=$('#fireVerdict');v.className='verdict show '+(good?'good':mid?'warn':'bad');v.style.marginTop='12px';
   v.innerHTML='<h4>'+ic(good?'shieldCheck':mid?'alert':'ban')+(good?'Правильний засіб! +'+pts+' балів':mid?'Частково правильно: +'+pts+' балів':'Небезпечна помилка: 0 балів')+'</h4><p>'+r.why[tool]+(bad&&tool==='foam'&&r.id==='panel'?' <b>Візуалізовано коротке замикання та ураження струмом.</b>':'')+'</p>';
   SFX.play(good?'good':bad?'bad':'click');round++;sel=null;
-  if(round>=4){S.fire.plays++;if(score>S.fire.best)S.fire.best=score;save();renderBests();renderProgress();
-   const rate=score>=36?'Експерт пожежної безпеки!':score>=24?'Добре — є що відшліфувати':score>=12?'Базовий рівень — перечитайте розбори':'Критично: повторіть класи пожеж і засоби гасіння';
-   v.innerHTML+='<p style="margin-top:8px"><b>Підсумок: '+score+'/40.</b> '+rate+'</p>';
-   $('#fireNext').hidden=true;$('#fireApply').disabled=true;SFX.play(score>=24?'win':'bad');}
+  if(round>=5){S.fire.plays++;if(score>S.fire.best)S.fire.best=score;save();renderBests();renderProgress();
+   const rate=score>=45?'Експерт пожежної безпеки!':score>=30?'Добре — є що відшліфувати':score>=15?'Базовий рівень — перечитайте розбори':'Критично: повторіть класи пожеж і засоби гасіння';
+   v.innerHTML+='<p style="margin-top:8px"><b>Підсумок: '+score+'/50.</b> '+rate+'</p>';
+   $('#fireNext').hidden=true;$('#fireApply').disabled=true;SFX.play(score>=30?'win':'bad');}
   else{$('#fireNext').hidden=false;$('#fireApply').disabled=true;}
-  dots();$('#fireScore').innerHTML=ic('star')+'Бали: '+score+'/40';}
- function next(){if(round>=4)return;$('#fireVerdict').className='verdict';render();SFX.play('click')}
+  dots();$('#fireScore').innerHTML=ic('star')+'Бали: '+score+'/50';}
+ function next(){if(round>=5)return;$('#fireVerdict').className='verdict';render();SFX.play('click')}
  function restart(){clearTimers();pending=null;busy=false;round=0;score=0;sel=null;results=[];$('#fireVerdict').className='verdict';render()}
- $('#fireTools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b||busy||round>=4)return;sel=b.dataset.tool;SFX.play('click');render()});
+ $('#fireTools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b||busy||round>=5)return;sel=b.dataset.tool;SFX.play('click');render()});
  $('#fireApply').addEventListener('click',apply);
  $('#fireNext').addEventListener('click',next);
  $('#fireRestart').addEventListener('click',()=>{restart();SFX.play('click')});
@@ -1732,17 +1934,18 @@ const Fire=(function(){
 ============================================================ */
 const Bag=(function(){
  const LIMIT=3000,SLOTS=12;
+ const FINE=window.matchMedia&&matchMedia('(pointer:fine)').matches;
  const ITEMS=[
   {id:'tourn',n:'Турнікет CAT',w:90,icon:'tourn',cat:'med',kind:'req',why:'Спиняє масивну кровотечу за десятки секунд — річ №1.'},
   {id:'bint',n:'Бинт + гемостатичні серветки',w:120,icon:'medcross',cat:'med',kind:'req',why:'Тампонада й пов’язки там, де турнікет не дістане.'},
   {id:'ki',n:'Калію йодид',w:20,icon:'pill',cat:'med',kind:'opt',why:'Лише за офіційним розпорядженням при загрозі радіоактивного йоду.'},
   {id:'blanket',n:'Термоковдра',w:60,icon:'blanket',cat:'med',kind:'req',why:'Гіпотермія погіршує згортання крові — зігрівання за MARCH (H).'},
-  {id:'water',n:'Вода 0.5 л',w:520,icon:'bottle',cat:'life',kind:'req',why:'Пиття та промивання ран/очей.'},
+  {id:'water',n:'Вода 0.5 л',w:520,icon:'bottle',cat:'life',kind:'req',why:'Пиття та промивання ран/очей; на 4–6 год укриття цього досить.'},
   {id:'torch',n:'Ліхтарик + батарейки',w:140,icon:'torch',cat:'gear',kind:'req',why:'Укриття без світла — травми й паніка.'},
   {id:'power',n:'Павербанк',w:220,icon:'power',cat:'gear',kind:'opt',why:'Зв’язок і тривоги працюють, поки є живлення.'},
   {id:'docs',n:'Копії документів у файлі',w:60,icon:'doc',cat:'life',kind:'req',why:'Ідентифікація, евакуація, медичні дані.'},
   {id:'whistle',n:'Свисток',w:15,icon:'whistle',cat:'gear',kind:'req',why:'Сигнал рятувальникам, коли голосу немає.'},
-  {id:'food',n:'Сухпайок / батончики',w:350,icon:'food',cat:'life',kind:'req',why:'Енергія на довге перебування в укритті.'},
+  {id:'food',n:'Сухпайок / батончики',w:350,icon:'food',cat:'life',kind:'req',why:'Енергія на 4–6 годин перебування в укритті.'},
   {id:'gloves',n:'Нітрилові рукавички ×2',w:20,icon:'gloves',cat:'med',kind:'req',why:'Біобезпека рятівника при контакті з кров’ю.'},
   {id:'gel',n:'Антисептик-гель 50 мл',w:60,icon:'gel',cat:'med',kind:'opt',why:'Гігієна рук без відкритого спирту.'},
   {id:'marker',n:'Маркер + блокнот',w:40,icon:'marker',cat:'med',kind:'req',why:'Записати ЧАС накладання турнікета — критично для медиків.'},
@@ -1751,10 +1954,12 @@ const Bag=(function(){
   {id:'alcohol',n:'Пляшка спирту 0.5 л',w:480,icon:'bottle',cat:'risk',kind:'bad',why:'НЕБЕЗПЕЧНО: легкозаймиста рідина, пари спалахують від іскри. Для гігієни досить гелю 50 мл.'},
   {id:'lighter',n:'Запальничка + аерозоль',w:90,icon:'lighter',cat:'risk',kind:'bad',why:'КАТЕГОРИЧНО: відкритий вогонь біля балона під тиском = вибух у рюкзаку.'},
   {id:'jar',n:'Скляна банка з крупами',w:650,icon:'jar',cat:'risk',kind:'bad',why:'Скло б’ється і ріже речі та руки; крупи пересипте в пакет — мінус 500 г.'},
-  {id:'book',n:'Велика книга «для укриття»',w:900,icon:'book',cat:'life',kind:'risky',why:'Зайва вага: 900 г замість води чи аптечки. Офлайн-книга на телефоні — 0 г.'},
+  {id:'book',n:'Велика книга «для укриття»',w:900,icon:'book',cat:'life',kind:'risky',why:'Зайва вага: 900 г (30% ліміту!) замість води чи аптечки. Офлайн-книга на телефоні — 0 г.'},
+  {id:'water2',n:'Друга пляшка води 1.5 л',w:1550,icon:'bottle',cat:'life',kind:'risky',why:'Для 4–6 год досить 0.5 л: ці 1550 г з’їдають половину ліміту ваги й витісняють медицину та їжу.'},
+  {id:'cans',n:'Консерви у склі ×3',w:900,icon:'jar',cat:'life',kind:'risky',why:'900 г скла: б’ється, ріже речі й руки. Легший сухпайок дає ту ж енергію за 350 г.'},
   {id:'spray',n:'Газовий балончик',w:250,icon:'spray',cat:'risk',kind:'bad',why:'Балон під тиском: нагрів/удар у транспорті чи укритті — ризик розриву.'}];
- const CATS=[{id:'all',n:'Усі 20'},{id:'med',n:'Медицина'},{id:'gear',n:'Спорядження'},{id:'life',n:'Побут'},{id:'risk',n:'Сумнівні?'}];
- let filter='all';
+ const CATS=[{id:'all',n:'Усі 22'},{id:'med',n:'Медицина'},{id:'gear',n:'Спорядження'},{id:'life',n:'Побут'},{id:'risk',n:'Сумнівні?'}];
+ let filter='all',justDragged=0;
  const grid=$('#itemsGrid'),zone=$('#bagZone'),slotsEl=$('#bagSlots');
  const item=id=>ITEMS.find(i=>i.id===id);
  const weight=()=>S.bag.items.reduce((s,id)=>s+item(id).w,0);
@@ -1762,7 +1967,7 @@ const Bag=(function(){
  function render(){
   $('#bagFilters').innerHTML=CATS.map(c=>'<button type="button" class="chip" data-f="'+c.id+'" style="'+(filter===c.id?'background:var(--grad-blue);color:#fff':'background:#fff;border:1.5px solid var(--line-blue);color:var(--ink2)')+'">'+c.n+'</button>').join('');
   grid.innerHTML=ITEMS.filter(i=>filter==='all'||i.cat===filter).map(i=>{const inB=S.bag.items.includes(i.id);
-   return'<button type="button" class="item-tile'+(inB?' in-bag':'')+'" draggable="'+(!inB)+'" data-item="'+i.id+'" aria-label="'+esc(i.n)+', '+i.w+' грамів"><span class="item-ic">'+ic(i.icon)+'</span><b>'+i.n+'</b><span class="item-w num">'+i.w+' г</span></button>'}).join('');
+   return'<button type="button" class="item-tile'+(inB?' in-bag':'')+'" draggable="'+(!inB&&FINE)+'" data-item="'+i.id+'" aria-label="'+esc(i.n)+', '+i.w+' грамів"><span class="item-ic">'+ic(i.icon)+'</span><b>'+i.n+'</b><span class="item-w num">'+i.w+' г</span></button>'}).join('');
   let sh='';for(let k=0;k<SLOTS;k++){const id=S.bag.items[k];
    if(id){const it=item(id);sh+='<button type="button" class="slot filled'+(it.kind==='risky'?' warn-item':'')+'" data-slot="'+k+'" title="'+esc(it.n)+' — прибрати">'+ic(it.icon)+'<small>'+esc(it.n.split(' ')[0])+'</small></button>'}
    else sh+='<span class="slot" aria-hidden="true"></span>'}
@@ -1777,15 +1982,15 @@ const Bag=(function(){
    SFX.play('bad');explain('bad','Відхилено: '+it.n,msg);toast('Рюкзак відхилив: '+it.n,{type:'err'})};
   if(it.kind==='bad')return reject(it.why);
   if(S.bag.items.length>=SLOTS)return reject('Немає вільних комірок (ліміт 12). Приберіть щось менш важливе.');
-  if(weight()+it.w>LIMIT)return reject('Перевищено ліміт ваги 3 кг. Важке «зайве» витісняє воду й медицину.');
+  if(weight()+it.w>LIMIT)return reject('Перевищено ліміт ваги 3 кг (сценарій 4–6 год). Важке «зайве» витісняє воду й медицину — приберіть щось або оберіть легше.');
   S.bag.items.push(id);SFX.play('pick');
   it.kind==='risky'?explain('warn','Прийнято з застереженням: '+it.n,it.why):explain('good','Додано: '+it.n,it.why);
   render();}
- grid.addEventListener('click',e=>{const t=e.target.closest('[data-item]');if(t)add(t.dataset.item)});
+ grid.addEventListener('click',e=>{if(Date.now()-justDragged<400)return;const t=e.target.closest('[data-item]');if(t)add(t.dataset.item)});
  grid.addEventListener('dragstart',e=>{const t=e.target.closest('[data-item]');
   if(!t||t.classList.contains('in-bag')){e.preventDefault();return}
-  e.dataTransfer.setData('text/plain',t.dataset.item);e.dataTransfer.effectAllowed='copy';t.classList.add('dragging')});
- grid.addEventListener('dragend',e=>{const t=e.target.closest('[data-item]');if(t)t.classList.remove('dragging')});
+  justDragged=Date.now();e.dataTransfer.setData('text/plain',t.dataset.item);e.dataTransfer.effectAllowed='copy';t.classList.add('dragging')});
+ grid.addEventListener('dragend',e=>{justDragged=Date.now();const t=e.target.closest('[data-item]');if(t)t.classList.remove('dragging')});
  zone.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='copy';zone.classList.add('over')});
  zone.addEventListener('dragleave',e=>{if(!zone.contains(e.relatedTarget))zone.classList.remove('over')});
  zone.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('over');const id=e.dataTransfer.getData('text/plain');if(id)add(id)});
@@ -1795,14 +2000,15 @@ const Bag=(function(){
  $('#bagCheck').addEventListener('click',()=>{
   const req=ITEMS.filter(i=>i.kind==='req'),missing=req.filter(i=>!S.bag.items.includes(i.id));
   const opt=ITEMS.filter(i=>i.kind==='opt'&&S.bag.items.includes(i.id)).length;
-  const risky=ITEMS.filter(i=>i.kind==='risky'&&S.bag.items.includes(i.id)).length;
+  const riskyItems=ITEMS.filter(i=>i.kind==='risky'&&S.bag.items.includes(i.id));
+  const risky=riskyItems.length;
   const score=Math.max(0,(req.length-missing.length)*10+opt*4-risky*5);
   S.bag.checked++;if(score>S.bag.best)S.bag.best=score;save();renderBests();renderProgress();
   const rate=score>=110?'Еталонний рюкзак безпеки!':score>=90?'Добре — бракує дрібниць':score>=60?'Базовий рівень — доповніть обов’язкове':'Перезберіть: без обов’язкових речей рюкзак не рятує';
   const cls=missing.length===0&&risky===0?'good':missing.length<=3?'warn':'bad';
   explain(cls,'Оцінка збірки: '+score+'/120 · '+rate,
    (missing.length?'<b>Бракує обов’язкового:</b> '+missing.map(m=>m.n).join(', ')+'. ':'Усі 10 обов’язкових речей на місці. ')+
-   (risky?'<b>Зайва вага:</b> книга (−5 балів). ':'')+'Додаткових корисних: '+opt+'/5. Вага: '+weight()+' г.');
+   (risky?'<b>Зайва вага:</b> '+riskyItems.map(i=>i.n).join(', ')+' (−5 балів за предмет). ':'')+'Додаткових корисних: '+opt+'/5. Вага: '+weight()+' г.');
   SFX.play(cls==='good'?'win':'bad');});
  $('#bagReset').addEventListener('click',()=>{const snap=[...S.bag.items];S.bag.items=[];render();$('#bagVerdict').className='verdict';
   toast('Рюкзак спорожнено.',{type:'warn',action:{label:'Відновити',fn:()=>{S.bag.items=snap;render();toast('Вміст рюкзака відновлено.',{type:'ok'})}}});});
@@ -1813,7 +2019,7 @@ const Bag=(function(){
 /* ---------- INIT ---------- */
 const hash=(location.hash||'').replace('#tab-','');
 setTab(TABS.some(t=>t.id===hash)?hash:(S.tab||'maze'));
-renderProgress();renderBests();
+renderProgress();renderBests();applyMode();
 let tick=false;
 addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;
  $('#topbar').classList.toggle('scrolled',scrollY>8);
